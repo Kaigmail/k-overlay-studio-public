@@ -1,0 +1,25 @@
+/* ── candle-ticker K 线 ── */
+.nv-ck .is-rise { --ck-c: var(--hud-blue); }
+.nv-ck .is-fall { --ck-c: var(--hud-blue); }
+.nv-ck-plate { padding: 24px 26px 16px; }
+.nv-ck-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; margin-bottom: 8px; }
+.nv-ck-title { font-size: 30px; font-weight: 800; white-space: nowrap; }
+.nv-ck-sum { display: flex; flex-direction: column; align-items: flex-end; gap: 2px; transform-origin: 100% 100%; padding-bottom: 2px; }
+.nv-ck-sum small { font-size: 13px; color: var(--nv-muted); letter-spacing: 0.08em; }
+.nv-ck-sum b { font-size: 30px; font-weight: 800; color: var(--ck-c); line-height: 1; }
+.nv-ck-svg { display: block; overflow: visible; }
+.nv-ck-grid { stroke: var(--nv-line); stroke-width: 1.2; stroke-dasharray: 2 5; }
+.nv-ck-tick { fill: var(--nv-faint); font-family: var(--nv-mono); font-size: 12px; }
+.nv-ck-xl { fill: var(--nv-faint); font-family: var(--nv-mono); font-size: 12px; }
+.nv-ck-wick { stroke: var(--ck-c); stroke-width: 1.6; stroke-linecap: round; }
+.nv-ck-body { fill: var(--ck-c); stroke: var(--ck-c); stroke-width: 1.6; }
+.nv-ck-body.is-hollow { fill: color-mix(in srgb, var(--ck-c) 18%, var(--nv-plate-solid)); stroke-width: 2; }
+.nv-ck-cursor { stroke: var(--ck-c); stroke-width: 1.2; stroke-dasharray: 4 4; opacity: 0.75; }
+.nv-ck-tag { fill: var(--ck-c); }
+.nv-ck-tagv { fill: #fff; font-family: var(--nv-mono); font-size: 13px; font-weight: 800; }
+.nv-ck-pole { stroke: var(--hud-acc); stroke-width: 1.6; }
+.nv-ck-pin { fill: var(--hud-acc); }
+.nv-ck-flag { fill: var(--hud-acc); filter: drop-shadow(0 3px 8px rgba(0, 0, 0, 0.3)); }
+.nv-ck-ftxt { fill: #fff; font-size: 14px; font-weight: 800; }
+.nv-ck-mark { fill: var(--nv-plate-solid); stroke: var(--nv-ink); stroke-width: 1.8; }
+.nv-ck-mtxt { fill: var(--nv-ink); font-family: var(--nv-mono); font-size: 12px; font-weight: 700; }

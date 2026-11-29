@@ -4,6 +4,7 @@ import { BreathContext } from "../effects/breath";
 import {
   useEffect,
   useLayoutEffect,
+  useMemo,
   useRef,
   useState,
   type ReactNode,
@@ -11,7 +12,7 @@ import {
 } from "react";
 import type { EffectDef } from "../effects/types";
 import { EFFECTS } from "../effects/registry";
-import { STAGE, VERTICAL_PERSON, VERTICAL_STAGE_VARS, VERTICAL_LAYOUT, verticalBand, getAspect } from "../stage";
+import { STAGE, VERTICAL_PERSON, VERTICAL_STAGE_VARS, VERTICAL_LAYOUT, verticalBand, getAspect, buildCardComposition, cardCompositionAt, cardCameraStyle, usesExplicitCamera } from "../stage";
 import safePortrait from "../assets/safe-area-916.png";
 import safeLandscape from "../assets/safe-area-169.png";
 import { VerticalCardFit } from "./VerticalCardFit";
@@ -443,6 +444,13 @@ export function Canvas({
   const refinedPip = (pipPlacement?.mode === "free" || pipPlacement?.mode === "group") && pipSource === videoUrl;
   const pip = overlayMode ? pipCard != null : pipCard != null && camIn;
   const pipClass = pipCard ? PIP_KINDS[pipCard.kind](pipParams) : "";
+  const aspect = getAspect();
+  const allCards = overlayDoc?.cards;
+  const composition = useMemo(() => buildCardComposition(aspect, allCards ?? [],
+    (kind) => EFFECTS.find((def) => def.id === kind)?.vTier), [aspect, allCards]);
+  const explicitCamera = pip || (composition.length > 0 && overlayCards?.some((card) =>
+    usesExplicitCamera(card, EFFECTS.find((def) => def.id === card.kind), !!videoUrl)));
+  const camera = overlayMode && videoUrl && now !== undefined ? cardCompositionAt(composition, now, explicitCamera) : null;
 
   return (
     <BreathContext.Provider value={!!breath}>
@@ -502,7 +510,10 @@ export function Canvas({
                       ...(timed ? { transition: "none" } : {}),
                     } as React.CSSProperties;
                   })()
-                : { transform: `scale(${videoScale ?? 1})`, ...(overlayMode ? { transition: "none" } : {}) }
+                : camera ? cardCameraStyle(camera, videoScale ?? 1) : {
+                    transform: `scale(${videoScale ?? 1})`,
+                    ...(overlayMode ? { transition: "none" } : {}),
+                  }
             }
             autoPlay={!overlayMode}
             loop={!overlayMode}
@@ -589,7 +600,7 @@ export function Canvas({
                       stageScale={scale}
                       fxScale={fxScale}
                       animSpeed={animSpeed ?? 1}
-                      frame={cardFrame(sample, card)}
+                      frame={cardFrame(sample, card, def.selfExit)}
                       time={sample}
                       start={card.start}
                       playing={!measurement && playing}

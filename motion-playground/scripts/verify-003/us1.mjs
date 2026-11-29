@@ -18,6 +18,7 @@ const fps = 30;
 const lastFrame = 135;
 const statStart = 0.2;
 const statEnd = 4.7;
+const cardBaseline = new URL("../../../specs/004-expand-overlay-library/card-baseline.json", import.meta.url);
 
 async function command(file, args, options = {}) {
   const { stdout } = await run(file, args, { timeout: 120_000, maxBuffer: 32 * 1024 * 1024, ...options });
@@ -361,19 +362,24 @@ async function verifyLibraryReplay(context, file) {
 }
 
 async function verifyTimedRegistry(context) {
+  const { legacy } = JSON.parse(await readFile(cardBaseline, "utf8"));
+  // 与 003 和 004 首批实测的无素材样稿一致。完整库的注册与带素材卡由 004 验收。
+  const checkedKinds = [...Object.keys(legacy), "pro-bars", "waterfall-bridge", "caption-reveal", "section-head"];
   const page = await context.browser.newPage();
   try {
     await page.setViewport({ width, height, deviceScaleFactor: 1 });
     await page.goto(context.url);
-    const cards = await page.evaluate(async () => {
+    const registry = await page.evaluate(async () => {
       const { EFFECTS } = await import("/src/effects/registry.ts");
-      return EFFECTS.map(({ id }, i) => ({
-        id, kind: id, start: i * 5 + 0.25, end: i * 5 + 4,
-        seg: id === "stat-proof" ? "dim-check" : undefined,
-        params: { speed: 1.25, dimAt: i * 5 + 2 },
-      }));
+      return EFFECTS.map(({ id }) => id);
     });
-    assert.equal(cards.length, 20);
+    assert.equal(new Set(registry).size, registry.length);
+    for (const id of checkedKinds) assert.ok(registry.includes(id), `缺少回归卡 ${id}`);
+    const cards = registry.filter((id) => checkedKinds.includes(id)).map((id, i) => ({
+      id, kind: id, start: i * 5 + 0.25, end: i * 5 + 4,
+      seg: id === "stat-proof" ? "dim-check" : undefined,
+      params: { speed: 1.25, dimAt: i * 5 + 2 },
+    }));
     const doc = { aspect: "9:16", breath: true, cards };
     await page.evaluateOnNewDocument((json) => { window.__EXPORT_DOC = json; }, JSON.stringify(doc));
     await page.goto(`${context.url}/?export=1&spd=1.6`);
@@ -406,8 +412,11 @@ async function verifyTimedRegistry(context) {
         await sample(card.start + 2.5, card.id);
         const backward = await sample(card.start + 1.3, card.id);
         const after = await sample(card.end, card.id);
+        const identical = JSON.stringify(direct) === JSON.stringify(backward);
         results.push({ kind: card.kind, before: before === null, after: after === null,
-          elements: direct?.length, identical: JSON.stringify(direct) === JSON.stringify(backward) });
+          elements: direct?.length, identical,
+          diff: identical ? undefined : direct?.map((value, index) => ({ value, backward: backward?.[index] }))
+            .filter((pair) => JSON.stringify(pair.value) !== JSON.stringify(pair.backward)).slice(0, 3) });
       }
       const card = cards.find(({ kind }) => kind === "stat-proof");
       await sample(card.start + 1.3, card.id);

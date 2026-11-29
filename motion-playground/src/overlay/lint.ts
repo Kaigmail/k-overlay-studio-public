@@ -167,12 +167,9 @@ export function lintOverlay(
       });
     }
 
-    // warn: 吃口播视频的卡没给素材 —— 预览走 PIP 直接搬你导入的那条,看得到人;
-    // 导出只在填了 camSrc(或全局 doc.cam)时才把人烤进透明层,不填就导出一个空框。
-    // 预览和成片不一致且没有任何提示,是最容易白导一次的坑,所以在导出前拦一下。
+    // 旧运镜卡会在预览借用全局口播。新增库的 camSrc 是显式素材槽，空值时不移动口播人物。
     if (!ruleOff(c, "missing-cam")) {
-      const takesCam = def.controls?.some((x) => (x as { key?: string }).key === "camSrc");
-      if (takesCam && !c.params?.camSrc && !doc.cam) {
+      if (c.kind === "focus-card" && !c.params?.camSrc && !doc.cam) {
         push({
           level: "warn",
           cardId: c.id,

@@ -9,6 +9,7 @@ import { EFFECT_GROUPS } from "../effects/registry";
 import { kindColor } from "../effects/kindColor";
 import type { OverlayCard } from "../overlay/types";
 import { BREATH_STILL } from "../effects/breath";
+import { supportsCardComposition, type Aspect } from "../stage";
 
 interface ParamsPanelProps {
   /** 查不到时是 undefined:编排里可能混进不认识的卡,
@@ -20,6 +21,7 @@ interface ParamsPanelProps {
   card?: OverlayCard | null;
   /** 时间轴模式但没选卡:显示空状态引导 */
   editMode?: boolean;
+  aspect: Aspect;
   cardTime: number;
   canLocateCard: boolean;
   onLocateCard: (card: OverlayCard) => void;
@@ -107,6 +109,7 @@ export const SFX_OPTIONS = [
 
 // 单卡盖过顶栏整片「呼吸感」:没设跟随全局,关掉就是这张卡不微动(见 effects/breath.tsx)
 const BREATH_CONTROL: Control = { key: "breath", label: "呼吸感(此卡)", type: "toggle" };
+const COMPOSITION_CONTROL: Control = { key: "followCardComposition", label: "跟随卡片构图", type: "toggle" };
 
 const SFX_CONTROL: Control = {
   key: "sfx",
@@ -127,7 +130,7 @@ const GROUP_META: { id: Group; label: string; en: string }[] = [
 ];
 
 function groupOf(c: Control): Group {
-  if (["offsetX", "offsetY", "position", "side", "corner", "scale"].includes(c.key))
+  if (["offsetX", "offsetY", "position", "side", "corner", "scale", COMPOSITION_CONTROL.key].includes(c.key))
     return "layout";
   if (c.key === "speed" || c.key === "sfx") return "timing";
   if (c.type === "range" && (c.unit === "ms" || c.unit === "s")) return "timing";
@@ -352,10 +355,12 @@ function ControlRow({
   // toggle
   return (
     <label className="ctrl ctrl-toggle">
-      <span>{control.label}</span>
+      <span id={fieldId}>{control.label}</span>
       <button
         className={`switch ${value ? "is-on" : ""}`}
+        type="button"
         role="switch"
+        aria-labelledby={fieldId}
         aria-checked={Boolean(value)}
         onClick={() => onChange(!value)}
       >
@@ -390,13 +395,13 @@ function renderControl(
       </div>
     );
   }
-  if (c.key === "camSrc")
+  if (c.type === "text" && (c.accept || /(?:Src|Img)\d*$/.test(c.key)))
     return (
       <MediaRow
         key={c.key}
-        label="口播视频(烤进导出 · 需 H264)"
-        accept="video/*"
-        noun="口播文件"
+        label={c.key === "camSrc" ? "口播视频(烤进导出 · 需 H264)" : c.label}
+        accept={c.accept || (c.key === "camSrc" ? "video/*" : "image/*,video/mp4,video/quicktime,video/webm")}
+        noun={c.key === "camSrc" ? "口播文件" : "素材"}
         value={params[c.key]}
         onChange={(v) => onChange(c.key, v)}
       />
@@ -420,6 +425,7 @@ export function ParamsPanel({
   onChange,
   card,
   editMode,
+  aspect,
   cardTime,
   canLocateCard,
   onLocateCard,
@@ -497,15 +503,17 @@ export function ParamsPanel({
   }
 
   // 所有控件(含通用大小/速度)按组归类,顺序:内容 → 节奏 → 样式 → 落位
-  const own = effect.controls;
+  const own = effect.controls.filter(({ key }) => !effect.hideControls?.includes(key));
   // 通用控件给卡自带的同名控件让位:卡自己带了 speed 这类同名控件时,
   // 再叠通用 SPEED_CONTROL 就是两个滑杆写同一个参数 + React 重复 key
   const ownKeys = new Set(own.map((c) => c.key));
+  const canFollowComposition = editMode && card && aspect === "9:16" && supportsCardComposition(effect.vTier);
   const universal = [
     SCALE_CONTROL,
     SPEED_CONTROL,
     SFX_CONTROL,
     ...(card && editMode && !BREATH_STILL.has(effect.id) ? [BREATH_CONTROL] : []),
+    ...(canFollowComposition ? [COMPOSITION_CONTROL] : []),
   ].filter((c) => !ownKeys.has(c.key));
   const all: Control[] = [...own, ...universal];
   const isRing = effect.id === "ring-metric";
@@ -516,6 +524,9 @@ export function ParamsPanel({
     ...(curve && { normalize: (text: string) => normalizeCurvePoints(text, true) }),
   } : undefined;
   const controlRows = (c: Control) => {
+    if (c === COMPOSITION_CONTROL) {
+      return <ControlRow key={c.key} control={c} value={params[c.key] === true} onChange={(value) => onChange(c.key, value)} />;
+    }
     const wholeNumber = effect.id === "stat-proof" && c.key === "value";
     const ringNumber = isRing && ["value", "max"].includes(c.key);
     const curve = effect.id === "growth-curve" && c.key === "points";

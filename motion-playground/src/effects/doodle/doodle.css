@@ -1,0 +1,7 @@
+.hud.dd-root { width: 900px; color: var(--dd-ink, #26384b); --dd-paper: #fff9ea; --dd-accent: #e56550; }
+.dd-root > div { width: 100%; }
+.dd-art { display: block; width: 100%; overflow: visible; font-family: "KaiTi", "STKaiti", "Microsoft YaHei", sans-serif; font-weight: 600; }
+.dd-art text { stroke: none; }
+.dd-eyebrow { font-family: ui-monospace, monospace; font-size: 13px; letter-spacing: 2px; fill: var(--hud-ink-doc, currentColor); opacity: .55; }
+.stage[data-ratio="v"] .dd-root { width: 900px; }
+.dd-arrow-handle { fill:var(--dd-accent); stroke:white; stroke-width:3; cursor:move; touch-action:none; }

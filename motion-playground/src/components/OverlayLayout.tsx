@@ -4,7 +4,7 @@ import { cardGroup, frameOf, own, paintCards, restorePlacementParams, type Box, 
 import { isVisibleAt } from "../overlay/export-preset";
 import type { OverlayCard, OverlayDoc } from "../overlay/types";
 import type { CardPlacement } from "../overlay/refinement";
-import { fitBox, VerticalCardFit } from "./VerticalCardFit";
+import { fitBox, VerticalCardFit, visibleContentRoots } from "./VerticalCardFit";
 
 const GAP = 28;
 const roots = ".hud-anchor, .slot, .chapter-plate, .ctrack-cue, [data-focus-copy], [data-focus-frame]";
@@ -22,8 +22,8 @@ function union(boxes: Box[]): Box {
 
 function metrics(element: HTMLElement, stage: HTMLElement, zoom: number): Box | undefined {
   const bounds = stage.getBoundingClientRect();
-  let parts = [...element.querySelectorAll<HTMLElement>(roots)];
-  if (!parts.length) parts = [...element.querySelectorAll<HTMLElement>(".hud:not(.ctrack)")];
+  const anchors = visibleContentRoots(element, roots);
+  const parts = anchors.length ? anchors : visibleContentRoots(element, ".hud:not(.ctrack)");
   const boxes = parts.filter((part) => !parts.some((other) => other !== part && other.contains(part))).map((part) => {
     const b = part.getBoundingClientRect();
     return { x: (b.x - bounds.x) / zoom - stage.clientLeft, y: (b.y - bounds.y) / zoom - stage.clientTop, w: b.width / zoom, h: b.height / zoom };
@@ -241,7 +241,7 @@ export function OverlayLayout({ doc, time, render, onLayout }: {
             {keepGroupShape ? (
               <div className="seg-stack detached-card-shape" data-seg-head="">{render(card, time, false)}</div>
             ) : (
-              <VerticalCardFit band={band} placement={card.params}>{render(card, time, false)}</VerticalCardFit>
+              <VerticalCardFit band={band} placement={card.params} manuallyPlaced={current?.mode === "free"}>{render(card, time, false)}</VerticalCardFit>
             )}
           </div>
         );

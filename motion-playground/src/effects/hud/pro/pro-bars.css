@@ -1,0 +1,9 @@
+/* ProBars 的作者透视层由 K 锚点定位，卡片框以内可拖拽、缩放。 */
+.pro-bars-field { overflow: clip; }
+.pro-bars-plane { position: absolute; pointer-events: none; }
+.pro-bars-plane .pro-world { position: absolute; transform-style: preserve-3d; }
+.pro-bars-plane .pro-plate {
+  position: absolute;
+  inset: 0;
+  box-shadow: -30px 50px 90px rgb(0 0 0 / 55%);
+}

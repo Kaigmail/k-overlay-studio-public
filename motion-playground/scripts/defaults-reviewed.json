@@ -1,82 +1,1994 @@
 {
+  "action-band": {
+    "hash": "09a9ae5a3c22",
+    "file": "src\\effects\\hud\\ActionBand.tsx"
+  },
+  "aim-hit": {
+    "hash": "6c2aadb9394a",
+    "file": "src\\effects\\hud\\AimHit.tsx"
+  },
+  "ambient-wash": {
+    "hash": "685a32612504",
+    "file": "src\\effects\\hud\\AmbientWash.tsx"
+  },
+  "audience-stay": {
+    "hash": "0008c76454ca",
+    "file": "src\\effects\\hud\\AudienceStay.tsx"
+  },
+  "bar-race": {
+    "hash": "ca8c53ff8c1d",
+    "file": "src\\effects\\hud\\BarRace.tsx"
+  },
+  "before-after-lanes": {
+    "hash": "8036f5d60e80",
+    "file": "src\\effects\\hud\\BeforeAfterLanes.tsx"
+  },
   "blur-text": {
     "hash": "8f38a94332a3",
-    "file": "src/effects/hud/BlurText.tsx"
+    "file": "src\\effects\\hud\\BlurText.tsx"
+  },
+  "brand-backdrop": {
+    "hash": "9313b8632d9c",
+    "file": "src\\effects\\hud\\BrandBackdrop.tsx"
+  },
+  "bubble-pack": {
+    "hash": "a942b376f8ee",
+    "file": "src\\effects\\hud\\narrative\\BubblePack.tsx"
+  },
+  "bullet-target": {
+    "hash": "31384bf2fc3c",
+    "file": "src\\effects\\hud\\narrative\\BulletTarget.tsx"
+  },
+  "burst-halo": {
+    "hash": "78148820c59d",
+    "file": "src\\effects\\hud\\BurstHalo.tsx"
+  },
+  "cam-frame": {
+    "hash": "824ce666022c",
+    "file": "src\\effects\\hud\\CamFrame.tsx"
+  },
+  "cam-pan": {
+    "hash": "d991acac8187",
+    "file": "src\\effects\\hud\\CamPan.tsx"
+  },
+  "candle-ticker": {
+    "hash": "713b465e3009",
+    "file": "src\\effects\\hud\\narrative\\CandleTicker.tsx"
+  },
+  "caption-bounce": {
+    "hash": "f637d3195d0c",
+    "file": "src\\effects\\captions\\bounce.tsx"
+  },
+  "caption-drop": {
+    "hash": "8f4c3494de3e",
+    "file": "src\\effects\\captions\\drop.tsx"
+  },
+  "caption-editorial": {
+    "hash": "6d41de3bda22",
+    "file": "src\\effects\\captions\\editorial.tsx"
+  },
+  "caption-elastic": {
+    "hash": "94830b8dc961",
+    "file": "src\\effects\\captions\\elastic.tsx"
+  },
+  "caption-flip": {
+    "hash": "90c602ad2827",
+    "file": "src\\effects\\captions\\flip.tsx"
+  },
+  "caption-focus": {
+    "hash": "b23fae28d095",
+    "file": "src\\effects\\captions\\focus.tsx"
+  },
+  "caption-glitch": {
+    "hash": "e10450d57fdd",
+    "file": "src\\effects\\captions\\glitch.tsx"
+  },
+  "caption-highlight": {
+    "hash": "f14a285679fd",
+    "file": "src\\effects\\captions\\highlight.tsx"
+  },
+  "caption-karaoke": {
+    "hash": "d6df55e36d2c",
+    "file": "src\\effects\\captions\\karaoke.tsx"
+  },
+  "caption-neon": {
+    "hash": "2d278a1b632f",
+    "file": "src\\effects\\captions\\neon.tsx"
+  },
+  "caption-orbit": {
+    "hash": "7ea039359458",
+    "file": "src\\effects\\captions\\orbit.tsx"
+  },
+  "caption-outline": {
+    "hash": "b5256878c21a",
+    "file": "src\\effects\\captions\\outline.tsx"
+  },
+  "caption-reveal": {
+    "hash": "d2e2bf5a1067",
+    "file": "src\\effects\\captions\\reveal.tsx"
+  },
+  "caption-shutter": {
+    "hash": "89f311f12ab5",
+    "file": "src\\effects\\captions\\shutter.tsx"
+  },
+  "caption-slam": {
+    "hash": "f7ff53e672d3",
+    "file": "src\\effects\\captions\\slam.tsx"
+  },
+  "caption-slide": {
+    "hash": "487bdfb477ab",
+    "file": "src\\effects\\captions\\slide.tsx"
+  },
+  "caption-split": {
+    "hash": "88ed469fe70e",
+    "file": "src\\effects\\captions\\split.tsx"
+  },
+  "caption-stream": {
+    "hash": "78a225032def",
+    "file": "src\\effects\\hud\\narrative\\CaptionStream.tsx"
   },
   "caption-track": {
     "hash": "3d718126ae6e",
-    "file": "src/effects/hud/CaptionTrack.tsx"
+    "file": "src\\effects\\hud\\CaptionTrack.tsx"
+  },
+  "caption-tracking": {
+    "hash": "9f65b028e190",
+    "file": "src\\effects\\captions\\tracking.tsx"
+  },
+  "caption-typewriter": {
+    "hash": "4ef515000a06",
+    "file": "src\\effects\\captions\\typewriter.tsx"
+  },
+  "caption-underline": {
+    "hash": "3a89575210ec",
+    "file": "src\\effects\\captions\\underline.tsx"
+  },
+  "caption-wave": {
+    "hash": "6642d21c9e4b",
+    "file": "src\\effects\\captions\\wave.tsx"
+  },
+  "caption-wipe": {
+    "hash": "442ef1f59c1f",
+    "file": "src\\effects\\captions\\wipe.tsx"
+  },
+  "caption-zoom": {
+    "hash": "aebaac8f8585",
+    "file": "src\\effects\\captions\\zoom.tsx"
+  },
+  "card-swap": {
+    "hash": "aa21c156ff03",
+    "file": "src\\effects\\hud\\CardSwap.tsx"
   },
   "chapter-bar": {
     "hash": "90f87b7ecbe9",
-    "file": "src/effects/hud/ChapterBar.tsx"
+    "file": "src\\effects\\hud\\ChapterBar.tsx"
+  },
+  "char-assemble": {
+    "hash": "f2d0e1b5b58f",
+    "file": "src\\effects\\hud\\CharAssemble.tsx"
+  },
+  "chat-volley": {
+    "hash": "869488dd1fb9",
+    "file": "src\\effects\\hud\\ChatVolley.tsx"
   },
   "checklist": {
     "hash": "6092ee834bf2",
-    "file": "src/effects/hud/Checklist.tsx"
+    "file": "src\\effects\\hud\\Checklist.tsx"
+  },
+  "chip-cluster": {
+    "hash": "7be5c7e28c32",
+    "file": "src\\effects\\hud\\ChipCluster.tsx"
+  },
+  "clip-flow": {
+    "hash": "06955d5601d8",
+    "file": "src\\effects\\hud\\ClipFlow.tsx"
+  },
+  "clip-parade": {
+    "hash": "282ce912b79d",
+    "file": "src\\effects\\hud\\ClipParade.tsx"
+  },
+  "clip-ring": {
+    "hash": "6550fce647cf",
+    "file": "src\\effects\\hud\\ClipRing.tsx"
+  },
+  "clock-promise": {
+    "hash": "498c84aafab7",
+    "file": "src\\effects\\hud\\ClockPromise.tsx"
+  },
+  "column-stack": {
+    "hash": "5821d4833501",
+    "file": "src\\effects\\hud\\ColumnStack.tsx"
+  },
+  "compare-bars": {
+    "hash": "9d2d6a0652c5",
+    "file": "src\\effects\\hud\\CompareBars.tsx"
+  },
+  "compare-split": {
+    "hash": "3704fb387185",
+    "file": "src\\effects\\CompareSplit.tsx"
+  },
+  "compare-wipe": {
+    "hash": "db7e2027a809",
+    "file": "src\\effects\\hud\\CompareWipe.tsx"
+  },
+  "compound-bars": {
+    "hash": "1530409959f3",
+    "file": "src\\effects\\hud\\CompoundBars.tsx"
+  },
+  "confetti-pop": {
+    "hash": "914545a86cfa",
+    "file": "src\\effects\\hud\\ConfettiPop.tsx"
+  },
+  "converge": {
+    "hash": "2c431282bbc9",
+    "file": "src\\effects\\hud\\Converge.tsx"
+  },
+  "cost-collapse": {
+    "hash": "dc527a47971e",
+    "file": "src\\effects\\hud\\CostCollapse.tsx"
+  },
+  "cost-cut": {
+    "hash": "c102c28b443b",
+    "file": "src\\effects\\hud\\CostCut.tsx"
+  },
+  "cover-flow": {
+    "hash": "d1b0efd1c980",
+    "file": "src\\effects\\hud\\CoverFlow.tsx"
+  },
+  "cover-stack": {
+    "hash": "15d22f230664",
+    "file": "src\\effects\\hud\\CoverStack.tsx"
+  },
+  "cyber-access": {
+    "hash": "0ad793d037a7",
+    "file": "src\\effects\\packs\\cyber-access.tsx"
+  },
+  "cyber-alert": {
+    "hash": "e03ddd60c28a",
+    "file": "src\\effects\\packs\\cyber-alert.tsx"
+  },
+  "cyber-data": {
+    "hash": "5fff3a2271ef",
+    "file": "src\\effects\\packs\\cyber-data.tsx"
+  },
+  "cyber-energy": {
+    "hash": "bebfd5618c6a",
+    "file": "src\\effects\\packs\\cyber-energy.tsx"
+  },
+  "cyber-flow": {
+    "hash": "3aa515968f1a",
+    "file": "src\\effects\\packs\\cyber-flow.tsx"
+  },
+  "cyber-hologram": {
+    "hash": "74312c284d89",
+    "file": "src\\effects\\packs\\cyber-hologram.tsx"
+  },
+  "cyber-identity": {
+    "hash": "75e8a916d6e0",
+    "file": "src\\effects\\packs\\cyber-identity.tsx"
+  },
+  "cyber-map": {
+    "hash": "cd67f05c7947",
+    "file": "src\\effects\\packs\\cyber-map.tsx"
+  },
+  "cyber-mission": {
+    "hash": "03fa6eaa7ce1",
+    "file": "src\\effects\\packs\\cyber-mission.tsx"
+  },
+  "cyber-neon": {
+    "hash": "2ab67e23f9e8",
+    "file": "src\\effects\\packs\\cyber-neon.tsx"
+  },
+  "cyber-network": {
+    "hash": "57dbbac2e770",
+    "file": "src\\effects\\packs\\cyber-network.tsx"
+  },
+  "cyber-radar": {
+    "hash": "c2b89b83db65",
+    "file": "src\\effects\\packs\\cyber-radar.tsx"
+  },
+  "cyber-spectrum": {
+    "hash": "4a593711a00d",
+    "file": "src\\effects\\packs\\cyber-spectrum.tsx"
+  },
+  "cyber-target": {
+    "hash": "169699ac6bfa",
+    "file": "src\\effects\\packs\\cyber-target.tsx"
+  },
+  "cyber-terminal": {
+    "hash": "c21ea60898af",
+    "file": "src\\effects\\packs\\cyber-terminal.tsx"
+  },
+  "decrypt-text": {
+    "hash": "e7559b5aa0f4",
+    "file": "src\\effects\\hud\\DecryptText.tsx"
+  },
+  "demo-rail": {
+    "hash": "643ba7c08437",
+    "file": "src\\effects\\hud\\DemoRail.tsx"
+  },
+  "demo-tour": {
+    "hash": "8fcf54dc2923",
+    "file": "src\\effects\\hud\\DemoTour.tsx"
+  },
+  "diverge-lines": {
+    "hash": "c79e03c1f8bd",
+    "file": "src\\effects\\hud\\DivergeLines.tsx"
+  },
+  "doc-scroll": {
+    "hash": "cd9ae1986f02",
+    "file": "src\\effects\\hud\\DocScroll.tsx"
+  },
+  "donut-split": {
+    "hash": "79cf8b85f79e",
+    "file": "src\\effects\\hud\\narrative\\DonutSplit.tsx"
+  },
+  "doodle-arrow": {
+    "hash": "1c097bccba7f",
+    "file": "src\\effects\\doodle\\Arrow.tsx"
+  },
+  "doodle-before-after": {
+    "hash": "90779532f2c0",
+    "file": "src\\effects\\doodle\\BeforeAfter.tsx"
+  },
+  "doodle-circle": {
+    "hash": "f77bd28f5873",
+    "file": "src\\effects\\doodle\\Circle.tsx"
+  },
+  "doodle-icon": {
+    "hash": "f4db2c17af48",
+    "file": "src\\effects\\doodle\\Icon.tsx"
+  },
+  "doodle-process": {
+    "hash": "a18353152e64",
+    "file": "src\\effects\\doodle\\Process.tsx"
+  },
+  "doodle-relationship": {
+    "hash": "067280e487cb",
+    "file": "src\\effects\\doodle\\Relationship.tsx"
+  },
+  "doodle-scene": {
+    "hash": "d9e7835ccfda",
+    "file": "src\\effects\\doodle\\Scene.tsx"
+  },
+  "doodle-sem-bars": {
+    "hash": "75e99cb682ae",
+    "file": "src\\effects\\packs\\semanticDefs.tsx"
+  },
+  "doodle-sem-checklist": {
+    "hash": "47988fe02c4b",
+    "file": "src\\effects\\packs\\semanticDefs.tsx"
+  },
+  "doodle-sem-formula": {
+    "hash": "775cece6f5f1",
+    "file": "src\\effects\\packs\\semanticDefs.tsx"
+  },
+  "doodle-sem-metric": {
+    "hash": "ac93e5a4f782",
+    "file": "src\\effects\\packs\\semanticDefs.tsx"
+  },
+  "doodle-sem-quote": {
+    "hash": "9cc64a7e1b27",
+    "file": "src\\effects\\packs\\semanticDefs.tsx"
+  },
+  "doodle-sem-warning": {
+    "hash": "37f2372a9a4a",
+    "file": "src\\effects\\packs\\semanticDefs.tsx"
+  },
+  "doodle-speech": {
+    "hash": "1e336826b78e",
+    "file": "src\\effects\\doodle\\Speech.tsx"
+  },
+  "doodle-stickman": {
+    "hash": "eab7b2da5ec6",
+    "file": "src\\effects\\doodle\\Stickman.tsx"
+  },
+  "dot-crowd": {
+    "hash": "89b590f32eec",
+    "file": "src\\effects\\hud\\DotCrowd.tsx"
+  },
+  "drop-arrow": {
+    "hash": "30938924da07",
+    "file": "src\\effects\\hud\\DropArrow.tsx"
+  },
+  "duo-title": {
+    "hash": "ebe1200b7664",
+    "file": "src\\effects\\hud\\DuoTitle.tsx"
+  },
+  "dust-field": {
+    "hash": "7764aacac94a",
+    "file": "src\\effects\\hud\\DustField.tsx"
+  },
+  "ecosystem-hub": {
+    "hash": "b3bb3bb2beb0",
+    "file": "src\\effects\\hud\\EcosystemHub.tsx"
   },
   "entity-chips": {
     "hash": "2bce8c76cd90",
-    "file": "src/effects/hud/EntityChips.tsx"
+    "file": "src\\effects\\hud\\EntityChips.tsx"
+  },
+  "fact-stack": {
+    "hash": "6fe6ef182c62",
+    "file": "src\\effects\\hud\\FactStack.tsx"
+  },
+  "feature-tree": {
+    "hash": "66bb0984aca4",
+    "file": "src\\effects\\hud\\FeatureTree.tsx"
+  },
+  "fin-alert": {
+    "hash": "91b43cfa786f",
+    "file": "src\\effects\\hud\\fin\\FinAlert.tsx"
+  },
+  "fin-bars": {
+    "hash": "ac9f9c1f3a87",
+    "file": "src\\effects\\hud\\fin\\FinBars.tsx"
+  },
+  "fin-bigno": {
+    "hash": "c06dc07195a2",
+    "file": "src\\effects\\hud\\fin\\FinBigno.tsx"
+  },
+  "fin-callout": {
+    "hash": "a1513219aa24",
+    "file": "src\\effects\\hud\\fin\\FinCallout.tsx"
+  },
+  "fin-chapter": {
+    "hash": "3f4c2bef4586",
+    "file": "src\\effects\\hud\\fin\\FinChapter.tsx"
+  },
+  "fin-cine": {
+    "hash": "5ea0038b3c29",
+    "file": "src\\effects\\hud\\fin\\FinCine.tsx"
+  },
+  "fin-constellation": {
+    "hash": "2459f8465d80",
+    "file": "src\\effects\\hud\\fin\\FinConstellation.tsx"
+  },
+  "fin-cover": {
+    "hash": "43ded3bbde5a",
+    "file": "src\\effects\\hud\\fin\\FinCover.tsx"
+  },
+  "fin-dates": {
+    "hash": "a5a866b4eeb3",
+    "file": "src\\effects\\hud\\fin\\FinDates.tsx"
+  },
+  "fin-deck": {
+    "hash": "f40271119339",
+    "file": "src\\effects\\hud\\fin\\FinDeck.tsx"
+  },
+  "fin-duel": {
+    "hash": "7b48b87ec18b",
+    "file": "src\\effects\\hud\\fin\\FinDuel.tsx"
+  },
+  "fin-duo": {
+    "hash": "39da4682e183",
+    "file": "src\\effects\\hud\\fin\\FinDuo.tsx"
+  },
+  "fin-entry": {
+    "hash": "cd52753510bf",
+    "file": "src\\effects\\hud\\fin\\FinEntry.tsx"
+  },
+  "fin-exhibit": {
+    "hash": "08821d598556",
+    "file": "src\\effects\\hud\\fin\\FinExhibit.tsx"
+  },
+  "fin-figure": {
+    "hash": "6ee64b5b5207",
+    "file": "src\\effects\\hud\\fin\\FinFigure.tsx"
+  },
+  "fin-flank": {
+    "hash": "6918545fa1f3",
+    "file": "src\\effects\\hud\\fin\\FinFlank.tsx"
+  },
+  "fin-flipboard": {
+    "hash": "e13a6ba6c2b4",
+    "file": "src\\effects\\hud\\fin\\FinFlipboard.tsx"
+  },
+  "fin-focus": {
+    "hash": "66183cc88472",
+    "file": "src\\effects\\hud\\fin\\FinFocus.tsx"
+  },
+  "fin-follow": {
+    "hash": "81ac76a17d34",
+    "file": "src\\effects\\hud\\fin\\FinFollow.tsx"
+  },
+  "fin-footnote": {
+    "hash": "7b1f0bf08a12",
+    "file": "src\\effects\\hud\\fin\\FinFootnote.tsx"
+  },
+  "fin-hourglass": {
+    "hash": "761fc6914bb8",
+    "file": "src\\effects\\hud\\fin\\FinHourglass.tsx"
+  },
+  "fin-ledger": {
+    "hash": "5e5887ade4b2",
+    "file": "src\\effects\\hud\\fin\\FinLedger.tsx"
+  },
+  "fin-line": {
+    "hash": "ad3b0be201c5",
+    "file": "src\\effects\\hud\\fin\\FinLine.tsx"
+  },
+  "fin-loupe": {
+    "hash": "7cd02a26de33",
+    "file": "src\\effects\\hud\\fin\\FinLoupe.tsx"
+  },
+  "fin-macro": {
+    "hash": "d218b4287013",
+    "file": "src\\effects\\hud\\fin\\FinMacro.tsx"
+  },
+  "fin-matrix": {
+    "hash": "70a96abb5cb9",
+    "file": "src\\effects\\hud\\fin\\FinMatrix.tsx"
+  },
+  "fin-next": {
+    "hash": "f2f49f309b6f",
+    "file": "src\\effects\\hud\\fin\\FinNext.tsx"
+  },
+  "fin-orbit": {
+    "hash": "b5b3a8fc7d01",
+    "file": "src\\effects\\hud\\fin\\FinOrbit.tsx"
+  },
+  "fin-orbitcam": {
+    "hash": "f16dfc681692",
+    "file": "src\\effects\\hud\\fin\\FinOrbitCam.tsx"
+  },
+  "fin-page": {
+    "hash": "ab377678125e",
+    "file": "src\\effects\\hud\\fin\\FinPage.tsx"
+  },
+  "fin-path": {
+    "hash": "72ea4ba8f29d",
+    "file": "src\\effects\\hud\\fin\\FinPath.tsx"
+  },
+  "fin-pip": {
+    "hash": "bbf798592609",
+    "file": "src\\effects\\hud\\fin\\FinPipCam.tsx"
+  },
+  "fin-plate": {
+    "hash": "30e7336be401",
+    "file": "src\\effects\\hud\\fin\\FinPlate.tsx"
+  },
+  "fin-progress": {
+    "hash": "12c91f982a6d",
+    "file": "src\\effects\\hud\\fin\\FinProgress.tsx"
+  },
+  "fin-quote": {
+    "hash": "d56c0d2473ad",
+    "file": "src\\effects\\hud\\fin\\FinQuote.tsx"
+  },
+  "fin-rail": {
+    "hash": "f77c6befbc20",
+    "file": "src\\effects\\hud\\fin\\FinRail.tsx"
+  },
+  "fin-ring": {
+    "hash": "3152982f2e7c",
+    "file": "src\\effects\\hud\\fin\\FinRing.tsx"
+  },
+  "fin-screen": {
+    "hash": "39c0d7d3539c",
+    "file": "src\\effects\\hud\\fin\\FinScreen.tsx"
+  },
+  "fin-seal": {
+    "hash": "1f1f2e49c194",
+    "file": "src\\effects\\hud\\fin\\FinSeal.tsx"
+  },
+  "fin-slider": {
+    "hash": "7fbfbe998ebe",
+    "file": "src\\effects\\hud\\fin\\FinSlider.tsx"
+  },
+  "fin-spark": {
+    "hash": "2afb169ff231",
+    "file": "src\\effects\\hud\\fin\\FinSpark.tsx"
+  },
+  "fin-splitcam": {
+    "hash": "0422caa373a4",
+    "file": "src\\effects\\hud\\fin\\FinSplitCam.tsx"
+  },
+  "fin-spot": {
+    "hash": "19786e9deadd",
+    "file": "src\\effects\\hud\\fin\\FinSpot.tsx"
+  },
+  "fin-standee": {
+    "hash": "b2d88e6133e3",
+    "file": "src\\effects\\hud\\fin\\FinStandee.tsx"
+  },
+  "fin-strike": {
+    "hash": "a71f9c70068c",
+    "file": "src\\effects\\hud\\fin\\FinStrike.tsx"
+  },
+  "fin-sub": {
+    "hash": "2bc2fd82f0b7",
+    "file": "src\\effects\\hud\\fin\\FinSub.tsx"
+  },
+  "fin-subbar": {
+    "hash": "2bc2fd82f0b7",
+    "file": "src\\effects\\hud\\fin\\FinSubBar.tsx"
+  },
+  "fin-subfocus": {
+    "hash": "2bc2fd82f0b7",
+    "file": "src\\effects\\hud\\fin\\FinSubFocus.tsx"
+  },
+  "fin-table": {
+    "hash": "009cf8ea6f5f",
+    "file": "src\\effects\\hud\\fin\\FinTable.tsx"
+  },
+  "fin-tag": {
+    "hash": "d22314fb9656",
+    "file": "src\\effects\\hud\\fin\\FinTag.tsx"
+  },
+  "fin-tick": {
+    "hash": "ae5c06de409b",
+    "file": "src\\effects\\hud\\fin\\FinTick.tsx"
+  },
+  "fin-ticker": {
+    "hash": "e13a6ba6c2b4",
+    "file": "src\\effects\\hud\\fin\\FinTicker.tsx"
+  },
+  "fin-title": {
+    "hash": "b815506859bf",
+    "file": "src\\effects\\hud\\fin\\FinTitle.tsx"
+  },
+  "fin-tree": {
+    "hash": "66d5339cb387",
+    "file": "src\\effects\\hud\\fin\\FinTree.tsx"
+  },
+  "fin-verdict": {
+    "hash": "995b5161be03",
+    "file": "src\\effects\\hud\\fin\\FinVerdict.tsx"
+  },
+  "fin-wall": {
+    "hash": "7c4f63f7b6bc",
+    "file": "src\\effects\\hud\\fin\\FinWall.tsx"
+  },
+  "fin-wedge": {
+    "hash": "80b4c728458c",
+    "file": "src\\effects\\hud\\fin\\FinWedge.tsx"
+  },
+  "fit-split": {
+    "hash": "bce7380f2494",
+    "file": "src\\effects\\hud\\FitSplit.tsx"
+  },
+  "flip-knock": {
+    "hash": "4ffd7d58c3f4",
+    "file": "src\\effects\\hud\\FlipKnock.tsx"
+  },
+  "flip-reel": {
+    "hash": "e75579b3d363",
+    "file": "src\\effects\\hud\\FlipReel.tsx"
+  },
+  "flow-chart": {
+    "hash": "0f5b50ca2540",
+    "file": "src\\effects\\hud\\FlowChart.tsx"
   },
   "focus-card": {
     "hash": "e1f7f4ddf78b",
-    "file": "src/effects/hud/FocusCard.tsx"
+    "file": "src\\effects\\hud\\FocusCard.tsx"
+  },
+  "focus-takeover": {
+    "hash": "0c61cbdcd8c2",
+    "file": "src\\effects\\hud\\FocusTakeover.tsx"
+  },
+  "follow-cta": {
+    "hash": "ebed46575cf6",
+    "file": "src\\effects\\hud\\FollowCta.tsx"
+  },
+  "formula-pill": {
+    "hash": "f7b5cdb10db9",
+    "file": "src\\effects\\hud\\FormulaPill.tsx"
+  },
+  "frost-screen": {
+    "hash": "f2a22311ae8e",
+    "file": "src\\effects\\hud\\FrostScreen.tsx"
+  },
+  "galton-dist": {
+    "hash": "9c1569f6a95a",
+    "file": "src\\effects\\hud\\narrative\\GaltonDist.tsx"
+  },
+  "ghost-video": {
+    "hash": "2dd14408d707",
+    "file": "src\\effects\\hud\\GhostVideo.tsx"
+  },
+  "glass-button": {
+    "hash": "f78b2f43cb2b",
+    "file": "src\\effects\\packs\\glass-button.tsx"
+  },
+  "glass-card": {
+    "hash": "7227257d14c5",
+    "file": "src\\effects\\packs\\glass-card.tsx"
+  },
+  "glass-orb": {
+    "hash": "64cfa37a03ed",
+    "file": "src\\effects\\packs\\glass-orb.tsx"
+  },
+  "glass-pane": {
+    "hash": "63097f845be1",
+    "file": "src\\effects\\hud\\GlassPane.tsx"
+  },
+  "glass-panel": {
+    "hash": "09c583a653d4",
+    "file": "src\\effects\\packs\\glass-panel.tsx"
+  },
+  "glass-sem-balance": {
+    "hash": "412d88639e2f",
+    "file": "src\\effects\\packs\\semanticDefs.tsx"
+  },
+  "glass-sem-bars": {
+    "hash": "621e5dc90bf2",
+    "file": "src\\effects\\packs\\semanticDefs.tsx"
+  },
+  "glass-sem-compare": {
+    "hash": "2fa7fc7b8727",
+    "file": "src\\effects\\packs\\semanticDefs.tsx"
+  },
+  "glass-sem-cycle": {
+    "hash": "e1df07841b11",
+    "file": "src\\effects\\packs\\semanticDefs.tsx"
+  },
+  "glass-sem-funnel": {
+    "hash": "5f025cfdec96",
+    "file": "src\\effects\\packs\\semanticDefs.tsx"
+  },
+  "glass-sem-metric": {
+    "hash": "a2d19f39f000",
+    "file": "src\\effects\\packs\\semanticDefs.tsx"
+  },
+  "glass-sem-quote": {
+    "hash": "80e8435d7858",
+    "file": "src\\effects\\packs\\semanticDefs.tsx"
+  },
+  "glass-sem-steps": {
+    "hash": "bbf01199eff7",
+    "file": "src\\effects\\packs\\semanticDefs.tsx"
+  },
+  "glass-sem-timeline": {
+    "hash": "135367c23f1f",
+    "file": "src\\effects\\packs\\semanticDefs.tsx"
+  },
+  "glass-sem-warning": {
+    "hash": "9d66d0b3760b",
+    "file": "src\\effects\\packs\\semanticDefs.tsx"
+  },
+  "glass-tag": {
+    "hash": "46fb06821dcb",
+    "file": "src\\effects\\packs\\glass-tag.tsx"
+  },
+  "glow-badges": {
+    "hash": "34e66f88c87d",
+    "file": "src\\effects\\hud\\GlowBadges.tsx"
+  },
+  "growth-bars": {
+    "hash": "a2536060ede9",
+    "file": "src\\effects\\hud\\narrative\\GrowthBars.tsx"
   },
   "growth-curve": {
     "hash": "8b4948ec3561",
-    "file": "src/effects/hud/GrowthCurve.tsx"
+    "file": "src\\effects\\hud\\GrowthCurve.tsx"
+  },
+  "hand-lift": {
+    "hash": "303f9368b05f",
+    "file": "src\\effects\\hud\\HandLift.tsx"
+  },
+  "hand-off": {
+    "hash": "86bd9dbbfe37",
+    "file": "src\\effects\\hud\\HandOff.tsx"
+  },
+  "heat-calendar": {
+    "hash": "d9a5db69555d",
+    "file": "src\\effects\\hud\\narrative\\HeatCalendar.tsx"
+  },
+  "icon-pop": {
+    "hash": "d8e55ba3118c",
+    "file": "src\\effects\\hud\\IconPop.tsx"
+  },
+  "icon-swarm": {
+    "hash": "c079f8c3d33f",
+    "file": "src\\effects\\hud\\IconSwarm.tsx"
+  },
+  "icon-veto": {
+    "hash": "db94d120787a",
+    "file": "src\\effects\\hud\\IconVeto.tsx"
+  },
+  "info-board": {
+    "hash": "a7f4f5cf2496",
+    "file": "src\\effects\\hud\\InfoBoard.tsx"
+  },
+  "karaoke-line": {
+    "hash": "e8715792f45b",
+    "file": "src\\effects\\hud\\KaraokeLine.tsx"
+  },
+  "kinetic-bounce": {
+    "hash": "7104a36552d5",
+    "file": "src\\effects\\packs\\kinetic-bounce.tsx"
+  },
+  "kinetic-focus": {
+    "hash": "ff19dfbc338a",
+    "file": "src\\effects\\packs\\kinetic-focus.tsx"
+  },
+  "kinetic-hero": {
+    "hash": "627024ecce71",
+    "file": "src\\effects\\packs\\kinetic-hero.tsx"
+  },
+  "kinetic-keyword": {
+    "hash": "2422ba9eb7ef",
+    "file": "src\\effects\\packs\\kinetic-keyword.tsx"
+  },
+  "kinetic-reveal": {
+    "hash": "6077dc4ebb1b",
+    "file": "src\\effects\\packs\\kinetic-reveal.tsx"
+  },
+  "kinetic-rotate": {
+    "hash": "af335a415f44",
+    "file": "src\\effects\\packs\\kinetic-rotate.tsx"
+  },
+  "kinetic-sem-compare": {
+    "hash": "588d26429719",
+    "file": "src\\effects\\packs\\semanticDefs.tsx"
+  },
+  "kinetic-sem-formula": {
+    "hash": "0ac5210ad2b6",
+    "file": "src\\effects\\packs\\semanticDefs.tsx"
+  },
+  "kinetic-sem-metric": {
+    "hash": "2668c3a9ab1b",
+    "file": "src\\effects\\packs\\semanticDefs.tsx"
+  },
+  "kinetic-sem-proscons": {
+    "hash": "1861a0025b68",
+    "file": "src\\effects\\packs\\semanticDefs.tsx"
+  },
+  "kinetic-sem-quote": {
+    "hash": "d290984c263a",
+    "file": "src\\effects\\packs\\semanticDefs.tsx"
+  },
+  "kinetic-sem-steps": {
+    "hash": "a1b847944714",
+    "file": "src\\effects\\packs\\semanticDefs.tsx"
+  },
+  "kinetic-sem-warning": {
+    "hash": "f781e26b61a5",
+    "file": "src\\effects\\packs\\semanticDefs.tsx"
+  },
+  "kinetic-slide": {
+    "hash": "15baf3d61005",
+    "file": "src\\effects\\packs\\kinetic-slide.tsx"
+  },
+  "kinetic-stretch": {
+    "hash": "be35fb5bad59",
+    "file": "src\\effects\\packs\\kinetic-stretch.tsx"
+  },
+  "kinetic-words": {
+    "hash": "b8fd7d780e10",
+    "file": "src\\effects\\hud\\KineticWords.tsx"
+  },
+  "layout-shot": {
+    "hash": "37bb01503f13",
+    "file": "src\\effects\\hud\\LayoutShot.tsx"
+  },
+  "letter-glitch": {
+    "hash": "f99f09f3e45e",
+    "file": "src\\effects\\hud\\LetterGlitch.tsx"
+  },
+  "library-fill": {
+    "hash": "8523ca8a8c7e",
+    "file": "src\\effects\\hud\\LibraryFill.tsx"
+  },
+  "light-sweep": {
+    "hash": "201640a32c1a",
+    "file": "src\\effects\\hud\\LightSweep.tsx"
+  },
+  "like-save": {
+    "hash": "578c61b07117",
+    "file": "src\\effects\\hud\\LikeSave.tsx"
+  },
+  "line-story": {
+    "hash": "453221b3cc7b",
+    "file": "src\\effects\\hud\\narrative\\LineStory.tsx"
+  },
+  "magic-bento": {
+    "hash": "6515e5c15697",
+    "file": "src\\effects\\hud\\MagicBento.tsx"
+  },
+  "map-territory": {
+    "hash": "3387db186289",
+    "file": "src\\effects\\hud\\MapTerritory.tsx"
+  },
+  "marker-highlight": {
+    "hash": "f3aed11f84a3",
+    "file": "src\\effects\\hud\\MarkerHighlight.tsx"
+  },
+  "metric-focus": {
+    "hash": "632836c2442a",
+    "file": "src\\effects\\MetricFocus.tsx"
+  },
+  "multiply-grid": {
+    "hash": "ad7e8b04e9f5",
+    "file": "src\\effects\\hud\\MultiplyGrid.tsx"
+  },
+  "number-beats": {
+    "hash": "63e5e5207bdd",
+    "file": "src\\effects\\hud\\NumberBeats.tsx"
   },
   "odometer": {
     "hash": "c32549c9352b",
-    "file": "src/effects/hud/Odometer.tsx"
+    "file": "src\\effects\\hud\\Odometer.tsx"
+  },
+  "outline-tree": {
+    "hash": "38563dfcaa78",
+    "file": "src\\effects\\hud\\OutlineTree.tsx"
+  },
+  "pain-cross": {
+    "hash": "5ba4d4259517",
+    "file": "src\\effects\\hud\\PainCross.tsx"
+  },
+  "pain-points": {
+    "hash": "3451e8f06e33",
+    "file": "src\\effects\\hud\\PainPoints.tsx"
+  },
+  "pain-shatter": {
+    "hash": "e54b1a82cb75",
+    "file": "src\\effects\\hud\\PainShatter.tsx"
+  },
+  "pain-vortex": {
+    "hash": "e3ec2469c299",
+    "file": "src\\effects\\hud\\PainVortex.tsx"
+  },
+  "pareto-split": {
+    "hash": "ca1629b8c570",
+    "file": "src\\effects\\hud\\narrative\\ParetoSplit.tsx"
+  },
+  "phone-shot": {
+    "hash": "10b7313aa8ca",
+    "file": "src\\effects\\hud\\PhoneShot.tsx"
+  },
+  "photo-halo": {
+    "hash": "e61c9543740c",
+    "file": "src\\effects\\hud\\PhotoHalo.tsx"
   },
   "pin-board": {
     "hash": "a0a83bc8caaf",
-    "file": "src/effects/hud/PinBoard.tsx"
+    "file": "src\\effects\\hud\\PinBoard.tsx"
+  },
+  "pip-shrink": {
+    "hash": "53edae646631",
+    "file": "src\\effects\\hud\\PipShrink.tsx"
+  },
+  "preset-motion-board": {
+    "hash": "11aa4551ee48",
+    "file": "src\\effects\\hud\\PresetMotionBoard.tsx"
+  },
+  "pro-article": {
+    "hash": "fa3f9b129957",
+    "file": "src\\effects\\hud\\pro\\ProArticle.tsx"
+  },
+  "pro-bars": {
+    "hash": "7862759c9d99",
+    "file": "src\\effects\\hud\\pro\\ProBars.tsx"
+  },
+  "pro-block": {
+    "hash": "ae0986c79e65",
+    "file": "src\\effects\\hud\\pro\\ProBlock.tsx"
+  },
+  "pro-callout": {
+    "hash": "3eacfb7c2085",
+    "file": "src\\effects\\hud\\pro\\ProCallout.tsx"
+  },
+  "pro-case": {
+    "hash": "a1e4dcaaf0ef",
+    "file": "src\\effects\\hud\\pro\\ProCase.tsx"
+  },
+  "pro-chapter": {
+    "hash": "313c00af3861",
+    "file": "src\\effects\\hud\\pro\\ProChapter.tsx"
+  },
+  "pro-check": {
+    "hash": "fa3f6c0b9e72",
+    "file": "src\\effects\\hud\\pro\\ProCheck.tsx"
+  },
+  "pro-compare": {
+    "hash": "218f9329ae24",
+    "file": "src\\effects\\hud\\pro\\ProCompare.tsx"
+  },
+  "pro-contact": {
+    "hash": "a52fcdadeb19",
+    "file": "src\\effects\\hud\\pro\\ProContact.tsx"
+  },
+  "pro-cornercam": {
+    "hash": "9450a53f1ae7",
+    "file": "src\\effects\\hud\\pro\\ProCornercam.tsx"
+  },
+  "pro-cover": {
+    "hash": "105c1e7e4bbf",
+    "file": "src\\effects\\hud\\pro\\ProCover.tsx"
+  },
+  "pro-credential": {
+    "hash": "502fd1224199",
+    "file": "src\\effects\\hud\\pro\\ProCredential.tsx"
+  },
+  "pro-deadline": {
+    "hash": "fdbdf4897752",
+    "file": "src\\effects\\hud\\pro\\ProDeadline.tsx"
+  },
+  "pro-dimension": {
+    "hash": "6bb60d748b97",
+    "file": "src\\effects\\hud\\pro\\ProDimension.tsx"
+  },
+  "pro-element": {
+    "hash": "4bf0edae97d7",
+    "file": "src\\effects\\hud\\pro\\ProElement.tsx"
+  },
+  "pro-evidence": {
+    "hash": "5f41193490c7",
+    "file": "src\\effects\\hud\\pro\\ProEvidence.tsx"
+  },
+  "pro-exhibit": {
+    "hash": "ec177baf7ce9",
+    "file": "src\\effects\\hud\\pro\\ProExhibit.tsx"
+  },
+  "pro-figure": {
+    "hash": "ae40a2eff7ca",
+    "file": "src\\effects\\hud\\pro\\ProFigure.tsx"
+  },
+  "pro-flank": {
+    "hash": "230555d01f10",
+    "file": "src\\effects\\hud\\pro\\ProFlank.tsx"
+  },
+  "pro-flow": {
+    "hash": "506c53f19f3c",
+    "file": "src\\effects\\hud\\pro\\ProFlow.tsx"
+  },
+  "pro-footnote": {
+    "hash": "f4d65772bbc7",
+    "file": "src\\effects\\hud\\pro\\ProFootnote.tsx"
+  },
+  "pro-gallery": {
+    "hash": "355da0575a4e",
+    "file": "src\\effects\\hud\\pro\\ProGallery.tsx"
+  },
+  "pro-invite": {
+    "hash": "47d32b343b72",
+    "file": "src\\effects\\hud\\pro\\ProInvite.tsx"
+  },
+  "pro-keyword": {
+    "hash": "22a25b35707e",
+    "file": "src\\effects\\hud\\pro\\ProKeyword.tsx"
+  },
+  "pro-ledger": {
+    "hash": "73f5b1255f47",
+    "file": "src\\effects\\hud\\pro\\ProLedger.tsx"
+  },
+  "pro-line": {
+    "hash": "84de864a2f41",
+    "file": "src\\effects\\hud\\pro\\ProLine.tsx"
+  },
+  "pro-listing": {
+    "hash": "eb90de182165",
+    "file": "src\\effects\\hud\\pro\\ProListing.tsx"
+  },
+  "pro-nameplate": {
+    "hash": "2bfb7fda87d4",
+    "file": "src\\effects\\hud\\pro\\ProNameplate.tsx"
+  },
+  "pro-note": {
+    "hash": "d088a3f7b693",
+    "file": "src\\effects\\hud\\pro\\ProNote.tsx"
+  },
+  "pro-pip": {
+    "hash": "ce55a5afdc56",
+    "file": "src\\effects\\hud\\pro\\ProPip.tsx"
+  },
+  "pro-points": {
+    "hash": "8ccf59f86c6e",
+    "file": "src\\effects\\hud\\pro\\ProPoints.tsx"
+  },
+  "pro-progress": {
+    "hash": "84a50466395b",
+    "file": "src\\effects\\hud\\pro\\ProProgress.tsx"
+  },
+  "pro-quote": {
+    "hash": "726637c17d98",
+    "file": "src\\effects\\hud\\pro\\ProQuote.tsx"
+  },
+  "pro-range": {
+    "hash": "2631317ee1bf",
+    "file": "src\\effects\\hud\\pro\\ProRange.tsx"
+  },
+  "pro-rank": {
+    "hash": "ef01c71a2fcc",
+    "file": "src\\effects\\hud\\pro\\ProRank.tsx"
+  },
+  "pro-redline": {
+    "hash": "973cf94b4827",
+    "file": "src\\effects\\hud\\pro\\ProRedline.tsx"
+  },
+  "pro-risk": {
+    "hash": "11e5d6e709de",
+    "file": "src\\effects\\hud\\pro\\ProRisk.tsx"
+  },
+  "pro-screen": {
+    "hash": "444089e018d9",
+    "file": "src\\effects\\hud\\pro\\ProScreen.tsx"
+  },
+  "pro-sectionbar": {
+    "hash": "84a50466395b",
+    "file": "src\\effects\\hud\\pro\\ProSectionbar.tsx"
+  },
+  "pro-share": {
+    "hash": "da7318797e7b",
+    "file": "src\\effects\\hud\\pro\\ProShare.tsx"
+  },
+  "pro-shelf": {
+    "hash": "56c6d65870ea",
+    "file": "src\\effects\\hud\\pro\\ProShelf.tsx"
+  },
+  "pro-split": {
+    "hash": "4df707831a30",
+    "file": "src\\effects\\hud\\pro\\ProSplit.tsx"
+  },
+  "pro-splitcam": {
+    "hash": "2f835a98dd8b",
+    "file": "src\\effects\\hud\\pro\\ProSplitcam.tsx"
+  },
+  "pro-steps": {
+    "hash": "d95248306631",
+    "file": "src\\effects\\hud\\pro\\ProSteps.tsx"
+  },
+  "pro-sub": {
+    "hash": "e16ecd6e164e",
+    "file": "src\\effects\\hud\\pro\\ProSub.tsx"
+  },
+  "pro-subbar": {
+    "hash": "e16ecd6e164e",
+    "file": "src\\effects\\hud\\pro\\ProSubbar.tsx"
+  },
+  "pro-subfocus": {
+    "hash": "e16ecd6e164e",
+    "file": "src\\effects\\hud\\pro\\ProSubfocus.tsx"
+  },
+  "pro-table": {
+    "hash": "f49c63e7f422",
+    "file": "src\\effects\\hud\\pro\\ProTable.tsx"
+  },
+  "pro-term": {
+    "hash": "adf5bcdb04a1",
+    "file": "src\\effects\\hud\\pro\\ProTerm.tsx"
+  },
+  "pro-timeline": {
+    "hash": "3237a2f8b396",
+    "file": "src\\effects\\hud\\pro\\ProTimeline.tsx"
+  },
+  "pro-title": {
+    "hash": "3c111b707f36",
+    "file": "src\\effects\\hud\\pro\\ProTitle.tsx"
+  },
+  "pro-toc": {
+    "hash": "d04026c00efb",
+    "file": "src\\effects\\hud\\pro\\ProToc.tsx"
+  },
+  "pro-topic": {
+    "hash": "1f6245133f1a",
+    "file": "src\\effects\\hud\\pro\\ProTopic.tsx"
+  },
+  "pro-tree": {
+    "hash": "12e21698fadd",
+    "file": "src\\effects\\hud\\pro\\ProTree.tsx"
+  },
+  "pro-underline": {
+    "hash": "726637c17d98",
+    "file": "src\\effects\\hud\\pro\\ProUnderline.tsx"
+  },
+  "pro-verdict": {
+    "hash": "eae33237aa2a",
+    "file": "src\\effects\\hud\\pro\\ProVerdict.tsx"
+  },
+  "pro-wipe": {
+    "hash": "b8b5f40073e9",
+    "file": "src\\effects\\hud\\pro\\ProWipe.tsx"
+  },
+  "project-window": {
+    "hash": "be0b018caf81",
+    "file": "src\\effects\\hud\\ProjectWindow.tsx"
+  },
+  "proof-shot": {
+    "hash": "5eb96eb0f713",
+    "file": "src\\effects\\hud\\ProofShot.tsx"
+  },
+  "proof-wall": {
+    "hash": "860b9b2b7d10",
+    "file": "src\\effects\\hud\\ProofWall.tsx"
   },
   "punch-pill": {
     "hash": "9c54343fc4ea",
-    "file": "src/effects/hud/PunchPill.tsx"
+    "file": "src\\effects\\hud\\PunchPill.tsx"
+  },
+  "punch-zoom": {
+    "hash": "2ebd64129429",
+    "file": "src\\effects\\hud\\PunchZoom.tsx"
+  },
+  "quad-map": {
+    "hash": "cfc195d38d60",
+    "file": "src\\effects\\hud\\QuadMap.tsx"
+  },
+  "quote-cite": {
+    "hash": "f16d9683ccc5",
+    "file": "src\\effects\\hud\\QuoteCite.tsx"
   },
   "quote-lockup": {
     "hash": "f052c9f61b03",
-    "file": "src/effects/QuoteLockup.tsx"
+    "file": "src\\effects\\QuoteLockup.tsx"
+  },
+  "radar-profile": {
+    "hash": "c80594b67134",
+    "file": "src\\effects\\hud\\narrative\\RadarProfile.tsx"
   },
   "rank-bars": {
     "hash": "1e986f5e195e",
-    "file": "src/effects/hud/RankBars.tsx"
+    "file": "src\\effects\\hud\\RankBars.tsx"
+  },
+  "replicate-loop": {
+    "hash": "96c032108168",
+    "file": "src\\effects\\hud\\ReplicateLoop.tsx"
+  },
+  "reuse-slots": {
+    "hash": "437e8969ff1c",
+    "file": "src\\effects\\hud\\ReuseSlots.tsx"
   },
   "ring-metric": {
     "hash": "6f3638292a4f",
-    "file": "src/effects/hud/RingMetric.tsx"
+    "file": "src\\effects\\hud\\RingMetric.tsx"
+  },
+  "rolling-letters": {
+    "hash": "2ed759484763",
+    "file": "src\\effects\\hud\\RollingLetters.tsx"
+  },
+  "rose-bloom": {
+    "hash": "c4087211a6a7",
+    "file": "src\\effects\\hud\\narrative\\RoseBloom.tsx"
+  },
+  "rule-card": {
+    "hash": "736995064de7",
+    "file": "src\\effects\\hud\\RuleCard.tsx"
+  },
+  "scale-swap": {
+    "hash": "ebf1299ffd3c",
+    "file": "src\\effects\\hud\\ScaleSwap.tsx"
+  },
+  "scatter-cluster": {
+    "hash": "9d74c3b96098",
+    "file": "src\\effects\\hud\\narrative\\ScatterCluster.tsx"
+  },
+  "scrap-album": {
+    "hash": "c8fb58e2d9c2",
+    "file": "src\\effects\\hud\\scrap\\ScrapAlbum.tsx"
+  },
+  "scrap-arrow": {
+    "hash": "6664edd45cc0",
+    "file": "src\\effects\\hud\\scrap\\ScrapArrow.tsx"
+  },
+  "scrap-badge": {
+    "hash": "0d560d868af2",
+    "file": "src\\effects\\hud\\scrap\\ScrapBadge.tsx"
+  },
+  "scrap-band": {
+    "hash": "d6f4e47f2e9a",
+    "file": "src\\effects\\hud\\scrap\\ScrapBand.tsx"
+  },
+  "scrap-bars": {
+    "hash": "bed49f4ae622",
+    "file": "src\\effects\\hud\\scrap\\ScrapBars.tsx"
+  },
+  "scrap-before": {
+    "hash": "f063503a90a0",
+    "file": "src\\effects\\hud\\scrap\\ScrapBefore.tsx"
+  },
+  "scrap-board": {
+    "hash": "6d188c4099e6",
+    "file": "src\\effects\\hud\\scrap\\ScrapBoard.tsx"
+  },
+  "scrap-bubble": {
+    "hash": "820e20e8ee88",
+    "file": "src\\effects\\hud\\scrap\\ScrapBubble.tsx"
+  },
+  "scrap-calendar": {
+    "hash": "cd67346f2d65",
+    "file": "src\\effects\\hud\\scrap\\ScrapCalendar.tsx"
+  },
+  "scrap-camphoto": {
+    "hash": "58eda54a7e32",
+    "file": "src\\effects\\hud\\scrap\\ScrapCamPhoto.tsx"
+  },
+  "scrap-camsplit": {
+    "hash": "62df8a33b1ef",
+    "file": "src\\effects\\hud\\scrap\\ScrapCamSplit.tsx"
+  },
+  "scrap-camtorn": {
+    "hash": "6212740ebd54",
+    "file": "src\\effects\\hud\\scrap\\ScrapCamTorn.tsx"
+  },
+  "scrap-chapter": {
+    "hash": "0bcc9d0712eb",
+    "file": "src\\effects\\hud\\scrap\\ScrapChapter.tsx"
+  },
+  "scrap-chapterstrip": {
+    "hash": "08b769d59e7b",
+    "file": "src\\effects\\hud\\scrap\\ScrapChapterStrip.tsx"
+  },
+  "scrap-checklist": {
+    "hash": "a471411d62e7",
+    "file": "src\\effects\\hud\\scrap\\ScrapChecklist.tsx"
+  },
+  "scrap-circle": {
+    "hash": "28472cfc9ad6",
+    "file": "src\\effects\\hud\\scrap\\ScrapCircle.tsx"
+  },
+  "scrap-clip": {
+    "hash": "c506ff0a18b1",
+    "file": "src\\effects\\hud\\scrap\\ScrapClip.tsx"
+  },
+  "scrap-comment": {
+    "hash": "92ecbfd7a520",
+    "file": "src\\effects\\hud\\scrap\\ScrapComment.tsx"
+  },
+  "scrap-corner": {
+    "hash": "891a9cd15615",
+    "file": "src\\effects\\hud\\scrap\\ScrapCorner.tsx"
+  },
+  "scrap-crumple": {
+    "hash": "b6e5791d4ff6",
+    "file": "src\\effects\\hud\\scrap\\ScrapCrumple.tsx"
+  },
+  "scrap-cutout": {
+    "hash": "4801eb148b21",
+    "file": "src\\effects\\hud\\scrap\\ScrapCutout.tsx"
+  },
+  "scrap-flow": {
+    "hash": "1452aa33981d",
+    "file": "src\\effects\\hud\\scrap\\ScrapFlow.tsx"
+  },
+  "scrap-follow": {
+    "hash": "8648aaa9887e",
+    "file": "src\\effects\\hud\\scrap\\ScrapFollow.tsx"
+  },
+  "scrap-frame": {
+    "hash": "9e475986c5cc",
+    "file": "src\\effects\\hud\\scrap\\ScrapFrame.tsx"
+  },
+  "scrap-giant": {
+    "hash": "e010979670c2",
+    "file": "src\\effects\\hud\\scrap\\ScrapGiant.tsx"
+  },
+  "scrap-highlight": {
+    "hash": "ef93862737a2",
+    "file": "src\\effects\\hud\\scrap\\ScrapHighlight.tsx"
+  },
+  "scrap-index": {
+    "hash": "9bfd1e2fdfa4",
+    "file": "src\\effects\\hud\\scrap\\ScrapIndex.tsx"
+  },
+  "scrap-line": {
+    "hash": "b78c872d0853",
+    "file": "src\\effects\\hud\\scrap\\ScrapLine.tsx"
+  },
+  "scrap-map": {
+    "hash": "1182cbe8b894",
+    "file": "src\\effects\\hud\\scrap\\ScrapMap.tsx"
+  },
+  "scrap-name": {
+    "hash": "6c4fc9424914",
+    "file": "src\\effects\\hud\\scrap\\ScrapName.tsx"
+  },
+  "scrap-note": {
+    "hash": "df289b8dbebb",
+    "file": "src\\effects\\hud\\scrap\\ScrapNote.tsx"
+  },
+  "scrap-notes": {
+    "hash": "3d010331ce99",
+    "file": "src\\effects\\hud\\scrap\\ScrapNotes.tsx"
+  },
+  "scrap-number": {
+    "hash": "7a0dcd953379",
+    "file": "src\\effects\\hud\\scrap\\ScrapNumber.tsx"
+  },
+  "scrap-pie": {
+    "hash": "1557c0b7a87a",
+    "file": "src\\effects\\hud\\scrap\\ScrapPie.tsx"
+  },
+  "scrap-polaroid": {
+    "hash": "43f655d14c73",
+    "file": "src\\effects\\hud\\scrap\\ScrapPolaroid.tsx"
+  },
+  "scrap-progress": {
+    "hash": "02032cefe7a8",
+    "file": "src\\effects\\hud\\scrap\\ScrapProgress.tsx"
+  },
+  "scrap-punch": {
+    "hash": "6b74f89f0d72",
+    "file": "src\\effects\\hud\\scrap\\ScrapPunch.tsx"
+  },
+  "scrap-rank": {
+    "hash": "a977ce550e9e",
+    "file": "src\\effects\\hud\\scrap\\ScrapRank.tsx"
+  },
+  "scrap-receipt": {
+    "hash": "0518b67c2d55",
+    "file": "src\\effects\\hud\\scrap\\ScrapReceipt.tsx"
+  },
+  "scrap-recipe": {
+    "hash": "c31570a59181",
+    "file": "src\\effects\\hud\\scrap\\ScrapRecipe.tsx"
+  },
+  "scrap-relation": {
+    "hash": "ba671f859774",
+    "file": "src\\effects\\hud\\scrap\\ScrapRelation.tsx"
+  },
+  "scrap-ruler": {
+    "hash": "915063f066be",
+    "file": "src\\effects\\hud\\scrap\\ScrapRuler.tsx"
+  },
+  "scrap-spread": {
+    "hash": "10f3e60d064c",
+    "file": "src\\effects\\hud\\scrap\\ScrapSpread.tsx"
+  },
+  "scrap-stamp": {
+    "hash": "a73d391e50ad",
+    "file": "src\\effects\\hud\\scrap\\ScrapStamp.tsx"
+  },
+  "scrap-sticker": {
+    "hash": "f170b2fa3925",
+    "file": "src\\effects\\hud\\scrap\\ScrapSticker.tsx"
+  },
+  "scrap-strike": {
+    "hash": "f4eaa8ef30a8",
+    "file": "src\\effects\\hud\\scrap\\ScrapStrike.tsx"
+  },
+  "scrap-subcut": {
+    "hash": "64da2b86bad9",
+    "file": "src\\effects\\hud\\scrap\\ScrapSubCut.tsx"
+  },
+  "scrap-subhand": {
+    "hash": "eec13f6407aa",
+    "file": "src\\effects\\hud\\scrap\\ScrapSubHand.tsx"
+  },
+  "scrap-subtape": {
+    "hash": "eec13f6407aa",
+    "file": "src\\effects\\hud\\scrap\\ScrapSubTape.tsx"
+  },
+  "scrap-table": {
+    "hash": "dd9b5fff170c",
+    "file": "src\\effects\\hud\\scrap\\ScrapTable.tsx"
+  },
+  "scrap-tabs": {
+    "hash": "c13b28f1a6a2",
+    "file": "src\\effects\\hud\\scrap\\ScrapTabs.tsx"
+  },
+  "scrap-tag": {
+    "hash": "33789e90931a",
+    "file": "src\\effects\\hud\\scrap\\ScrapTag.tsx"
+  },
+  "scrap-tear": {
+    "hash": "72482b39d18d",
+    "file": "src\\effects\\hud\\scrap\\ScrapTear.tsx"
+  },
+  "scrap-tickets": {
+    "hash": "09eb4421adf0",
+    "file": "src\\effects\\hud\\scrap\\ScrapTickets.tsx"
+  },
+  "scrap-title": {
+    "hash": "ff37abe9a15e",
+    "file": "src\\effects\\hud\\scrap\\ScrapTitle.tsx"
+  },
+  "scrap-versus": {
+    "hash": "a49dcae9161e",
+    "file": "src\\effects\\hud\\scrap\\ScrapVersus.tsx"
+  },
+  "scrap-wall": {
+    "hash": "3ea69421ecb6",
+    "file": "src\\effects\\hud\\scrap\\ScrapWall.tsx"
+  },
+  "screen-demo": {
+    "hash": "53e54fca504c",
+    "file": "src\\effects\\hud\\ScreenDemo.tsx"
+  },
+  "section-head": {
+    "hash": "bfd2a78e8aea",
+    "file": "src\\effects\\hud\\SectionHead.tsx"
+  },
+  "share-shift": {
+    "hash": "c705b785ae64",
+    "file": "src\\effects\\hud\\narrative\\ShareShift.tsx"
+  },
+  "shot-pop": {
+    "hash": "87a68f610521",
+    "file": "src\\effects\\hud\\ShotPop.tsx"
+  },
+  "slam-quote": {
+    "hash": "4793618aba40",
+    "file": "src\\effects\\hud\\SlamQuote.tsx"
+  },
+  "slope-rank": {
+    "hash": "4cb0cf117886",
+    "file": "src\\effects\\hud\\narrative\\SlopeRank.tsx"
+  },
+  "space-tour": {
+    "hash": "841908d9d3e8",
+    "file": "src\\effects\\hud\\SpaceTour.tsx"
+  },
+  "spectrum-marker": {
+    "hash": "ba2e9a88ab80",
+    "file": "src\\effects\\hud\\narrative\\SpectrumMarker.tsx"
+  },
+  "stack-share": {
+    "hash": "7ad286d39cd5",
+    "file": "src\\effects\\hud\\StackShare.tsx"
+  },
+  "stair-bars": {
+    "hash": "be5494c42a1e",
+    "file": "src\\effects\\hud\\StairBars.tsx"
   },
   "stat-proof": {
     "hash": "0578b9ebba86",
-    "file": "src/effects/hud/StatProof.tsx"
+    "file": "src\\effects\\hud\\StatProof.tsx"
+  },
+  "steer-hint": {
+    "hash": "be9bc577e536",
+    "file": "src\\effects\\hud\\SteerHint.tsx"
+  },
+  "step-climb": {
+    "hash": "74dde609d725",
+    "file": "src\\effects\\hud\\StepClimb.tsx"
   },
   "step-timeline": {
     "hash": "ebf8839e51c0",
-    "file": "src/effects/hud/StepTimeline.tsx"
+    "file": "src\\effects\\hud\\StepTimeline.tsx"
+  },
+  "stepper-flow": {
+    "hash": "2ca94a0e1a2f",
+    "file": "src\\effects\\hud\\StepperFlow.tsx"
+  },
+  "stick-fall": {
+    "hash": "b24de7fc6225",
+    "file": "src\\effects\\hud\\StickFall.tsx"
+  },
+  "stream-river": {
+    "hash": "fde1cb78d28c",
+    "file": "src\\effects\\hud\\narrative\\StreamRiver.tsx"
+  },
+  "strike-flip": {
+    "hash": "611f6f3bc8e2",
+    "file": "src\\effects\\hud\\StrikeFlip.tsx"
+  },
+  "stroke-title": {
+    "hash": "6a62ee7a0b30",
+    "file": "src\\effects\\hud\\StrokeTitle.tsx"
+  },
+  "studio-build": {
+    "hash": "a0399be50b4f",
+    "file": "src\\effects\\hud\\StudioBuild.tsx"
+  },
+  "style-sediment": {
+    "hash": "1b7e942677e4",
+    "file": "src\\effects\\hud\\StyleSediment.tsx"
+  },
+  "table-sort": {
+    "hash": "faf386477bcc",
+    "file": "src\\effects\\hud\\narrative\\TableSort.tsx"
+  },
+  "task-router": {
+    "hash": "5436dbed2f76",
+    "file": "src\\effects\\hud\\TaskRouter.tsx"
+  },
+  "team-up": {
+    "hash": "f04f87f8c22a",
+    "file": "src\\effects\\hud\\TeamUp.tsx"
   },
   "term-card": {
     "hash": "a058f7ed8735",
-    "file": "src/effects/hud/TermCard.tsx"
+    "file": "src\\effects\\hud\\TermCard.tsx"
   },
   "terminal-3d": {
     "hash": "1138894a38db",
-    "file": "src/effects/hud/Terminal3D.tsx"
+    "file": "src\\effects\\hud\\Terminal3D.tsx"
+  },
+  "tier-gate": {
+    "hash": "3e0a572cdc9c",
+    "file": "src\\effects\\hud\\TierGate.tsx"
+  },
+  "timeline-h": {
+    "hash": "4df696f585f8",
+    "file": "src\\effects\\hud\\TimelineH.tsx"
+  },
+  "track-collapse": {
+    "hash": "a6e5c6c798a5",
+    "file": "src\\effects\\hud\\TrackCollapse.tsx"
+  },
+  "treemap-cut": {
+    "hash": "fefd7dc8e178",
+    "file": "src\\effects\\hud\\narrative\\TreemapCut.tsx"
+  },
+  "triple-verdict": {
+    "hash": "7a8910046dcd",
+    "file": "src\\effects\\hud\\TripleVerdict.tsx"
+  },
+  "true-focus": {
+    "hash": "93f9a5bee9a0",
+    "file": "src\\effects\\hud\\TrueFocus.tsx"
   },
   "type-shift": {
     "hash": "69da4c5b596a",
-    "file": "src/effects/hud/TypeShift.tsx"
+    "file": "src\\effects\\hud\\TypeShift.tsx"
   },
   "ui-callout": {
     "hash": "4a4ad66b6c84",
-    "file": "src/effects/hud/UICallout.tsx"
+    "file": "src\\effects\\hud\\UICallout.tsx"
+  },
+  "variety-award": {
+    "hash": "99f7c7344890",
+    "file": "src\\effects\\packs\\variety-award.tsx"
+  },
+  "variety-bubble": {
+    "hash": "91c2fd489c93",
+    "file": "src\\effects\\packs\\variety-bubble.tsx"
+  },
+  "variety-celebrate": {
+    "hash": "58d338722bee",
+    "file": "src\\effects\\packs\\variety-celebrate.tsx"
+  },
+  "variety-countdown": {
+    "hash": "44a8506a168d",
+    "file": "src\\effects\\packs\\variety-countdown.tsx"
+  },
+  "variety-impact": {
+    "hash": "d48f18a897ef",
+    "file": "src\\effects\\packs\\variety-impact.tsx"
+  },
+  "variety-mission": {
+    "hash": "32d6194bf665",
+    "file": "src\\effects\\packs\\variety-mission.tsx"
+  },
+  "variety-nameplate": {
+    "hash": "e852606aa82d",
+    "file": "src\\effects\\packs\\variety-nameplate.tsx"
+  },
+  "variety-photo": {
+    "hash": "a402dc9a0b11",
+    "file": "src\\effects\\packs\\variety-photo.tsx"
+  },
+  "variety-qa": {
+    "hash": "602fe0a24aca",
+    "file": "src\\effects\\packs\\variety-qa.tsx"
+  },
+  "variety-ranking": {
+    "hash": "0260cdf7e463",
+    "file": "src\\effects\\packs\\variety-ranking.tsx"
+  },
+  "variety-reaction": {
+    "hash": "74f789496aa3",
+    "file": "src\\effects\\packs\\variety-reaction.tsx"
+  },
+  "variety-reveal": {
+    "hash": "98a0f800c88b",
+    "file": "src\\effects\\packs\\variety-reveal.tsx"
+  },
+  "variety-score": {
+    "hash": "9ab818eccf26",
+    "file": "src\\effects\\packs\\variety-score.tsx"
+  },
+  "variety-versus": {
+    "hash": "607ab3b8e693",
+    "file": "src\\effects\\packs\\variety-versus.tsx"
+  },
+  "variety-vote": {
+    "hash": "fe6a9382d7fa",
+    "file": "src\\effects\\packs\\variety-vote.tsx"
   },
   "versus-card": {
     "hash": "312ac4854fa6",
-    "file": "src/effects/hud/VersusCard.tsx"
+    "file": "src\\effects\\hud\\VersusCard.tsx"
+  },
+  "video-showcase": {
+    "hash": "ad70cfeabd30",
+    "file": "src\\effects\\hud\\VideoShowcase.tsx"
+  },
+  "waffle-fill": {
+    "hash": "6e1890be842f",
+    "file": "src\\effects\\hud\\narrative\\WaffleFill.tsx"
+  },
+  "warp-title": {
+    "hash": "f77737041a20",
+    "file": "src\\effects\\hud\\WarpTitle.tsx"
+  },
+  "waterfall-bridge": {
+    "hash": "2d3913abfa0f",
+    "file": "src\\effects\\hud\\narrative\\WaterfallBridge.tsx"
+  },
+  "win-lose": {
+    "hash": "de70c78985ff",
+    "file": "src\\effects\\hud\\WinLose.tsx"
+  },
+  "word-flank": {
+    "hash": "39f1aaa2a7fd",
+    "file": "src\\effects\\hud\\WordFlank.tsx"
+  },
+  "word-spin": {
+    "hash": "182191e1762b",
+    "file": "src\\effects\\hud\\WordSpin.tsx"
+  },
+  "zine-headline": {
+    "hash": "9f10808370e5",
+    "file": "src\\effects\\packs\\zine-headline.tsx"
+  },
+  "zine-poster": {
+    "hash": "b037d17560e7",
+    "file": "src\\effects\\packs\\zine-poster.tsx"
+  },
+  "zine-sem-bars": {
+    "hash": "06d8ca5d41f0",
+    "file": "src\\effects\\packs\\semanticDefs.tsx"
+  },
+  "zine-sem-checklist": {
+    "hash": "c9491d7a4a1d",
+    "file": "src\\effects\\packs\\semanticDefs.tsx"
+  },
+  "zine-sem-compare": {
+    "hash": "578cf531d787",
+    "file": "src\\effects\\packs\\semanticDefs.tsx"
+  },
+  "zine-sem-formula": {
+    "hash": "63bdac3ff2ea",
+    "file": "src\\effects\\packs\\semanticDefs.tsx"
+  },
+  "zine-sem-funnel": {
+    "hash": "d8d9a3bf35b7",
+    "file": "src\\effects\\packs\\semanticDefs.tsx"
+  },
+  "zine-sem-metric": {
+    "hash": "d2a467014c6a",
+    "file": "src\\effects\\packs\\semanticDefs.tsx"
+  },
+  "zine-sem-proscons": {
+    "hash": "6157a59c6dc8",
+    "file": "src\\effects\\packs\\semanticDefs.tsx"
+  },
+  "zine-sem-pyramid": {
+    "hash": "8541a7fa3607",
+    "file": "src\\effects\\packs\\semanticDefs.tsx"
+  },
+  "zine-sem-steps": {
+    "hash": "d774ac080bcd",
+    "file": "src\\effects\\packs\\semanticDefs.tsx"
+  },
+  "zine-sem-warning": {
+    "hash": "9c797478fa94",
+    "file": "src\\effects\\packs\\semanticDefs.tsx"
+  },
+  "zine-stamp": {
+    "hash": "9568355bb35c",
+    "file": "src\\effects\\packs\\zine-stamp.tsx"
+  },
+  "zine-tear": {
+    "hash": "ff9063c17063",
+    "file": "src\\effects\\packs\\zine-tear.tsx"
+  },
+  "zine-xerox": {
+    "hash": "d29ef7ef0472",
+    "file": "src\\effects\\packs\\zine-xerox.tsx"
+  },
+  "zy-aside": {
+    "hash": "f396618b4e7f",
+    "file": "src\\effects\\hud\\zongyi\\ZyAside.tsx"
+  },
+  "zy-bar-noodle": {
+    "hash": "96cbd95b7754",
+    "file": "src\\effects\\hud\\zongyi\\ZyBarNoodle.tsx"
+  },
+  "zy-bar-runner": {
+    "hash": "3b51ff0a6b67",
+    "file": "src\\effects\\hud\\zongyi\\ZyBarRunner.tsx"
+  },
+  "zy-cap-ball": {
+    "hash": "331d02c71ce9",
+    "file": "src\\effects\\hud\\zongyi\\ZyCapBall.tsx"
+  },
+  "zy-cap-duet": {
+    "hash": "5101cec4fa49",
+    "file": "src\\effects\\hud\\zongyi\\ZyCapDuet.tsx"
+  },
+  "zy-cap-tiles": {
+    "hash": "da6c52acda55",
+    "file": "src\\effects\\hud\\zongyi\\ZyCapTiles.tsx"
+  },
+  "zy-chapter-blink": {
+    "hash": "00f3fd24889c",
+    "file": "src\\effects\\hud\\zongyi\\ZyChapterBlink.tsx"
+  },
+  "zy-chapter-roll": {
+    "hash": "cb9184981069",
+    "file": "src\\effects\\hud\\zongyi\\ZyChapterRoll.tsx"
+  },
+  "zy-chapter-tag": {
+    "hash": "2fb8f3ead2e5",
+    "file": "src\\effects\\hud\\zongyi\\ZyChapterTag.tsx"
+  },
+  "zy-check-basket": {
+    "hash": "90dce250b17e",
+    "file": "src\\effects\\hud\\zongyi\\ZyCheckBasket.tsx"
+  },
+  "zy-check-pop": {
+    "hash": "b32e6fbc831d",
+    "file": "src\\effects\\hud\\zongyi\\ZyCheckPop.tsx"
+  },
+  "zy-comment-mic": {
+    "hash": "5171e8869e63",
+    "file": "src\\effects\\hud\\zongyi\\ZyCommentMic.tsx"
+  },
+  "zy-corner-eyes": {
+    "hash": "4b7c5a9eadd6",
+    "file": "src\\effects\\hud\\zongyi\\ZyCornerEyes.tsx"
+  },
+  "zy-flip-knock": {
+    "hash": "12a4ba1eb13e",
+    "file": "src\\effects\\hud\\zongyi\\ZyFlipKnock.tsx"
+  },
+  "zy-follow-hand": {
+    "hash": "70f5eb01a7e1",
+    "file": "src\\effects\\hud\\zongyi\\ZyFollowHand.tsx"
+  },
+  "zy-grid-tetris": {
+    "hash": "08e1b5b4cabe",
+    "file": "src\\effects\\hud\\zongyi\\ZyGridTetris.tsx"
+  },
+  "zy-grid-wheel": {
+    "hash": "028a2d9dac52",
+    "file": "src\\effects\\hud\\zongyi\\ZyGridWheel.tsx"
+  },
+  "zy-index-lift": {
+    "hash": "4ccd76c7089f",
+    "file": "src\\effects\\hud\\zongyi\\ZyIndexLift.tsx"
+  },
+  "zy-map-balloons": {
+    "hash": "b2893c488790",
+    "file": "src\\effects\\hud\\zongyi\\ZyMapBalloons.tsx"
+  },
+  "zy-name-bounce": {
+    "hash": "1291a866adc7",
+    "file": "src\\effects\\hud\\zongyi\\ZyNameBounce.tsx"
+  },
+  "zy-name-tag": {
+    "hash": "efc5a032e28f",
+    "file": "src\\effects\\hud\\zongyi\\ZyNameTag.tsx"
+  },
+  "zy-num-jelly": {
+    "hash": "60e1280a190e",
+    "file": "src\\effects\\hud\\zongyi\\ZyNumJelly.tsx"
+  },
+  "zy-num-slot": {
+    "hash": "b0cea4e16a47",
+    "file": "src\\effects\\hud\\zongyi\\ZyNumSlot.tsx"
+  },
+  "zy-pain-tower": {
+    "hash": "9c7987c5f817",
+    "file": "src\\effects\\hud\\zongyi\\ZyPainTower.tsx"
+  },
+  "zy-point-lasso": {
+    "hash": "6d1a4e986296",
+    "file": "src\\effects\\hud\\zongyi\\ZyPointLasso.tsx"
+  },
+  "zy-point-spot": {
+    "hash": "5b62f7663090",
+    "file": "src\\effects\\hud\\zongyi\\ZyPointSpot.tsx"
+  },
+  "zy-quote-accent": {
+    "hash": "e47d2ac068b1",
+    "file": "src\\effects\\hud\\zongyi\\ZyQuoteAccent.tsx"
+  },
+  "zy-quote-flip": {
+    "hash": "9f4b8cd744c7",
+    "file": "src\\effects\\hud\\zongyi\\ZyQuoteFlip.tsx"
+  },
+  "zy-quote-press": {
+    "hash": "7e54b898315e",
+    "file": "src\\effects\\hud\\zongyi\\ZyQuotePress.tsx"
+  },
+  "zy-rank-podium": {
+    "hash": "afdb4d68012e",
+    "file": "src\\effects\\hud\\zongyi\\ZyRankPodium.tsx"
+  },
+  "zy-rank-race": {
+    "hash": "8bcc20c1df33",
+    "file": "src\\effects\\hud\\zongyi\\ZyRankRace.tsx"
+  },
+  "zy-share-pizza": {
+    "hash": "2030d0d48117",
+    "file": "src\\effects\\hud\\zongyi\\ZySharePizza.tsx"
+  },
+  "zy-share-tube": {
+    "hash": "d75ef647607e",
+    "file": "src\\effects\\hud\\zongyi\\ZyShareTube.tsx"
+  },
+  "zy-shot-peel": {
+    "hash": "5669b7806d04",
+    "file": "src\\effects\\hud\\zongyi\\ZyShotPeel.tsx"
+  },
+  "zy-shot-shape": {
+    "hash": "352341bbbe6d",
+    "file": "src\\effects\\hud\\zongyi\\ZyShotShape.tsx"
+  },
+  "zy-steps-hop": {
+    "hash": "e09af1e10b9d",
+    "file": "src\\effects\\hud\\zongyi\\ZyStepsHop.tsx"
+  },
+  "zy-steps-pipe": {
+    "hash": "1fc77655814c",
+    "file": "src\\effects\\hud\\zongyi\\ZyStepsPipe.tsx"
+  },
+  "zy-term-peek": {
+    "hash": "7d61598f0444",
+    "file": "src\\effects\\hud\\zongyi\\ZyTermPeek.tsx"
+  },
+  "zy-time-beads": {
+    "hash": "5a91500d8c4a",
+    "file": "src\\effects\\hud\\zongyi\\ZyTimeBeads.tsx"
+  },
+  "zy-time-train": {
+    "hash": "d12b709e843a",
+    "file": "src\\effects\\hud\\zongyi\\ZyTimeTrain.tsx"
+  },
+  "zy-title-bulbs": {
+    "hash": "c62833e36e44",
+    "file": "src\\effects\\hud\\zongyi\\ZyTitleBulbs.tsx"
+  },
+  "zy-title-stack": {
+    "hash": "44f6f65f4548",
+    "file": "src\\effects\\hud\\zongyi\\ZyTitleStack.tsx"
+  },
+  "zy-trend-days": {
+    "hash": "a045b66752bd",
+    "file": "src\\effects\\hud\\zongyi\\ZyTrendDays.tsx"
+  },
+  "zy-trend-noodle": {
+    "hash": "d306d7648c68",
+    "file": "src\\effects\\hud\\zongyi\\ZyTrendNoodle.tsx"
+  },
+  "zy-verdict-gavel": {
+    "hash": "9b4fefb9b34f",
+    "file": "src\\effects\\hud\\zongyi\\ZyVerdictGavel.tsx"
+  },
+  "zy-verdict-seal": {
+    "hash": "dbf76788864c",
+    "file": "src\\effects\\hud\\zongyi\\ZyVerdictSeal.tsx"
+  },
+  "zy-video-tv": {
+    "hash": "4f442b549af2",
+    "file": "src\\effects\\hud\\zongyi\\ZyVideoTv.tsx"
+  },
+  "zy-video-watch": {
+    "hash": "454589acdbb5",
+    "file": "src\\effects\\hud\\zongyi\\ZyVideoWatch.tsx"
+  },
+  "zy-vs-push": {
+    "hash": "270b7cdb62dd",
+    "file": "src\\effects\\hud\\zongyi\\ZyVsPush.tsx"
+  },
+  "zy-vs-seesaw": {
+    "hash": "b7569bbb3d97",
+    "file": "src\\effects\\hud\\zongyi\\ZyVsSeesaw.tsx"
+  },
+  "zy-vs-turn": {
+    "hash": "cd77d256c7dd",
+    "file": "src\\effects\\hud\\zongyi\\ZyVsTurn.tsx"
+  },
+  "zy-wall-beat": {
+    "hash": "f92328a7587a",
+    "file": "src\\effects\\hud\\zongyi\\ZyWallBeat.tsx"
+  },
+  "zy-wall-belt": {
+    "hash": "218c56b5cd69",
+    "file": "src\\effects\\hud\\zongyi\\ZyWallBelt.tsx"
+  },
+  "zy-word-flank": {
+    "hash": "609d0ad6aef2",
+    "file": "src\\effects\\hud\\zongyi\\ZyWordFlank.tsx"
+  },
+  "zy-word-rain": {
+    "hash": "ba6fbc60aa54",
+    "file": "src\\effects\\hud\\zongyi\\ZyWordRain.tsx"
   }
 }

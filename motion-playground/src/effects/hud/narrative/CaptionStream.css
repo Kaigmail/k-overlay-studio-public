@@ -1,0 +1,61 @@
+/* ── caption-stream 字幕层 ── */
+/* 自己定位:整条贴画面底部、水平居中(不走左/中/右锚点) */
+.hud-anchor.nv-cs {
+  left: 0; right: 0; top: auto; bottom: var(--nv-cs-y, 70px);
+  --anchor-tf: translate(0, 0);
+  justify-content: center;
+  transform-origin: 50% 100%;
+  --nv-cs-ink: #ffffff;
+}
+.nv[data-nv-theme="light"].nv-cs { --nv-cs-ink: #14110e; }
+
+.nv-cs-measure {
+  position: absolute; left: 0; right: 0; bottom: 0;
+  visibility: hidden; pointer-events: none;
+  display: flex; flex-direction: column; align-items: center;
+}
+.nv-cs-line {
+  position: relative; width: 100%;
+  display: flex; justify-content: center;
+  transform-origin: 50% 100%;
+}
+.nv-cs-text {
+  position: relative; z-index: 1;
+  max-width: min(var(--nv-cs-max, 1300px), calc(100% - 140px));
+  color: var(--nv-cs-ink);
+  font-weight: 800; line-height: 1.3; letter-spacing: 0.02em;
+  text-align: center; text-wrap: balance;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
+}
+.nv[data-nv-theme="light"] .nv-cs-text { text-shadow: none; }
+.nv-cs-text.is-gold { letter-spacing: 0.04em; }
+.nv-cs-in { white-space: normal; }
+
+.nv-cs-plate {
+  position: absolute; left: 50%; z-index: 0;
+  background: rgba(12, 12, 16, 0.6);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.28);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+.nv[data-nv-theme="light"] .nv-cs-plate {
+  background: rgba(255, 255, 255, 0.86);
+  border-color: rgba(20, 17, 14, 0.08);
+}
+.nv-cs-halo {
+  position: absolute; left: 50%; bottom: -90px; z-index: 0;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, color-mix(in srgb, var(--hud-acc) 55%, transparent), transparent);
+  transform-origin: 50% 70%;
+}
+
+.nv-cs-kw {
+  display: inline-block;
+  transform-origin: 50% 75%;
+  background-image: linear-gradient(color-mix(in srgb, var(--hud-acc) 45%, transparent), color-mix(in srgb, var(--hud-acc) 45%, transparent));
+  background-repeat: no-repeat;
+  background-position: 0 90%;
+  background-size: 0 34%;
+}
+.nv-cs-text.is-gold .nv-cs-kw { padding: 0 0.08em; }

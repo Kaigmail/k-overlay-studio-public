@@ -1,7 +1,7 @@
 import type { Aspect } from "../stage";
 import { EFFECTS } from "../effects/registry";
 import type { ProductionContext } from "./production";
-import { parseOverlay } from "./types";
+import { acceptsCardParam, parseOverlay } from "./types";
 
 export function handoffPrompt({ directory, subtitle }: ProductionContext, aspect: Aspect, brief: string, media: string, externalSubtitle = false) {
   if (!subtitle) return "";
@@ -17,6 +17,7 @@ export function handoffPrompt({ directory, subtitle }: ProductionContext, aspect
     `画幅：${aspect}`,
     `已知素材：${media.trim() || "目前仅提供字幕"}`,
     `本期要求：${brief.trim() || "按规则及偏好编排"}`,
+    "按本期要求选择快排或精编。只有 SRT 时默认快排。精编交付时说明素材待补项、检查结果，以及关键动作使用词级或句级对齐。",
     "规则及偏好文件：",
     ...directory.rules,
     "",
@@ -52,13 +53,12 @@ function readCards(raw: ReturnType<typeof parseJson>) {
       if (!card.params || typeof card.params !== "object" || Array.isArray(card.params)) {
         throw new Error(`第 ${i + 1} 张卡片的 params 应为对象。`);
       }
-      for (const { key, type } of effect.controls) {
+      for (const control of effect.controls) {
+        const { key } = control;
         if (!Object.hasOwn(card.params, key)) continue;
-        const value: unknown = card.params[key];
-        const valid = type === "range" ? typeof value === "number" && Number.isFinite(value)
-          : type === "toggle" ? typeof value === "boolean"
-          : typeof value === "string" || (type === "text" && typeof effect.defaults[key] === "number" && Number.isFinite(value));
-        if (!valid) throw new Error(`第 ${i + 1} 张「${card.kind}」卡片的参数 ${key} 类型不符。`);
+        if (!acceptsCardParam(control, card.params[key], effect.defaults[key])) {
+          throw new Error(`第 ${i + 1} 张「${card.kind}」卡片的参数 ${key} 类型不符。`);
+        }
       }
     }
   }
@@ -101,10 +101,11 @@ export function parsePickedOverlay(text: string, subtitle: ProductionContext["su
       ? legacySubtitle : subtitle;
     return { ...validateHandoff(raw, selected, aspect), verified: true };
   }
-  const { doc, warnings } = readCards(raw);
+  const { doc, warnings, error, dropped } = parseOverlay(raw);
+  if (error || !doc) throw new Error(error || "无法读取编排");
   return {
     doc: { ...doc, aspect: doc.aspect ?? "16:9" } as const,
-    warnings,
+    warnings: [...(warnings ?? []), ...(dropped ?? []).map(({ kind, n }) => `已跳过未知卡型「${kind}」（${n} 张）。`)],
     missing: raw?.handoff?.missing === undefined ? [] : readMissing(raw.handoff.missing),
     verified: false,
   };

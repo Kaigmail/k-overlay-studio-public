@@ -1,0 +1,75 @@
+/* ---- 财经风 lin- ---- */
+.fin-stage { position: absolute; left: 0; top: 0; overflow: hidden; }
+.fin-base {
+  position: absolute; inset: 0; background-color: #08090d;
+  background-image:
+    linear-gradient(rgba(245, 240, 228, .06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(245, 240, 228, .06) 1px, transparent 1px);
+  background-size: 64px 64px;
+}
+.fin-photo { position: absolute; inset: -40px; filter: blur(14px) saturate(.75); }
+.fin-photo img, .fin-photo video { width: 100%; height: 100%; object-fit: cover; }
+.fin-vignette { position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 45%, transparent 35%, rgba(4, 5, 8, .78) 100%); }
+.fin-glow { position: absolute; inset: 0; }
+.fin-lens { position: absolute; inset: 0; perspective: 1700px; }
+.fin-sheen { position: absolute; inset: 0; background: linear-gradient(90deg, transparent 30%, rgba(255, 255, 255, .2) 50%, transparent 70%); pointer-events: none; }
+.fin-plane { position: absolute; width: 0; height: 0; transform-style: preserve-3d; }
+.fin-tree-lines { position: absolute; overflow: visible; pointer-events: none; }
+.fin-node {
+  position: absolute; box-sizing: border-box; display: flex; flex-direction: column; align-items: center; justify-content: center;
+  border: 1.5px solid; border-radius: 6px; white-space: nowrap; text-align: center; overflow: hidden;
+}
+.fin-tree-kicker {
+  position: absolute; text-align: center; color: #f5f0e4; letter-spacing: .3em;
+  font: 700 60px "Helvetica Neue", Arial, sans-serif;
+}
+.fin-cam { position: absolute; z-index: 7; object-fit: cover; }
+.fin-ledger-row { position: absolute; left: 0; right: 0; display: flex; align-items: center; gap: 44px; white-space: nowrap; }
+.fin-chip { box-sizing: border-box; padding: 8px 18px; border: 1.5px solid; border-radius: 4px; }
+.fin-rail { position: absolute; width: 2px; background: rgba(245, 240, 228, .3); }
+.fin-exhibit { position: absolute; overflow: hidden; border: 2px solid #f5f0e4; box-shadow: 0 40px 90px rgba(0, 0, 0, .7); }
+.fin-exhibit { background: #0b0c10; }
+.fin-exhibit img, .fin-exhibit video { width: 100%; height: 100%; object-fit: contain; display: block; }
+.fin-chart-text { position: absolute; white-space: nowrap; }
+.fin-free { position: absolute; left: 0; top: 0; transform: translate(var(--hud-ox, 0px), var(--hud-oy, 0px)) scale(var(--hud-scale, 1)); transform-origin: 0 0; }
+.fin-tag-wrap { position: absolute; pointer-events: auto; cursor: grab; }
+.fin-tag { box-sizing: border-box; padding: 12px 38px 12px 30px; clip-path: polygon(0 0, 100% 0, calc(100% - 22px) 100%, 0 100%); white-space: nowrap; overflow: hidden; }
+.fin-tag-brand { font-size: 15px; letter-spacing: .24em; margin-bottom: 6px; white-space: nowrap; }
+.fin-base[data-mat="grain"] {
+  background-color: #0b0a09; background-size: 220px 220px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 .95 0 0 0 0 .85 0 0 0 .13 0'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+.fin-base[data-mat="glass"] { background-size: auto; background-color: #0a0b10; background-image: radial-gradient(circle at 18% 22%, rgba(255, 255, 255, .07), transparent 34%), radial-gradient(circle at 84% 72%, rgba(255, 255, 255, .05), transparent 40%); }
+.fin-base[data-mat="blueprint"] { background-color: #060a12; background-size: 32px 32px; background-image: radial-gradient(rgba(190, 215, 245, .2) 1.2px, transparent 1.4px); }
+.fin-base[data-mat="slate"] { background-color: #101115; background-size: 7px 7px; background-image: repeating-linear-gradient(135deg, rgba(255, 255, 255, .022) 0 1px, transparent 1px 7px); }
+.fin-base[data-mat="plain"] { background-color: #0a0a0b; background-image: none; }
+.fin-pipframe { position: absolute; z-index: 8; box-sizing: border-box; pointer-events: none; }
+.fin-pipframe[data-shape="circle"] { border: 3px solid var(--lin-ink); box-shadow: 0 0 34px rgba(245, 240, 228, .3), 0 18px 50px rgba(0, 0, 0, .55); }
+.fin-pipframe[data-shape="square"] { border: 2px solid var(--lin-line); outline: 1px solid var(--lin-line); outline-offset: 7px; box-shadow: 0 22px 60px rgba(0, 0, 0, .6); }
+.fin-pipframe[data-shape="strip"] { border: 2px solid var(--lin-line); box-shadow: 0 22px 60px rgba(0, 0, 0, .6); }
+.fin-pipframe[data-shape="strip"]::after { content: ""; position: absolute; left: 14px; right: 14px; bottom: -14px; height: 3px; background: var(--lin-line); }
+.fin-piphandle { position: absolute; z-index: 9; cursor: grab; pointer-events: auto; }
+.fin-glassless { background: none; }
+.fin-spine-row { position: absolute; left: 0; display: flex; align-items: baseline; white-space: nowrap; }
+.fin-big { position: absolute; white-space: nowrap; }
+.fin-note { position: absolute; left: 0; right: 0; text-align: center; color: rgba(245, 240, 228, .72); z-index: 3; }
+.fin-slab { position: absolute; left: 0; box-sizing: border-box; }
+.fin-chipnode { position: absolute; box-sizing: border-box; display: flex; flex-direction: column; align-items: center; justify-content: center; white-space: nowrap; text-align: center; overflow: hidden; }
+.fin-sheet-row { position: absolute; left: 0; display: flex; align-items: center; box-sizing: border-box; white-space: nowrap; }
+.fin-stair { position: absolute; box-sizing: border-box; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; overflow: hidden; }
+.fin-flag { display: flex; align-items: stretch; white-space: nowrap; }
+.fin-tagstack { box-sizing: border-box; position: relative; overflow: hidden; }
+.fin-scrim { position: absolute; pointer-events: none; }
+.fin-drag { position: absolute; pointer-events: auto; cursor: grab; }
+.lin-3d { perspective: 1500px; }
+.fin-mask { display: inline-block; overflow: hidden; vertical-align: bottom; }
+.fin-mask > span { display: inline-block; }
+.fin-row { position: absolute; left: 0; right: 0; box-sizing: border-box; display: flex; align-items: center; white-space: nowrap; }
+.fin-line-text { white-space: nowrap; }
+.fin-fit { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
+.fin-cover { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+/* 人像顶破上框:整张放下不裁,贴底,顶上一小段渐隐 */
+.fin-contain { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; object-position: 50% 100%; -webkit-mask-image: linear-gradient(transparent, #000 9%); mask-image: linear-gradient(transparent, #000 9%); }
+/* 素材整张放下不裁,空出来的地方用同一张虚化垫底 */
+.fin-fit { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
+.fin-fitback { position: absolute; inset: -6%; filter: blur(22px) brightness(.5); }

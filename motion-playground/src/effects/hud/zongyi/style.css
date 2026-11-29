@@ -1,0 +1,252 @@
+/* ============ 综艺风 · 节目组吐槽 ============ */
+/* 扁平色块装字,不用描边和投影:任何背景上都靠色块本身托住字 */
+.hud.zy { position: absolute; left: 0; top: 0; translate: none; rotate: none; pointer-events: none; }
+.zy-text { position: absolute; display: flex; flex-direction: column; gap: 0.1em; pointer-events: auto; cursor: move; }
+.zy-crew {
+  display: inline-flex; align-items: center; gap: 0.34em; padding: 0.2em 0.62em 0.2em 0.3em; margin-bottom: 0.14em;
+  border-radius: 999px; background: #111014; color: #fff; white-space: nowrap;
+  font-family: var(--zy-font, var(--hud-font, "思源黑体", "PingFang SC", "Microsoft YaHei", sans-serif));
+  font-size: 0.46em; font-weight: 900; letter-spacing: 0.06em; line-height: 1;
+}
+.zy-eyes { display: flex; gap: 0.1em; }
+.zy-eye { position: relative; width: 1.16em; height: 1.16em; border-radius: 50%; background: #fff; overflow: hidden; }
+.zy-pupil { position: absolute; left: 50%; top: 50%; width: 0.5em; height: 0.5em; margin: -0.25em 0 0 -0.25em; border-radius: 50%; background: #111014; }
+.zy-lid { position: absolute; left: -5%; top: 0; width: 110%; height: 100%; background: #111014; transform-origin: 50% 0; }
+.zy-line { display: flex; flex-wrap: nowrap; }
+.zy-sp { width: 0.3em; }
+.zy-tile {
+  position: relative; display: flex; align-items: center; justify-content: center; flex: none;
+  height: 1.22em; min-width: 1.22em; margin-right: -0.03em; transform-origin: 50% 100%;
+  font-family: var(--zy-font, var(--hud-font, "思源黑体", "PingFang SC", "Microsoft YaHei", sans-serif));
+  font-weight: 900; line-height: 1; white-space: nowrap;
+}
+.zy-tile > svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.zy-tile--wide { padding: 0 0.26em; border-radius: 0.3em; }
+.zy-glyph { position: relative; font-size: 0.8em; }
+.zy-arrow { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+/* 大面板上的字:不进字块,直接用 */
+.zy-big { font-family: var(--zy-font, var(--hud-font, "思源黑体", "PingFang SC", "Microsoft YaHei", sans-serif)); font-weight: 900; line-height: 1.1; }
+.zy-panel { position: absolute; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; pointer-events: auto; cursor: move; }
+.zy-roll { position: absolute; overflow: visible; }
+.zy-pill {
+  position: absolute; display: inline-flex; align-items: center; gap: 0.5em; padding: 0.28em 0.34em 0.28em 0.3em;
+  border-radius: 1.2em; background: #fff; color: #111014; pointer-events: auto; cursor: move;
+  font-family: var(--zy-font, var(--hud-font, "思源黑体", "PingFang SC", "Microsoft YaHei", sans-serif)); font-weight: 900; line-height: 1.1;
+}
+.zy-ava { display: flex; align-items: center; justify-content: center; width: 1.4em; height: 1.4em; border-radius: 50%; background: #111014; overflow: hidden; flex: none; }
+.zy-ava img, .zy-ava video { width: 100%; height: 100%; object-fit: cover; }
+.zy-btn { display: inline-block; padding: 0.3em 0.72em; border-radius: 1em; white-space: nowrap; }
+.zy-noodle--arm { stroke-width: 22px; }
+.zy-fh-big { position: absolute; pointer-events: auto; cursor: move; font-family: var(--zy-font, var(--hud-font, "思源黑体", "PingFang SC", "Microsoft YaHei", sans-serif)); font-weight: 900; line-height: 1.1; }
+.zy-fh-ava { position: relative; display: flex; flex: none; pointer-events: auto; cursor: move; }
+.zy-cm-flag { position: absolute; left: 0; display: block; white-space: nowrap; }
+.zy-noodle { fill: none; stroke: var(--zy-line); stroke-width: 15px; stroke-linecap: round; stroke-linejoin: round; }
+.zy-head { fill: var(--zy-line); stroke: var(--zy-line); stroke-width: 8px; stroke-linejoin: round; }
+.zy-ray { stroke: var(--zy-line); stroke-width: 9px; stroke-linecap: round; }
+.zy-tip { fill: transparent; pointer-events: auto; cursor: move; }
+.zy-sticker { position: absolute; pointer-events: auto; cursor: move; transform-origin: 50% 50%; }
+.zy-sticker-in { border-radius: 22px; overflow: hidden; line-height: 0; }
+.zy-sticker-in img, .zy-sticker-in video { width: 100%; height: auto; display: block; }
+.zy-grip {
+  position: absolute; right: -6px; bottom: -6px; width: 28px; height: 28px;
+  background: #111014; clip-path: polygon(100% 0, 100% 100%, 0 100%);
+  pointer-events: auto; cursor: nwse-resize;
+}
+/* 话筒递给你 */
+.zy-cm-mic { position: absolute; width: 0; height: 0; }
+.zy-cm-svg { position: absolute; left: 0; top: 0; width: 1px; height: 1px; overflow: visible; }
+.zy-cm-face { position: absolute; left: 0; display: block; }
+.zy-cm-dots { display: inline-flex; gap: 0.16em; margin-left: 0.1em; }
+.zy-cm-dots i { display: block; width: 0.24em; height: 0.24em; border-radius: 50%; background: currentColor; }
+/* 重音字膨胀 */
+.zy-qa { position: absolute; display: flex; }
+.zy-qa-run { display: flex; pointer-events: auto; cursor: move; font-family: var(--zy-font, var(--hud-font, "思源黑体", "PingFang SC", "Microsoft YaHei", sans-serif)); font-weight: 900; line-height: 1; }
+.zy-qa-seg { display: block; flex: none; padding: 0.3em 0.34em; white-space: nowrap; }
+.zy-qa-seg--pre { border-radius: 0.5em 0 0 0.5em; padding-left: 0.56em; padding-right: 0.06em; }
+.zy-qa-seg--post { border-radius: 0 0.5em 0.5em 0; padding-right: 0.56em; padding-left: 0.06em; }
+.zy-qa-round { border-radius: 0.5em; padding: 0.3em 0.56em; }
+.zy-qa-v { writing-mode: vertical-rl; }
+.zy-qa-seg.zy-qa-v.zy-qa-seg--pre { border-radius: 0.5em 0.5em 0 0; padding: 0.56em 0.3em 0.34em; }
+.zy-qa-seg.zy-qa-v.zy-qa-seg--post { border-radius: 0 0 0.5em 0.5em; padding: 0.34em 0.3em 0.56em; }
+.zy-qa-acc { position: relative; display: flex; flex: none; align-items: center; justify-content: center; z-index: 2; white-space: nowrap; }
+.zy-qa-acc > svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.zy-qa-word { position: relative; }
+.zy-qa-eyes { position: absolute; right: 0.04em; top: -0.5em; display: block; transform-origin: 50% 100%; }
+/* 压字机 */
+.zy-qp-print { position: absolute; display: flex; flex-direction: column; align-items: center; justify-content: center; pointer-events: auto; cursor: move; font-family: var(--zy-font, var(--hud-font, "思源黑体", "PingFang SC", "Microsoft YaHei", sans-serif)); font-weight: 900; line-height: 1.28; }
+.zy-qp-plate { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; border-radius: 0.28em; }
+.zy-qp-dot { position: absolute; display: block; border-radius: 50%; }
+.zy-qp-block { position: absolute; pointer-events: auto; cursor: move; display: flex; flex-direction: column; align-items: center; justify-content: center; border-radius: 0.2em; font-family: var(--zy-font, var(--hud-font, "思源黑体", "PingFang SC", "Microsoft YaHei", sans-serif)); font-weight: 900; line-height: 1.28; }
+.zy-qp-rod { position: absolute; display: block; }
+.zy-qp-clip { position: absolute; inset: 0; overflow: hidden; }
+.zy-qp-mirror { transform: scaleX(-1); opacity: 0.26; }
+/* 翻字牌 */
+.zy-qf { position: absolute; pointer-events: auto; cursor: move; }
+.zy-qf-cell { position: absolute; display: flex; align-items: center; justify-content: center; height: 1.22em; transform-origin: 50% 50%; }
+.zy-qf-blank { display: flex; align-items: center; justify-content: center; width: 100%; height: 100%; border-radius: 0.24em; color: rgba(17, 16, 20, 0.45); font-family: var(--zy-font, var(--hud-font, "思源黑体", "PingFang SC", "Microsoft YaHei", sans-serif)); font-size: 0.8em; font-weight: 900; line-height: 1; }
+/* 一锤定音 */
+.zy-gv-flash { position: absolute; inset: 0; background: #ffffff; }
+.zy-gv-base { position: absolute; display: flex; flex-direction: column; align-items: center; transform-origin: 50% 0; }
+.zy-gv-base i { display: block; border-radius: 12px 12px 6px 6px; }
+
+/* 节目牌摆荡 */
+.zy-ct-nail { position: absolute; top: 8px; width: 22px; height: 22px; margin-left: -11px; border-radius: 50%; }
+.zy-ct-ring { position: absolute; left: 50%; top: -6px; width: 30px; height: 30px; margin-left: -15px; border-radius: 50%; }
+.zy-ct-rod { position: absolute; border-radius: 999px; }
+.zy-ct-eyes { position: absolute; display: block; }
+.zy-ct-under { position: absolute; }
+/* 字块夹人 */
+.zy-wf-knob { position: absolute; display: block; border-radius: 50%; }
+/* 老虎机 */
+.zy-ns-row { position: relative; display: flex; align-items: center; justify-content: center; gap: 0.07em; }
+.zy-ns-reel { position: relative; display: block; overflow: hidden; flex: none; }
+.zy-ns-num { position: absolute; left: 0; right: 0; top: 0; display: flex; align-items: center; justify-content: center; }
+.zy-ns-shade { position: absolute; left: 0; right: 0; height: 15%; background: rgba(17, 16, 20, 0.14); }
+.zy-ns-flash { position: absolute; inset: 0; background: #fff; }
+.zy-ns-bulbs { position: absolute; left: 0.3em; right: 0.3em; display: flex; justify-content: space-between; }
+.zy-ns-bulbs i { display: block; width: 0.13em; height: 0.13em; border-radius: 50%; }
+.zy-ns-marquee { position: relative; white-space: nowrap; line-height: 1.1; }
+.zy-ns-eyes { position: absolute; display: block; }
+/* 果冻大数 */
+.zy-nj { position: absolute; left: 0; top: 0; width: 0; height: 0; pointer-events: auto; cursor: move; }
+.zy-nj-block { position: absolute; width: 0; height: 0; transform-origin: 0 0; }
+.zy-nj-svg { position: absolute; left: 0; top: 0; width: 1px; height: 1px; overflow: visible; }
+.zy-nj-num { position: absolute; left: 0; display: flex; align-items: center; justify-content: center; white-space: nowrap; line-height: 1; transform-origin: 50% 100%; }
+/* 字块赛跑 */
+.zy-rr-runner { position: absolute; width: 0; height: 0; }
+
+/* 节目组 · 材质:贴纸白边 / 黑边硬影 / 网点 / 果冻高光。形状走 filter(svg 加 .zy-mat),色面走 box-shadow 和背景;色面的底色写在行内,所以背景图要 !important */
+.zy-roll, .zy-tile > svg { overflow: visible; }
+.zy[data-mat="sticker"] :is(.zy-surface, .zy-tile > svg, .zy-roll, .zy-mat) { filter: drop-shadow(5px 0 0 #fff) drop-shadow(-5px 0 0 #fff) drop-shadow(0 5px 0 #fff) drop-shadow(0 -5px 0 #fff); }
+.zy[data-mat="sticker"] :is(.zy-surface, .zy-ct-under, .zy-panel, .zy-pill, .zy-crew, .zy-tile--wide, .zy-qp-plate, .zy-qp-block, .zy-qf-blank, .zy-qa-seg, .zy-gv-base i, .zy-fh-big .zy-btn) { box-shadow: 0 0 0 6px #fff; }
+.zy[data-mat="outline"] :is(.zy-surface, .zy-tile > svg, .zy-roll, .zy-mat) { filter: drop-shadow(3px 0 0 #111014) drop-shadow(-3px 0 0 #111014) drop-shadow(0 3px 0 #111014) drop-shadow(0 -3px 0 #111014) drop-shadow(5px 7px 0 #111014); }
+.zy[data-mat="outline"] :is(.zy-surface, .zy-ct-under, .zy-panel, .zy-pill, .zy-crew, .zy-tile--wide, .zy-qp-plate, .zy-qp-block, .zy-qf-blank, .zy-qa-seg, .zy-gv-base i, .zy-fh-big .zy-btn) { box-shadow: 0 0 0 4px #111014, 7px 9px 0 4px #111014; }
+.zy[data-mat="halftone"] :is(.zy-surface, .zy-panel, .zy-tile--wide, .zy-qp-plate, .zy-qp-block, .zy-qf-blank, .zy-qa-seg, .zy-gv-base i, .zy-fh-big .zy-btn) { background-image: radial-gradient(rgba(17, 16, 20, 0.28) 28%, transparent 30%) !important; background-size: 11px 11px !important; }
+.zy[data-mat="gloss"] :is(.zy-surface, .zy-panel, .zy-tile--wide, .zy-qp-plate, .zy-qp-block, .zy-qf-blank, .zy-qa-seg, .zy-gv-base i, .zy-fh-big .zy-btn) { background-image: linear-gradient(170deg, rgba(255, 255, 255, 0.5), rgba(255, 255, 255, 0) 46%) !important; }
+
+/* 节目组 · 小头像:导出时卡里画真口播;预览时口播由画布挪过来,盖在装饰之上 */
+.zy-av-bg { position: absolute; inset: 0; }
+.zy-av-decor { position: absolute; overflow: visible; pointer-events: none; }
+.zy-av-cam { position: absolute; z-index: 7; object-fit: cover; }
+.zy-av-name { position: absolute; z-index: 8; translate: -50% 0; }
+/* 打卡长形状 */
+.zy-td-ring { position: absolute; top: -16px; width: 26px; height: 50px; margin-left: -13px; border-radius: 13px; }
+/* 前后翻面 */
+.zy-vt { position: absolute; pointer-events: auto; cursor: move; }
+.zy-vt-card { position: absolute; inset: 0; }
+.zy-vt-slat { position: absolute; top: 0; bottom: 0; overflow: hidden; }
+.zy-vt-edge { position: absolute; }
+.zy-vt-face { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; border-radius: 36px; overflow: hidden; }
+.zy-vt-slat .zy-vt-face { border-radius: 0; }
+.zy-vt-media { position: absolute; inset: 0; line-height: 0; }
+.zy-vt-media img, .zy-vt-media video { width: 100%; height: 100%; object-fit: cover; display: block; }
+.zy-vt-media--contain img, .zy-vt-media--contain video { object-fit: contain; }
+.zy-vt-deco { position: absolute; left: 50%; top: 50%; overflow: visible; }
+/* 拼块落位:井的上沿裁一刀,块从井口冒出来,一路不经过人脸 */
+.zy-gt-well { position: absolute; pointer-events: auto; cursor: move; clip-path: inset(0 -40px -1400px -40px); }
+.zy-gt-piece { position: absolute; }
+.zy-gt-piece > svg { position: absolute; left: 0; top: 0; overflow: visible; }
+.zy-gt-box { position: absolute; display: flex; flex-direction: column; justify-content: center; align-items: flex-start; }
+/* 大转盘 */
+.zy-gw-label { position: absolute; width: 0; height: 0; display: flex; align-items: center; justify-content: center; }
+.zy-gw-label > .zy-big { position: relative; flex: none; }
+.zy-gw-sub { position: absolute; left: 50%; top: 100%; margin-top: 0.3em; font-weight: 700; line-height: 1.24; opacity: 0.9; }
+.zy-gw-head { position: absolute; display: flex; flex-direction: column; pointer-events: none; }
+/* 探头解释 */
+.zy-tp-body { position: absolute; }
+.zy-tp-card { position: absolute; border-radius: 34px; pointer-events: auto; cursor: move; display: flex; flex-direction: column; justify-content: center; box-sizing: border-box; }
+.zy-tp-tag { position: absolute; padding: 0.2em 0.5em; border-radius: 0.34em; white-space: nowrap; }
+/* 异形聚光 */
+.zy-ps-media { position: absolute; line-height: 0; overflow: hidden; }
+.zy-ps-media img, .zy-ps-media video { width: 100%; height: 100%; object-fit: cover; display: block; }
+.zy-ps-media--contain img, .zy-ps-media--contain video { object-fit: contain; }
+/* 异形窗(公共件 ZyWindow) */
+.zy-win { position: absolute; }
+.zy-win > svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.zy-win-clip { position: absolute; inset: 0; }
+.zy-win-fill { position: absolute; left: 50%; top: 50%; line-height: 0; }
+.zy-win-fill img, .zy-win-fill video { width: 100%; height: 100%; object-fit: cover; display: block; }
+.zy-win-fill--contain img, .zy-win-fill--contain video { object-fit: contain; }
+.zy-win-empty {
+  position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+  background: repeating-linear-gradient(-45deg, rgba(17, 16, 20, 0.12) 0 16px, rgba(255, 255, 255, 0.1) 16px 32px);
+}
+/* 名字蹦出 */
+.zy-nb-tile { position: absolute; width: 0; height: 0; pointer-events: auto; cursor: move; }
+.zy-nb-tile > .zy-tile { position: absolute; }
+.zy-nb-cap { position: absolute; display: flex; align-items: center; justify-content: center; white-space: nowrap; border-radius: 999px; line-height: 1; pointer-events: auto; cursor: move; }
+.zy-nb-ava { position: absolute; pointer-events: auto; cursor: move; }
+/* 面条挂牌 */
+.zy-nt-tag { position: absolute; pointer-events: auto; cursor: move; }
+.zy-nt-tag > svg { position: absolute; left: 0; top: 0; overflow: visible; }
+.zy-nt-hole { position: absolute; border-radius: 999px; }
+.zy-nt-line { position: absolute; display: flex; flex-direction: column; align-items: center; text-align: center; white-space: nowrap; }
+.zy-nt-chip { position: absolute; display: flex; align-items: center; justify-content: center; white-space: nowrap; line-height: 1; }
+/* 异形画框 */
+.zy-ss-frame { position: absolute; pointer-events: auto; cursor: move; }
+.zy-ss-tag { position: absolute; padding: 0.24em 0.5em; border-radius: 0.3em; white-space: nowrap; line-height: 1.12; }
+/* 贴纸揭开 */
+.zy-sp-sticker { position: absolute; pointer-events: auto; cursor: move; }
+.zy-sp-sticker > svg { position: absolute; left: 0; top: 0; overflow: visible; }
+.zy-sp-img { position: absolute; overflow: hidden; line-height: 0; }
+.zy-sp-img img, .zy-sp-img video { width: 100%; height: 100%; object-fit: cover; display: block; }
+.zy-sp-img--contain img, .zy-sp-img--contain video { object-fit: contain; }
+.zy-sp-tape { position: absolute; opacity: 0.86; }
+/* 形状墙 */
+.zy-wb-slot { position: absolute; pointer-events: auto; cursor: move; }
+/* 小人跑进度 */
+.zy-rn-track { position: absolute; height: 14px; border-radius: 999px; pointer-events: auto; cursor: move; }
+.zy-rn-chip { position: absolute; padding: 0.2em 0.5em; border-radius: 0.3em; white-space: nowrap; line-height: 1.12; pointer-events: auto; cursor: move; }
+.zy-rn-puff { position: absolute; display: block; border-radius: 50%; }
+.zy-rn-body { position: absolute; }
+/* 面条进度 */
+.zy-bn-chip { position: absolute; padding: 0.2em 0.5em; border-radius: 0.3em; white-space: nowrap; line-height: 1.12; pointer-events: auto; cursor: move; }
+.zy-bn-chip--v { writing-mode: vertical-rl; padding: 0.5em 0.2em; }
+/* 角落眼睛 */
+.zy-ce-tag { position: absolute; display: flex; flex-direction: column; align-items: center; justify-content: center; border-radius: 0.34em; line-height: 1.18; pointer-events: auto; cursor: move; }
+.zy-ce-head { position: absolute; pointer-events: auto; cursor: move; }
+/* 小电视 */
+.zy-tv { position: absolute; pointer-events: auto; cursor: move; }
+.zy-tv > svg { position: absolute; left: 0; top: 0; overflow: visible; }
+.zy-tv-screen { position: absolute; overflow: hidden; background: #111014; }
+.zy-tv-media { position: absolute; inset: 0; line-height: 0; }
+.zy-tv-media img, .zy-tv-media video { width: 100%; height: 100%; object-fit: cover; display: block; }
+.zy-tv-media--contain img, .zy-tv-media--contain video { object-fit: contain; }
+.zy-tv-flash { position: absolute; inset: 0; background: #fff; }
+.zy-tv-line { position: absolute; left: 50%; top: 50%; background: #fff; border-radius: 99px; }
+.zy-tv-scan { position: absolute; inset: 0; background: repeating-linear-gradient(0deg, rgba(17, 16, 20, 0.16) 0 3px, transparent 3px 7px); }
+.zy-tv-slat { position: absolute; display: block; border-radius: 99px; }
+/* 一起看 */
+.zy-vw-win { position: absolute; pointer-events: auto; cursor: move; }
+.zy-vw-frame { position: absolute; inset: 0; }
+.zy-vw-head { position: absolute; }
+.zy-vw-head > svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.zy-vw-paw { position: absolute; }
+.zy-vw-bubble { position: absolute; padding: 0.3em 0.6em; border-radius: 0.8em; white-space: nowrap; line-height: 1.12; }
+/* 传送带 */
+.zy-wt-item { position: absolute; pointer-events: auto; cursor: move; }
+/* 运镜:预览里盖在真人上的透明拖拽区,导出不画 */
+.zy-cam-drag { position: absolute; z-index: 8; pointer-events: auto; cursor: grab; touch-action: none; }
+.zy-cam-drag:active { cursor: grabbing; }
+/* 拉幕分屏 */
+.zy-cc-face { position: absolute; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 28px; pointer-events: auto; cursor: move; }
+.zy-cc-img { position: relative; flex: none; padding: 12px; border-radius: 26px; line-height: 0; pointer-events: auto; cursor: move; }
+.zy-cc-img img, .zy-cc-img video { width: 100%; height: auto; max-height: var(--zy-cc-h, 620px); object-fit: contain; display: block; border-radius: 16px; }
+/* 字幕:一句贴底,字按算好的位置摆,预览和导出同一个结果 */
+.zy-cap { position: absolute; left: 50%; width: 0; height: 0; z-index: 8; pointer-events: auto; cursor: move; }
+.zy-cap-tok { position: absolute; display: flex; justify-content: center; translate: -50% 0; white-space: nowrap; font-family: var(--zy-font, var(--hud-font, "思源黑体", "PingFang SC", "Microsoft YaHei", sans-serif)); font-weight: 900; line-height: 1; }
+.zy-cap-plain { position: absolute; display: block; translate: none; }
+.zy-cap-bar { position: absolute; }
+.zy-cap-chip { display: flex; align-items: center; justify-content: center; height: 1.1em; min-width: 1.1em; padding: 0 0.05em; margin-top: 0.06em; border-radius: 0.3em; background: #111014; color: #fff; font-size: 0.8em; }
+.zy-cap-mark { position: absolute; left: -0.04em; right: -0.04em; bottom: 0.14em; height: 0.42em; z-index: -1; }
+.zy-cap-en { position: absolute; text-align: center; font-family: var(--zy-font, var(--hud-font, "思源黑体", "PingFang SC", "Microsoft YaHei", sans-serif)); font-weight: 700; line-height: 1.25; }
+.zy-cap-en--chip { text-shadow: 0 1px 6px rgba(0, 0, 0, 0.7); }
+.zy-cap-aside { position: absolute; z-index: 8; display: flex; }
+.zy-cap-asin { display: inline-flex; align-items: center; gap: 0.5em; padding: 0.36em 0.72em; border-radius: 0.8em; font-family: var(--zy-font, var(--hud-font, "思源黑体", "PingFang SC", "Microsoft YaHei", sans-serif)); font-weight: 900; line-height: 1.2; text-align: center; }
+.zy-cap-disc { position: relative; display: flex; align-items: center; justify-content: center; font-family: var(--zy-font, var(--hud-font, "思源黑体", "PingFang SC", "Microsoft YaHei", sans-serif)); font-weight: 900; }
+.zy-cap-ball { position: absolute; display: flex; align-items: center; justify-content: center; z-index: 5; }
+.zy-cap-dot { position: absolute; translate: -50% 0; border-radius: 50%; }
+/* 切一块披萨:没拉出来的几项,排在饼旁边 */
+.zy-sp-rest { position: absolute; display: flex; flex-wrap: wrap; gap: 0.34em 0.4em; align-items: flex-start; align-content: flex-start; pointer-events: auto; cursor: move; }
+/* 撞飞旧说法:没写新说法时,划掉的旧说法留在球旁边 */
+.zy-fk-wreck { position: absolute; display: flex; flex-direction: column; gap: 0.3em; }

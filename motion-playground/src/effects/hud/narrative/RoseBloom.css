@@ -1,0 +1,22 @@
+/* ── rose-bloom 南丁格尔玫瑰 ── */
+.nv-rs-plate { padding: 24px 26px 18px; }
+.nv-rs-title { font-size: 30px; font-weight: 800; white-space: nowrap; margin-bottom: 4px; }
+.nv-rs-svg { display: block; overflow: visible; }
+.nv-rs-ring { fill: none; stroke: var(--nv-line); stroke-width: 1.2; stroke-dasharray: 2 5; }
+.nv-rs-spoke { stroke: var(--nv-line); stroke-width: 1; }
+.nv-rs-petal { stroke: var(--nv-plate-solid); stroke-width: 1.2; stroke-linejoin: round; }
+.nv-rs-petal.is-on { filter: drop-shadow(0 0 12px color-mix(in srgb, var(--hud-acc) 55%, transparent)); }
+.nv-rs-shade { pointer-events: none; mix-blend-mode: multiply; }
+.nv[data-nv-theme="light"] .nv-rs-shade { opacity: 0.45 !important; }
+.nv-rs-core { fill: var(--nv-plate-solid); stroke: var(--nv-line); stroke-width: 1.4; }
+.nv-rs-cbig { fill: var(--nv-ink); font-family: var(--nv-mono); font-size: 22px; font-weight: 800; }
+.nv-rs-cbig.is-acc { fill: var(--hud-acc); font-size: 20px; }
+.nv-rs-csm { fill: var(--nv-muted); font-size: 12px; font-weight: 700; }
+.nv-rs-name { fill: var(--nv-ink); font-size: 15px; font-weight: 700; }
+.nv-rs-name.is-sm { font-size: 14px; }
+.nv-rs-name.is-on { fill: var(--hud-acc); font-weight: 800; }
+.nv-rs-val { fill: var(--nv-muted); font-family: var(--nv-mono); font-size: 12px; font-weight: 600; }
+.nv-rs-foot { display: flex; align-items: center; justify-content: center; gap: 10px; margin-top: 2px; white-space: nowrap; }
+.nv-rs-foot i { width: 12px; height: 12px; border-radius: 3px; }
+.nv-rs-foot b { font-size: 18px; font-weight: 800; color: var(--hud-acc); }
+.nv-rs-foot span { font-size: 13px; color: var(--nv-muted); }

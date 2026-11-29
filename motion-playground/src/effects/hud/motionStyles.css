@@ -1,0 +1,264 @@
+/* 成片风格:只作用于舞台卡片。预览、时间轴导出、单卡导出共用此文件。
+   不修改定位 transform、时间、素材或组件动画状态,切回 HUD 即恢复原样。 */
+
+/* ---------- 综艺:奶油纸、糖果撞色、漫画描边 ---------- */
+.stage[data-style="variety"],
+.stage[data-style="variety"] [data-card-theme],
+.stage[data-style="variety"] .hud {
+  --hud-ink: var(--hud-ink-doc, #fff7cf);
+  --hud-muted: var(--hud-muted-doc, #fff4e8);
+  --hud-faint: var(--hud-faint-doc, #dcc8e9);
+  --hud-blue: #29c3ff;
+  --hud-teal: #26e1d0;
+  --hud-violet: #ac78ff;
+  --hud-pink: #ff559b;
+  --hud-lav: #c7a4ff;
+  --hud-alert: #ff5374;
+  --hud-green: #72de59;
+  --hud-orange: #ffc62f;
+  --hud-node: #35213e;
+  --hud-track: #ffffff38;
+  --hud-glass: #fff9e9;
+  --hud-glass-brd: #301936;
+  --hud-card-sh: 8px 9px 0 #301936;
+  --hud-sh: none;
+  --ease: cubic-bezier(0.18, 0.9, 0.3, 1.32);
+}
+.stage[data-style="variety"] .hud {
+  font-family: var(--hud-font, "Microsoft YaHei", "PingFang SC", system-ui, sans-serif);
+}
+
+/* 统一承载信息的底板。媒体本身和全屏视频不染色、不加滤镜。 */
+.stage[data-style="variety"] :is(
+  .hud-glass, .ibd-panel, .vs-side, .ql-card, .tc-card, .sh-card,
+  .cs-card, .mb-cell, .fc-node, .st-chip, .ot-kid-text, .pp-pill,
+  .cc-ic, .eh-hub, .eh-node, .ck-box, .fcd-chip,
+  .psh-frame, .phs-frame, .mf-card, .cp-card, .qc-card, .rlc-box, .pn-item,
+  .cv-core, .cv-node, .cvs-item, .fpl-pill, .pbd-chip,
+  .clp-tile, .cpb-card, .acb-card, .cct-box, .qmp-panel, .mpt-panel,
+  .t3-card, .uc-box, .wnl-box, .dsc-box, .icp-card, .shd-box, .etc-chip,
+  .mpg-card, .ssw-card, .sst-card, .cst-card, .stb-card, .hlf-card, .cfw-frame, .cvl-box
+) {
+  --hud-ink: var(--hud-ink-doc, #301936);
+  --hud-muted: var(--hud-muted-doc, #66516b);
+  --hud-faint: var(--hud-faint-doc, #806487);
+  --hud-track: #30193626;
+  --ibd-ink: var(--hud-ink-doc, #301936);
+  --ibd-mut: var(--hud-muted-doc, #66516b);
+  --ibd-faint: var(--hud-faint-doc, #806487);
+  --ibd-gold: #bb5900;
+  color: var(--hud-ink);
+  background: radial-gradient(#52315a12 1.4px, transparent 1.4px) 0 0 / 12px 12px, #fff9e9;
+  border: 3px solid #301936;
+  border-radius: 20px 10px 20px 10px;
+  box-shadow: 6px 7px 0 #301936, 10px 11px 0 #ffc62f;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+.stage[data-style="variety"] :is(
+  .hud-kicker, .st-title, .vs-title, .cs-title, .nb-title, .ot-root,
+  .ibd-head-b, .mf-value, .kw-chunk, .kl-line, .ts-line,
+  .bt-line, .dt-text, .tf-line, .ws-static, .ws-word,
+  .ql-body, .pp-pill, .sh-head, .tc-term, .sth-title,
+  .dtt-title, .rlc-text, .fcd-chip, .stk-line, .stb-title,
+  .sst-title, .cst-title, .cct-title, .acb-title, .vsc-title
+) {
+  font-weight: 900;
+  color: var(--hud-ink-doc, #ffe95b);
+  -webkit-text-stroke: 2px #301936;
+  paint-order: stroke fill;
+  filter: drop-shadow(2px 3px 0 #301936);
+  letter-spacing: 0.015em;
+}
+.stage[data-style="variety"] :is(.ibd-head-b, .vs-title, .cs-title, .ql-body) {
+  -webkit-text-stroke-width: 3px;
+}
+.stage[data-style="variety"] :is(.vs-badge, .cs-tag, .ibd-tag, .ibd-chip, .st-node, .cc-ic) {
+  color: #301936;
+  background: #ffdf49;
+  border: 3px solid #301936;
+  box-shadow: 4px 4px 0 #301936;
+  font-weight: 900;
+}
+.stage[data-style="variety"] .vs-side.b { box-shadow: 6px 7px 0 #301936, 10px 11px 0 #ff559b; }
+.stage[data-style="variety"] .vs-kicker { color: #8f245a; }
+.stage[data-style="variety"] .ibd-head-en {
+  color: #66516b;
+  -webkit-text-stroke: 0;
+}
+.stage[data-style="variety"] .ck-box { border-radius: 8px; }
+.stage[data-style="variety"] .ck-item.is-done .ck-box { background: #ffdf49; color: #301936; }
+.stage[data-style="variety"] .ck-item {
+  padding: 12px 20px;
+  background: #fff9e9;
+  color: #301936;
+  border: 3px solid #301936;
+  border-radius: 16px 6px 16px 6px;
+  box-shadow: 5px 5px 0 #ff559b;
+}
+.stage[data-style="variety"] :is(.ibd-row, .st-chip, .cs-card, .vs-side, .ck-item, .fc-node, .hud-fade) {
+  transition-timing-function: cubic-bezier(0.18, 0.9, 0.3, 1.32);
+}
+.stage[data-style="variety"] :is(.nb-num, .mf-num, .od-digits, .sp-num) {
+  color: #ffdf49;
+  -webkit-text-stroke: 3px #301936;
+  paint-order: stroke fill;
+  filter: drop-shadow(5px 5px 0 #ff559b);
+}
+
+/* ---------- 赛博朋克:黑玻璃、青紫电路、切割感边框 ---------- */
+.stage[data-style="cyberpunk"],
+.stage[data-style="cyberpunk"] [data-card-theme],
+.stage[data-style="cyberpunk"] .hud {
+  --hud-ink: var(--hud-ink-doc, #e5fcff);
+  --hud-muted: var(--hud-muted-doc, #99bfd4);
+  --hud-faint: var(--hud-faint-doc, #6c8ca9);
+  --hud-blue: #00e5ff;
+  --hud-teal: #00ffd0;
+  --hud-violet: #b487ff;
+  --hud-pink: #ff3de2;
+  --hud-lav: #d4a2ff;
+  --hud-alert: #ff4875;
+  --hud-green: #75ff9b;
+  --hud-orange: #ffe24b;
+  --hud-node: #080f26;
+  --hud-track: #00e5ff26;
+  --hud-glass: linear-gradient(135deg, #07172bed, #120b29ed);
+  --hud-glass-brd: #00e5ff99;
+  --hud-card-sh: 0 0 20px #00e5ff25, inset 0 0 24px #00e5ff0d;
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);
+}
+.stage[data-style="cyberpunk"] .hud {
+  font-family: var(--hud-font, "IBM Plex Mono", "Microsoft YaHei", system-ui, sans-serif);
+}
+.stage[data-style="cyberpunk"] :is(
+  .hud-glass, .ibd-panel, .vs-side, .ql-card, .tc-card, .sh-card,
+  .cs-card, .mb-cell, .fc-node, .st-chip, .ot-kid-text, .pp-pill,
+  .cc-ic, .eh-hub, .eh-node, .ck-box, .fcd-chip,
+  .psh-frame, .phs-frame, .mf-card, .cp-card, .qc-card, .rlc-box, .pn-item,
+  .cv-core, .cv-node, .cvs-item, .fpl-pill, .pbd-chip,
+  .clp-tile, .cpb-card, .acb-card, .cct-box, .qmp-panel, .mpt-panel,
+  .t3-card, .uc-box, .wnl-box, .dsc-box, .icp-card, .shd-box, .etc-chip,
+  .mpg-card, .ssw-card, .sst-card, .cst-card, .stb-card, .hlf-card, .cfw-frame, .cvl-box
+) {
+  --ibd-ink: var(--hud-ink-doc, #e5fcff);
+  --ibd-mut: var(--hud-muted-doc, #99bfd4);
+  --ibd-faint: var(--hud-faint-doc, #6c8ca9);
+  --ibd-gold: #ffe24b;
+  color: var(--hud-ink);
+  background:
+    linear-gradient(90deg, #00e5ff0c 1px, transparent 1px) 0 0 / 24px 24px,
+    linear-gradient(#00e5ff0c 1px, transparent 1px) 0 0 / 24px 24px,
+    linear-gradient(135deg, #07172bf5, #120b29f5);
+  border: 1px solid #00e5ffb3;
+  border-top: 3px solid #52f3ff;
+  border-radius: 3px 14px 3px 3px;
+  box-shadow: 4px 4px 0 #ff3de24a, 0 0 20px #00e5ff20, inset 0 0 28px #00e5ff0a;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+.stage[data-style="cyberpunk"] :is(
+  .hud-kicker, .st-title, .vs-title, .cs-title, .nb-title, .ot-root,
+  .ibd-head-b, .mf-value, .kw-chunk, .kl-line, .ts-line,
+  .bt-line, .dt-text, .tf-line, .ws-static, .ws-word,
+  .ql-body, .pp-pill, .sh-head, .tc-term, .sth-title,
+  .dtt-title, .rlc-text, .stk-line, .stb-title, .cct-title
+) {
+  color: var(--hud-ink-doc, #c5fcff);
+  letter-spacing: 0.045em;
+  text-shadow: 0 0 16px #00e5ff70;
+}
+.stage[data-style="cyberpunk"] :is(.vs-badge, .cs-tag, .ibd-tag, .ibd-chip, .st-node, .cc-ic) {
+  color: #00f1ff;
+  background: #09152e;
+  border: 1px solid #00e5ff;
+  border-radius: 3px;
+  box-shadow: 3px 3px 0 #ff3de280, 0 0 14px #00e5ff30;
+}
+.stage[data-style="cyberpunk"] .vs-side.b { border-top-color: #ff3de2; }
+.stage[data-style="cyberpunk"] .ck-item {
+  padding: 12px 20px;
+  border-left: 3px solid #00e5ff;
+  border-bottom: 1px solid #00e5ff60;
+  background: linear-gradient(90deg, #07172bf2, #101429d9);
+}
+.stage[data-style="cyberpunk"] .ck-item.is-done .ck-box {
+  background: #00e5ff;
+  color: #061320;
+  border-radius: 2px;
+}
+.stage[data-style="cyberpunk"] :is(.ibd-bar-track, .mf-track, .st-list) { background-color: #00e5ff26; }
+.stage[data-style="cyberpunk"] :is(.nb-num, .mf-num, .od-digits) {
+  color: #00e5ff;
+  filter: drop-shadow(3px 0 0 #ff3de280);
+}
+
+/* 共享常驻层也随风格切换;不向透明导出的整张画布额外铺底。 */
+.stage[data-style="variety"] :is(.cbar, .ctrack-cue) {
+  --hud-ink: var(--hud-ink-doc, #301936);
+  --hud-muted: var(--hud-muted-doc, #66516b);
+  --hud-faint: var(--hud-faint-doc, #806487);
+  border-color: #301936;
+  background: #fff9e9;
+  color: #301936;
+}
+.stage[data-style="variety"] .ctrack-cue {
+  padding: 10px 26px;
+  border: 3px solid #301936;
+  border-radius: 16px;
+  box-shadow: 5px 5px 0 #ff559b;
+}
+.stage[data-style="variety"] .ctrack-zh {
+  color: var(--hud-ink-doc, #301936);
+  --cap-shadow: none;
+}
+.stage[data-style="variety"] .ctrack-en {
+  color: var(--hud-muted-doc, #66516b);
+  --cap-shadow-en: none;
+}
+.stage[data-style="variety"] .ctrack-kw { color: #b32168; }
+.stage[data-style="cyberpunk"] .ctrack-cue {
+  padding: 10px 26px;
+  border: 1px solid #00e5ff80;
+  border-bottom: 3px solid #00e5ff;
+}
+.stage[data-style="cyberpunk"] :is(.cbar, .ctrack-cue) {
+  border-color: #00e5ff;
+  background: #080f26e8;
+  color: #e5fcff;
+}
+
+/* 手绘故事风:既有卡共享纸面/墨线语言;新组件的人物、线条和变体由 doodle/ 提供。 */
+.stage[data-style="doodle"],
+.stage[data-style="doodle"] [data-card-theme],
+.stage[data-style="doodle"] .hud {
+  --hud-ink: var(--hud-ink-doc, #fff9ea);
+  --hud-muted: var(--hud-muted-doc, #ddd3bd);
+  --hud-faint: #adad9d;
+  --hud-blue: #688aa1; --hud-teal: #4d9886; --hud-pink: #e56550;
+  --hud-violet: #9388ad; --hud-orange: #eab65d; --hud-green: #689b77;
+  --hud-alert: #e56550; --hud-glass: #fff9ea; --hud-glass-brd: #26384b;
+  --hud-card-sh: 3px 4px 0 #26384b30;
+  --ease: cubic-bezier(.2,.8,.3,1.12);
+  font-family: var(--hud-font, "KaiTi", "STKaiti", "Microsoft YaHei", sans-serif);
+}
+.stage[data-style="doodle"] :is(.hud-glass,.ibd-panel,.vs-side,.ql-card,.tc-card,.cs-card,.mb-cell,.fc-node,.st-chip,.pp-pill,.ck-item,.sh-card,.ot-kid-text,.cc-ic,.eh-hub,.eh-node,.cp-card,.qc-card,.rlc-box,.pn-item,.cv-core,.cv-node,.pbd-chip,.cct-box,.qmp-panel,.mpt-panel,.t3-card,.uc-box,.wnl-box,.icp-card,.shd-box) {
+  --hud-ink: var(--hud-ink-doc, #26384b);
+  --hud-muted: var(--hud-muted-doc, #65717a); --hud-faint: #7f898e;
+  --ibd-ink: var(--hud-ink); --ibd-mut: var(--hud-muted); --ibd-faint: #7f898e; --ibd-gold: #aa6842;
+  color: var(--hud-ink);
+  background: #fff9ea;
+  border: 2.5px solid #26384b;
+  border-radius: 17px 8px 21px 10px / 8px 19px 10px 16px;
+  box-shadow: 3px 4px 0 #26384b30;
+  backdrop-filter: none;
+}
+.stage[data-style="doodle"] :is(.vs-badge,.cs-tag,.ibd-tag,.ibd-chip) {
+  background: #f4ddab; color: #26384b; border: 2px solid #26384b;
+  border-radius: 13px 7px 17px 8px;
+}
+.stage[data-style="doodle"] :is(.hud-kicker,.vs-title,.cs-title,.ibd-head-b,.kw-chunk,.pp-pill,.ql-body) {
+  font-weight: 800; letter-spacing: .035em; text-shadow: none;
+}
+.stage[data-style="doodle"] .vs-kicker { color: #a9513e; }
+.stage[data-style="doodle"] :is(.cbar,.ctrack-cue) { background: #26384be8; color: #fff9ea; border-bottom: 2px solid #e56550; }

@@ -1,0 +1,53 @@
+/* 内容组件声明用途；纸感在此提供统一材料，不依赖卡片私有 class。 */
+.stage.stage [data-fx-design="paper"] [data-fx-role="group"] { background:transparent !important; border:0 !important; border-radius:0 !important; box-shadow:none !important; backdrop-filter:none !important; outline:none !important; }
+.stage.stage [data-fx-design="paper"] :is([data-fx-role="label"],[data-fx-role="excerpt"],[data-fx-role="item"],[data-fx-role="reading"],[data-fx-role="warning"]) {
+ --role-paper:#f6eddb; --role-ink:#30291f;
+ position:relative; isolation:isolate; background:transparent !important; border:0 !important; border-radius:0 !important; outline:none !important; box-shadow:none !important; backdrop-filter:none !important; color:var(--role-ink) !important; text-shadow:none !important;
+ font-family:var(--hud-font,"Songti SC","STSong",serif);
+}
+.stage.stage [data-fx-design="paper"] :is([data-fx-role="label"],[data-fx-role="excerpt"],[data-fx-role="item"],[data-fx-role="reading"],[data-fx-role="warning"])::before {
+ content:""; display:block; position:absolute; inset:-4px -8px; pointer-events:none; z-index:-1; background:repeating-linear-gradient(0deg,#8a755310 0 1px,transparent 1px 4px),var(--role-paper); clip-path:var(--collage-cut); transform:rotate(-.7deg);
+}
+/* 已在纸片内的字与图标使用纸面墨色；数值、内容、显隐时机保持原样。 */
+.stage.stage [data-fx-design="paper"] :is([data-fx-role="label"],[data-fx-role="excerpt"],[data-fx-role="item"],[data-fx-role="reading"],[data-fx-role="warning"]) :is(span,b,i,em,strong) { color:var(--role-ink) !important; -webkit-text-fill-color:currentColor !important; text-shadow:none !important; }
+.stage.stage [data-fx-design="paper"] [data-fx-role="warning"] { --role-paper:#e8cba4; --role-ink:#63391f; padding:18px 22px; }
+.stage.stage [data-fx-design="paper"] [data-fx-role="warning"]::before { border-top:3px solid #98432c; transform:rotate(.8deg); }
+.stage.stage [data-fx-design="paper"] [data-fx-role="excerpt"]::before { background:repeating-linear-gradient(0deg,transparent 0 29px,#a5997430 29px 30px),#f6eddb; }
+.stage.stage [data-fx-design="paper"] [data-fx-role="icon"] { background:#e3d3b6 !important; color:#63391f !important; border:5px solid #fffaed !important; border-bottom-width:9px !important; border-radius:0 !important; box-shadow:1px 3px 3px #30291f33 !important; filter:none; }
+.stage.stage [data-fx-design="paper"] [data-fx-role="icon"] svg { color:#63391f !important; }
+.stage.stage [data-fx-design="paper"] [data-fx-role="frame"] { border:8px solid #f6eddb !important; border-bottom-width:20px !important; border-radius:0 !important; box-shadow:2px 4px 6px #30291f33 !important; outline:none !important; }
+.stage.stage [data-fx-design="paper"] [data-fx-role="bar"] { border-radius:0 !important; background:repeating-linear-gradient(90deg,#ffffff33 0 1px,transparent 1px 5px),#ad603e !important; box-shadow:none !important; }
+.stage.stage [data-fx-design="paper"] [data-fx-role="connector"] { color:var(--hud-ink) !important; font-family:var(--hud-font,"Kaiti SC",serif); box-shadow:none !important; }
+.stage.stage [data-fx-design="paper"] [data-fx-role="decoration"] { display:none !important; }
+/* 嵌套信息只画最外层纸片，避免“纸上又套纸”。 */
+.stage.stage [data-fx-design="paper"] :is([data-fx-role="item"],[data-fx-role="warning"],[data-fx-role="reading"]) [data-fx-role]::before { display:none; }
+.stage.stage [data-fx-design="paper"] :is([data-fx-role="item"],[data-fx-role="warning"]) [data-fx-role] { filter:none; }
+
+.stage.stage [data-fx-design="paper"] .ibd-row.is-past { opacity:.9; }
+.stage.stage [data-fx-design="paper"] [data-fx-role="frame"] :is([data-fx-role="icon"],[data-fx-role="label"]) { border:0 !important; background:transparent !important; box-shadow:none !important; }
+.stage.stage [data-fx-design="paper"] [data-fx-role="frame"] [data-fx-role="icon"] { color:var(--hud-ink) !important; }
+.stage.stage [data-fx-design="paper"] .ibd-pill > b { background:transparent; border:0; box-shadow:none; }
+
+.stage.stage [data-fx-design="paper"] .cf-cap { background:#f6eddb !important; color:#30291f !important; }
+.stage.stage [data-fx-design="paper"] .ls-band { background:linear-gradient(90deg,transparent,#d9c298aa,transparent); filter:none; mix-blend-mode:normal; }
+.stage.stage [data-fx-design="paper"] .awh { --hud-acc:#c4a66e !important; mix-blend-mode:multiply; }
+.stage.stage [data-fx-design="paper"] [data-fx-role="frame"]:has([data-fx-role="icon"]) { background:#f6eddb !important; }
+.stage.stage [data-fx-design="paper"] [data-fx-role="trace"] { stroke:#ad603e !important; filter:none !important; }
+.stage.stage [data-fx-design="paper"] [data-fx-role="pigment"] { fill:#ad603e !important; filter:none !important; }
+.stage.stage [data-fx-design="paper"] [data-fx-role="bar"]::after { box-shadow:none !important; display:none; }
+.stage.stage [data-fx-design="paper"] .ibd-dotsrow-grid i { border-radius:1px; box-shadow:none !important; }
+.stage.stage [data-fx-design="paper"] .ibd-dotsrow-grid i.is-on { background:#ad603e; }
+
+/* 遵循原版的承载面：无底内容只换字形、墨色和动效；数据图形不受影响。 */
+.stage.stage [data-fx-design="paper"] [data-fx-surface="bare"] :is([data-fx-role="label"],[data-fx-role="excerpt"],[data-fx-role="item"],[data-fx-role="reading"],[data-fx-role="icon"],[data-fx-role="frame"]) {
+ --role-ink:var(--hud-ink);
+ background:transparent !important; border:0 !important; box-shadow:none !important;
+ color:var(--hud-ink) !important;
+}
+.stage.stage [data-fx-design="paper"] [data-fx-surface="bare"] :is([data-fx-role="label"],[data-fx-role="excerpt"],[data-fx-role="item"],[data-fx-role="reading"],[data-fx-role="icon"],[data-fx-role="frame"])::before,
+.stage.stage [data-fx-design="paper"] [data-fx-surface="bare"] :is([data-fx-role="label"],[data-fx-role="excerpt"],[data-fx-role="item"],[data-fx-role="reading"],[data-fx-role="icon"],[data-fx-role="frame"])::after { display:none !important; }
+.stage.stage [data-fx-design="paper"] [data-fx-surface="bare"] [data-fx-role="icon"] svg,
+.stage.stage [data-fx-design="paper"] [data-fx-surface="bare"] .ibd-formula-seg b.is-b { color:var(--hud-acc) !important; }
+
+/* 原版绝对定位属于内容布局，纸感不能将其改回文档流。 */
+.stage.stage [data-fx-design="paper"] [data-fx-role]:is(.bhl-text,.cfw-chip,.cfw-st-lb,.clp-label,.cpb-note,.cv-core,.cv-node,.cvl-bub,.cvl-chip,.djv-tag,.eh-node,.phs-tag,.psh-tag,.pwl-tag,.rm-center,.ssw-mark-note,.stb-val,.uc-tag,.wfk-word,.wpt-sub,.wpt-title) { position:absolute; }

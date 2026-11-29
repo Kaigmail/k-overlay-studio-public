@@ -1,0 +1,32 @@
+/* ── galton-dist 弹珠台分布 ── */
+.nv-gd { --nv-gd-ball: rgba(255, 255, 255, 0.82); }
+.nv-gd[data-nv-theme="light"] { --nv-gd-ball: rgba(20, 17, 14, 0.72); }
+.nv-gd-plate { width: 556px; padding: 24px 28px 18px; }
+.nv-gd-head { display: flex; align-items: flex-end; justify-content: space-between; margin-bottom: 10px; }
+.nv-gd-head .nv-kicker { margin-bottom: 8px; }
+.nv-gd-title { font-size: 30px; font-weight: 800; white-space: nowrap; }
+.nv-gd-count { display: flex; align-items: baseline; gap: 6px; color: var(--nv-muted); white-space: nowrap; }
+.nv-gd-count span { font-size: 14px; letter-spacing: 0.1em; }
+.nv-gd-count b {
+  display: inline-block; transform-origin: 100% 80%;
+  font-size: 30px; font-weight: 800; color: var(--nv-ink); font-variant-numeric: tabular-nums;
+}
+.nv-gd-count small { font-size: 15px; }
+.nv-gd-board { display: block; overflow: visible; }
+.nv-gd-hopper { fill: none; stroke: var(--nv-faint); stroke-width: 2.4; stroke-linecap: round; }
+.nv-gd-peg { fill: var(--nv-faint); }
+.nv-gd-wall { stroke: var(--nv-line); stroke-width: 1.5; }
+.nv-gd-axis { stroke: var(--nv-faint); stroke-width: 2; stroke-linecap: round; }
+.nv-gd-ball { fill: var(--nv-gd-ball); }
+.nv-gd-ball.is-falling { fill: var(--nv-ink); }
+.nv-gd-curve, .nv-gd-curve-glow { fill: none; stroke: var(--hud-acc); stroke-linecap: round; stroke-linejoin: round; }
+.nv-gd-curve { stroke-width: 3.2; }
+.nv-gd-curve-glow { stroke-width: 12; opacity: 0.22; filter: blur(4px); }
+.nv-gd-mean { stroke: var(--nv-ink); stroke-width: 1.8; stroke-dasharray: 5 5; }
+.nv-gd-mean-pill { fill: var(--nv-plate-solid); stroke: var(--nv-faint); stroke-width: 1.2; }
+.nv-gd-mean-text { fill: var(--nv-ink); font-size: 14px; font-weight: 700; }
+.nv-gd-pin { fill: var(--hud-acc); }
+.nv-gd-pin-tip { fill: var(--hud-acc); }
+.nv-gd-pin-text { fill: #fff; font-size: 17px; font-weight: 800; }
+.nv-gd-ripple { fill: none; stroke: var(--hud-acc); stroke-width: 2; }
+.nv-gd-label { fill: var(--nv-muted); font-family: var(--nv-mono); font-size: 13px; }

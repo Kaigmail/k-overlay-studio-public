@@ -1,0 +1,28 @@
+/* ── heat-calendar 热力日历 ── */
+.nv-hc-plate { padding: 24px 28px 18px; }
+.nv-hc-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; margin-bottom: 10px; }
+.nv-hc-head .nv-kicker { margin-bottom: 8px; }
+.nv-hc-title { font-size: 30px; font-weight: 800; white-space: nowrap; }
+.nv-hc-total { display: flex; align-items: baseline; gap: 6px; white-space: nowrap; color: var(--nv-muted); }
+.nv-hc-total b { font-size: 32px; font-weight: 800; color: var(--nv-ink); font-variant-numeric: tabular-nums; }
+.nv-hc-total small { font-size: 15px; }
+.nv-hc-board { position: relative; }
+.nv-hc-svg { display: block; overflow: visible; }
+.nv-hc-axis { fill: var(--nv-muted); font-size: 13px; }
+.nv-hc-cell { fill: color-mix(in srgb, var(--nv-ink) 7%, transparent); }
+.nv-hc-l1 { fill: color-mix(in srgb, var(--hud-acc) 28%, var(--nv-plate-solid)); }
+.nv-hc-l2 { fill: color-mix(in srgb, var(--hud-acc) 50%, var(--nv-plate-solid)); }
+.nv-hc-l3 { fill: color-mix(in srgb, var(--hud-acc) 74%, var(--nv-plate-solid)); }
+.nv-hc-l4 { fill: var(--hud-acc); }
+.nv-hc-peak-ring { fill: none; stroke: var(--nv-ink); stroke-width: 1.6; }
+.nv-hc-scan { stroke: var(--hud-acc); stroke-width: 2; stroke-linecap: round; }
+.nv-hc-scan-glow { fill: color-mix(in srgb, var(--hud-acc) 16%, transparent); filter: blur(5px); }
+.nv-hc-bubble {
+  position: absolute; transform-origin: 50% 100%;
+  padding: 8px 12px; border-radius: 12px; text-align: center; white-space: nowrap;
+  background: var(--nv-ink); color: var(--nv-plate-solid);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.3);
+}
+.nv-hc-bubble.is-below { transform-origin: 50% 0; }
+.nv-hc-bubble span { display: block; font-size: 13px; font-weight: 600; opacity: 0.7; }
+.nv-hc-bubble b { font-size: 22px; font-weight: 800; }

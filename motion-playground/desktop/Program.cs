@@ -194,7 +194,7 @@ sealed class DesktopWindow : Form
                 if (!TrustedPage(e.Uri)) e.Cancel = true;
                 else restored = false;
             };
-            browser.NewWindowRequested += (s, e) => e.Handled = true;
+            browser.NewWindowRequested += OpenReference;
             browser.WebMessageReceived += ReceiveMessage;
             browser.NavigationCompleted += (s, e) => {
                 if (!e.IsSuccess) { ShowProblem("无法打开本地编辑台，请重新启动应用。"); return; }
@@ -286,6 +286,18 @@ sealed class DesktopWindow : Form
         return Uri.TryCreate(value, UriKind.Absolute, out uri) && uri.Scheme == "http"
             && uri.Host == "localhost" && uri.Port == 5177 && uri.AbsolutePath == "/"
             && uri.Query.Length == 0 && uri.UserInfo.Length == 0;
+    }
+
+    void OpenReference(object sender, CoreWebView2NewWindowRequestedEventArgs args)
+    {
+        args.Handled = true;
+        if (!args.IsUserInitiated || !TrustedPage(view.CoreWebView2.Source)) return;
+        if (args.Uri != Home + "LICENSE.txt") return;
+        try { Process.Start(new ProcessStartInfo(args.Uri) { UseShellExecute = true }); }
+        catch (System.ComponentModel.Win32Exception error)
+        {
+            MessageBox.Show(this, "无法打开链接。\r\n" + error.Message, Text, MessageBoxButtons.OK, MessageBoxIcon.Warning);
+        }
     }
 
     static string Field(Dictionary<string, object> message, string key)
@@ -524,10 +536,11 @@ sealed class DesktopWindow : Form
         foreach (string marker in Directory.GetFiles(pending))
         {
             string key = Path.GetFileName(marker);
-            if (!System.Text.RegularExpressions.Regex.IsMatch(key, @"^(source-pts-v1-[a-f0-9]{20}-\d+ms|[\w.-]+-\d+_\d+fps-\d+-\d+s)$")) continue;
+            if (!System.Text.RegularExpressions.Regex.IsMatch(key, @"^(source-pts-v2-[a-f0-9]{24}-[a-f0-9-]{36}|pending-source-pts-[a-f0-9-]{36}|source-pts-v1-[a-f0-9]{20}-\d+ms|[\w.-]+-\d+_\d+fps-\d+-\d+s)$")) continue;
             var cache = new DirectoryInfo(Path.Combine(root, "public", "_fxframes", key));
             if (cache.Exists && (cache.Attributes & FileAttributes.ReparsePoint) == 0 &&
-                !File.Exists(Path.Combine(cache.FullName, "manifest.json")))
+                (key.StartsWith("pending-source-pts-", StringComparison.Ordinal) ||
+                 !File.Exists(Path.Combine(cache.FullName, "manifest.json"))))
                 RemoveScratch(cache.FullName);
         }
     }

@@ -17,7 +17,7 @@ import {
   type StudioTab,
 } from "./components/TopBar";
 import { parseOverlay, withOverlayCards, type OverlayCard, type OverlayDoc } from "./overlay/types";
-import { setStage, aspectOfDoc, type Aspect } from "./stage";
+import { setStage, aspectOfDoc, buildCardComposition, cardCompositionEnd, type Aspect } from "./stage";
 import { frameAtOrBefore, frameTime, isVisibleAt, resolveExport, visibleFrameRange, type ExportPreset } from "./overlay/export-preset";
 import { parseSrt, type SrtLine } from "./overlay/srt";
 import { lintOverlay, mergeLintConfig, type LintConfig, type LintIssue } from "./overlay/lint";
@@ -34,14 +34,19 @@ const LINT_CFG = mergeLintConfig(
   Object.values(lintLocalModules)[0]?.default,
 );
 import "./effects/hud/hud.css";
+import "./effects/library.css";
+import "./effects/hud/pro/pro-bars.css";
+import "./effects/hud/narrative/narrative.css";
 import "./App.css";
 import "./Production.css";
 
-/** 新卡默认多长:整段演示类的卡要 15 秒才够看完一轮,其余 5 秒。
+/** 新卡默认多长:按各卡完整展示所需的时间设定，默认 5 秒。
     右栏那颗「加到 x:xx,时长 n 秒」按钮和真正的插入逻辑共用这一个数,
     避免文案说 5 秒、插进去却是别的。 */
 function addSecFor(kind: string) {
-  return kind === "focus-card" ? 15 : 5;
+  if (kind === "focus-card") return 15;
+  if (kind === "waterfall-bridge") return 7; // 给默认终点柱和总变化留出展示时间。
+  return 5;
 }
 
 function sourceChanged(previous: ProductionContext | null, next: ProductionContext | null) {
@@ -74,7 +79,7 @@ export default function App() {
   const deliveredSubtitles = useRef<SrtLine[] | null>(null);
   // 明牌双模式:编辑台(视频+时间轴,像剪映)/ 效果库(挑卡调样式)
   const [tab, setTab] = useState<StudioTab>("edit");
-  const [selectedId, setSelectedId] = useState(EFFECTS[0].id);
+  const [selectedId, setSelectedId] = useState("chapter-bar");
   // 每个动效各自保存一份参数,切换不丢
   const [paramsById, setParamsById] = useState<Record<string, any>>(() =>
     Object.fromEntries(EFFECTS.map((e) => [e.id, { ...e.defaults }])),
@@ -105,6 +110,8 @@ export default function App() {
   // 导出透明动效层
   const [exporting, setExporting] = useState(false);
   const [exportOpen, setExportOpen] = useState(false);
+  const [streamFrames, setStreamFrames] = useState(false);
+  const [parallelFrames, setParallelFrames] = useState(false);
   const [exportChoice, setExportChoice] = useState<{ aspect: Aspect; preset: ExportPreset }>();
   const [defaultDirectory, setDefaultDirectory] = useState("项目内 exports/output");
   const [exportDirectory, setExportDirectory] = useState<OutputDirectory & { remembered?: boolean }>();
@@ -1309,16 +1316,21 @@ export default function App() {
     if (!production) maybeShowLearnTip();
     setDelivery(null);
     try {
-      // 导出整条 overlay(时长 = 最后一张卡结束 + 0.5s 尾巴)
-      // 尾巴是留给末尾音效收干净的,别用 ceil 取整 —— 28.0s 的片子会被抬到 29s,
-      // 白白多出整整一秒空帧(卡片走到 end 就卸掉了,尾巴里什么都没有)。
+      // 末尾保留原有音效尾巴，并在需要时延长至人物恢复原位。
+      const composition = buildCardComposition(aspectOfDoc(overlay), overlay.cards,
+        (kind) => EFFECTS.find((effect) => effect.id === kind)?.vTier);
       const body = {
         doc: overlay,
         scale: fxScale,
         speed: animSpeed,
+        videoScale,
+        parallelFrames,
+        streamFrames,
+        compositionCam: videoUrl, // 跟随构图移动的是预览主视频，编排的 cam 仍供运镜卡使用。
         preset,
         destinationId: activeExportDirectory?.destinationId,
-        duration: Math.max(...overlay.cards.map((c) => c.end)) + 0.5,
+        duration: Math.max(Math.max(...overlay.cards.map((c) => c.end)) + 0.5,
+          cardCompositionEnd(composition) + frameTime(1, exportSize.rate)),
         delivery: production && !subtitleOutput ? { root: production.directory.root, subtitle: production.subtitle?.relative } : undefined,
       };
       const res = await fetch("/api/export", {
@@ -1653,6 +1665,10 @@ export default function App() {
           directory: activeExportDirectory?.path ?? defaultDirectory,
           directoryError,
           directoryUnavailable,
+          streamFrames,
+          onStreamFrames: setStreamFrames,
+          parallelFrames,
+          onParallelFrames: setParallelFrames,
           onPreset: (choice) => setExportChoice({ aspect: exportAspect, preset: choice }),
           onDirectory: exportHost && (() => exportHost.postMessage({ type: "select-export-directory" })),
           onDefaultDirectory: exportHost && (activeExportDirectory !== subtitleOutput || directoryError ? () => {
@@ -1795,6 +1811,7 @@ export default function App() {
         onChange={panelOnChange}
         card={inEdit ? selCard : null}
         editMode={inEdit}
+        aspect={shownAspect}
         cardTime={sampleTime}
         canLocateCard={!!selectedFrames}
         onLocateCard={locateCard}

@@ -15,11 +15,11 @@ function ease(progress: number): number {
   return 0.3 * u * (1 - u) ** 2 + 3 * u ** 2 * (1 - u) + u ** 3;
 }
 
-export function cardFrame(time: number, card: Pick<OverlayCard, "start" | "end" | "params">) {
+export function cardFrame(time: number, card: Pick<OverlayCard, "start" | "end" | "params">, selfExit = false) {
   const dimAt = Number(card.params.dimAt);
   const past = dimAt > 0 && time >= dimAt;
   const dim = past ? ease((time - dimAt) / 0.9) : 0;
-  const outro = outroFade(time, card);
+  const outro = selfExit ? 1 : outroFade(time, card);
   return {
     past,
     outro: outro < 1 ? outro : undefined,

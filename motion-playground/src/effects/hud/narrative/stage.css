@@ -1,0 +1,12 @@
+/* ── 整屏叙事卡外壳 NvStage(2026-11-21) ──
+   根节点铺满舞台、鼠标穿透;内容层吃位置微调和整卡缩放;垫底层不跟着挪、不跟着缩。 */
+.nv-stagefx-root { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+.nv-stagefx {
+  position: absolute; inset: 0; pointer-events: none;
+  transform: translate(var(--hud-ox, 0px), var(--hud-oy, 0px)) scale(var(--hud-scale, 1));
+  transform-origin: 50% 50%;
+}
+.nv-backdrop { position: absolute; inset: 0; }
+.nv-backdrop.is-dim { background: rgba(6, 7, 10, 0.62); }
+.nv-backdrop.is-solid { background: radial-gradient(ellipse at 50% 40%, #1a1d25, #0b0c10 75%); }
+.nv[data-nv-theme="light"] .nv-backdrop.is-solid { background: radial-gradient(ellipse at 50% 40%, #fbfaf7, #ebe7df 80%); }

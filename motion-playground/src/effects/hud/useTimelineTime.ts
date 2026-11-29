@@ -1,4 +1,5 @@
-import { useEffect, useState } from "react";
+import { FxSpeedContext } from "../useAnimation";
+import { useContext, useEffect, useState } from "react";
 
 /**
  * 时间轴时间(秒,绝对时间):
@@ -33,4 +34,9 @@ export function useCardElapsed(
 ): number {
   const t = useTimelineTime(params, playToken);
   return Math.max(0, t - (params.__start ?? 0));
+}
+
+export function usePlateSpeed(): number {
+  const s = useContext(FxSpeedContext);
+  return s > 0 ? s : 1;
 }

@@ -1,0 +1,34 @@
+/* ── pareto-split 帕累托 ── */
+.nv-pr-plate { padding: 24px 26px 18px; }
+.nv-pr-title { font-size: 30px; font-weight: 800; white-space: nowrap; margin-bottom: 12px; }
+.nv-pr-svg { display: block; overflow: visible; }
+.nv-pr-grid { stroke: var(--nv-line); stroke-width: 1.2; stroke-dasharray: 2 5; }
+.nv-pr-base { stroke: var(--nv-faint); stroke-width: 1.4; }
+.nv-pr-tick { fill: var(--nv-faint); font-family: var(--nv-mono); font-size: 12px; }
+.nv-pr-bar { fill: color-mix(in srgb, var(--nv-ink) 30%, var(--nv-plate-solid)); }
+.nv-pr-bar.is-top { fill: var(--hud-acc); filter: drop-shadow(0 0 10px color-mix(in srgb, var(--hud-acc) 45%, transparent)); }
+.nv-pr-bar.is-rest { fill: color-mix(in srgb, var(--nv-ink) 13%, var(--nv-plate-solid)); }
+.nv-pr-val { paint-order: stroke; stroke: var(--nv-plate-solid); stroke-width: 4px; stroke-linejoin: round; fill: var(--nv-muted); font-family: var(--nv-mono); font-size: 12px; font-weight: 700; }
+.nv-pr-val.is-top { fill: var(--nv-ink); }
+.nv-pr-val.is-rest { fill: var(--nv-faint); }
+.nv-pr-name { fill: var(--nv-muted); font-size: 14px; font-weight: 700; }
+.nv-pr-name.is-top { fill: var(--nv-ink); }
+.nv-pr-name.is-rest { fill: var(--nv-faint); }
+.nv-pr-curve { fill: none; stroke: var(--nv-ink); stroke-width: 2.6; stroke-linejoin: round; stroke-linecap: round; }
+.nv-pr-node { fill: var(--nv-plate-solid); stroke: var(--nv-ink); stroke-width: 2; }
+.nv-pr-node.is-top { stroke: var(--hud-acc); }
+.nv-pr-tip { fill: var(--nv-ink); }
+.nv-pr-tipv { paint-order: stroke; stroke: var(--nv-plate-solid); stroke-width: 4px; fill: var(--nv-ink); font-family: var(--nv-mono); font-size: 13px; font-weight: 800; }
+.nv-pr-th { stroke: var(--hud-acc); stroke-width: 2; stroke-dasharray: 6 5; }
+.nv-pr-thv { fill: var(--hud-acc); font-family: var(--nv-mono); font-size: 13px; font-weight: 800; }
+.nv-pr-cut { stroke: var(--hud-acc); stroke-width: 2; }
+.nv-pr-hit { fill: var(--hud-acc); stroke: var(--nv-plate-solid); stroke-width: 2; }
+.nv-pr-foot { display: flex; align-items: center; gap: 22px; margin-top: 12px; white-space: nowrap; }
+.nv-pr-foot > div { display: flex; align-items: baseline; gap: 10px; }
+.nv-pr-foot small { font-size: 13px; color: var(--nv-muted); }
+.nv-pr-foot b { font-size: 28px; font-weight: 800; line-height: 1; }
+.nv-pr-foot b em { font-style: normal; font-size: 18px; color: var(--nv-muted); }
+.nv-pr-foot b.is-acc { color: var(--hud-acc); }
+.nv-pr-foot span { font-size: 13px; color: var(--nv-faint); font-family: var(--nv-mono); }
+.nv-pr-arrow { width: 26px; height: 2px; background: var(--nv-faint); position: relative; }
+.nv-pr-arrow::after { content: ""; position: absolute; right: -1px; top: -4px; border: 5px solid transparent; border-left: 7px solid var(--nv-faint); border-right: 0; }

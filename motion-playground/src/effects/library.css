@@ -1,0 +1,44 @@
+@import "./hud/library-hud.css";
+@import "./styles/motionStyles.css";
+@import "./hud/zongyi/style.css";
+@import "./hud/fin/style.css";
+@import "./hud/pro/style.css";
+@import "./hud/scrap/style.css";
+@import "./hud/narrative/ShareShift.css";
+@import "./hud/narrative/SpectrumMarker.css";
+@import "./hud/narrative/GrowthBars.css";
+@import "./hud/narrative/CaptionStream.css";
+@import "./hud/narrative/GaltonDist.css";
+@import "./hud/narrative/DonutSplit.css";
+@import "./hud/narrative/BulletTarget.css";
+@import "./hud/narrative/WaffleFill.css";
+@import "./hud/narrative/ScatterCluster.css";
+@import "./hud/narrative/HeatCalendar.css";
+@import "./hud/narrative/RadarProfile.css";
+@import "./hud/narrative/SlopeRank.css";
+@import "./hud/narrative/TreemapCut.css";
+@import "./hud/narrative/CandleTicker.css";
+@import "./hud/narrative/LineStory.css";
+@import "./hud/narrative/ParetoSplit.css";
+@import "./hud/narrative/RoseBloom.css";
+@import "./hud/narrative/StreamRiver.css";
+@import "./hud/narrative/BubblePack.css";
+@import "./hud/narrative/TableSort.css";
+@import "./hud/narrative/stage.css";
+@import "./hud/motionStyles.css";
+@import "./doodle/doodle.css";
+@import "./packs/packs.css";
+@import "./packs/extended.css";
+@import "./packs/showtime.css";
+@import "./packs/semantic.css";
+@import "./packs/minimal.css";
+@import "../captions/captions.css";
+
+.vertical-card-bounds { display: contents; }
+.vertical-card-bounds:has([data-library-card]:not([data-library-full-frame])) {
+  position: absolute;
+  inset: 0;
+  display: block;
+  pointer-events: none;
+  clip-path: var(--library-band-clip, none);
+}

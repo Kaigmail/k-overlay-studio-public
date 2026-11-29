@@ -1,0 +1,23 @@
+/* ── stream-river 河流图 ── */
+.nv-sv-plate { padding: 24px 28px 18px; }
+.nv-sv-title { font-size: 30px; font-weight: 800; white-space: nowrap; margin-bottom: 16px; }
+.nv-sv-svg { display: block; overflow: visible; }
+.nv-sv-grid { stroke: var(--nv-line); stroke-width: 1.2; stroke-dasharray: 3 5; }
+.nv-sv-step { fill: var(--nv-muted); font-family: var(--nv-mono); font-size: 12px; font-weight: 600; }
+.nv-sv-layer { stroke: var(--nv-plate-solid); stroke-width: 1.2; stroke-opacity: 0.55; }
+.nv-sv-main { fill: var(--hud-acc); }
+.nv-sv-main-edge { fill: none; stroke: color-mix(in srgb, var(--hud-acc) 50%, #fff); stroke-width: 2; filter: drop-shadow(0 0 8px var(--hud-acc)); }
+.nv[data-nv-theme="light"] .nv-sv-main-edge { stroke: color-mix(in srgb, var(--hud-acc) 70%, #000); filter: drop-shadow(0 0 6px color-mix(in srgb, var(--hud-acc) 60%, transparent)); }
+.nv-sv-front { stroke: color-mix(in srgb, var(--hud-acc) 45%, #fff); stroke-width: 2.4; stroke-linecap: round; filter: drop-shadow(0 0 8px var(--hud-acc)); }
+.nv-sv-tick { stroke: var(--nv-faint); stroke-width: 1.2; }
+.nv-sv-name { fill: var(--nv-ink); font-size: 15px; font-weight: 700; }
+.nv-sv-name.is-on { fill: var(--hud-acc); font-weight: 800; }
+.nv-sv-val { fill: var(--nv-muted); font-family: var(--nv-mono); font-size: 13px; font-weight: 600; }
+.nv-sv-foot { display: flex; align-items: baseline; gap: 8px; margin-top: 12px; white-space: nowrap; }
+.nv-sv-foot small { font-size: 13px; color: var(--nv-muted); }
+.nv-sv-foot-name { font-size: 17px; font-weight: 800; color: var(--hud-acc); margin-right: 8px; }
+.nv-sv-foot b { font-family: var(--nv-mono); font-weight: 800; display: inline-block; }
+.nv-sv-foot-from { font-size: 16px; color: var(--nv-muted); }
+.nv-sv-foot-to { font-size: 22px; color: var(--nv-ink); transform-origin: 0 80%; }
+.nv-sv-arrow { display: inline-block; width: 22px; height: 2px; background: var(--nv-faint); position: relative; top: -5px; }
+.nv-sv-arrow::after { content: ""; position: absolute; right: -1px; top: -4px; border: 5px solid transparent; border-left: 7px solid var(--nv-faint); border-right: 0; }

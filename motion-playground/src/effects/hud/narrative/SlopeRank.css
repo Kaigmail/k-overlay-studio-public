@@ -1,0 +1,26 @@
+/* ── slope-rank 斜率排名 ── */
+.nv-sr-plate { padding: 24px 26px 18px; }
+.nv-sr-title { font-size: 30px; font-weight: 800; white-space: nowrap; margin-bottom: 16px; }
+.nv-sr-svg { display: block; overflow: visible; }
+.nv-sr-axis { stroke: var(--nv-line); stroke-width: 2; }
+.nv-sr-col { fill: var(--nv-muted); font-size: 14px; font-weight: 700; letter-spacing: 0.12em; }
+.nv-sr-name { fill: var(--nv-ink); font-size: 17px; font-weight: 700; }
+.nv-sr-name.is-focus { fill: var(--hud-acc); font-weight: 800; }
+.nv-sr-val { fill: var(--nv-muted); font-family: var(--nv-mono); font-size: 14px; font-weight: 600; }
+.nv-sr-val.is-up { fill: var(--nv-ok); }
+.nv-sr-val.is-down { fill: var(--nv-bad); }
+.nv-sr-dot { fill: var(--nv-plate-solid); stroke: var(--nv-ink); stroke-width: 2.4; }
+.nv-sr-dot.is-up { fill: var(--nv-ok); stroke: var(--nv-plate-solid); }
+.nv-sr-dot.is-down { fill: var(--nv-bad); stroke: var(--nv-plate-solid); }
+.nv-sr-dot.is-flat { fill: var(--nv-faint); stroke: var(--nv-plate-solid); }
+.nv-sr-line { fill: none; stroke: var(--nv-faint); stroke-width: 3; stroke-linecap: round; }
+.nv-sr-line.is-up { stroke: var(--nv-ok); }
+.nv-sr-line.is-down { stroke: var(--nv-bad); }
+.nv-sr-line.is-flat { stroke: var(--nv-faint); }
+.nv-sr-glow { fill: none; stroke-width: 14; stroke-linecap: round; filter: blur(5px); }
+.nv-sr-glow.is-up { stroke: var(--nv-ok); }
+.nv-sr-glow.is-down { stroke: var(--nv-bad); }
+.nv-sr-glow.is-flat { stroke: var(--hud-acc); }
+.nv-sr-badge { font-family: var(--nv-mono); font-size: 14px; font-weight: 800; }
+.nv-sr-badge.is-up { fill: var(--nv-ok); }
+.nv-sr-badge.is-down { fill: var(--nv-bad); }

@@ -1,0 +1,119 @@
+/* 手绘白卡补齐：标题与语义面板共享漫画白卡，媒体只统一框体。 */
+.stage.stage[data-style="sketch"],.stage.stage[data-style="sketch"] [data-card-theme] {
+ --hud-glass:#fffbef; --hud-glass-brd:#141414; --hud-stitch:#a79bdc; --hud-card-sh:5px 6px 0 #141414;
+ --hud-ink:var(--hud-ink-doc,#141414); --hud-muted:var(--hud-muted-doc,#5b5852); --hud-faint:var(--hud-faint-doc,#746e63); --hud-orange:#a35d18;
+}
+.stage.stage[data-style="sketch"] :is(
+[data-fx-kind="chapter-bar"] .cbar-item,
+[data-fx-kind="pin-board"] .pbd-col,
+[data-fx-kind="pin-board"] .pbd-chip,
+[data-fx-kind="caption-track"] .ctrack-cue,
+[data-fx-kind="info-board"] .ibd-panel,
+[data-fx-kind="dot-crowd"] .dcw,
+[data-fx-kind="stat-proof"] .spf-box,
+[data-fx-kind="doc-scroll"] .dsc-box,
+[data-fx-kind="fact-stack"] .fst-pill,
+[data-fx-kind="win-lose"] .wnl-box,
+[data-fx-kind="rule-card"] .rlc-box,
+[data-fx-kind="bar-race"] .brc-box,
+[data-fx-kind="stick-fall"] .stk-blk,
+[data-fx-kind="metric-focus"] .mf-card,
+[data-fx-kind="ring-metric"] .rm,
+[data-fx-kind="tier-gate"] .tgt,
+[data-fx-kind="odometer"] .od,
+[data-fx-kind="rank-bars"] .rb,
+[data-fx-kind="scale-swap"] .ssw-card,
+[data-fx-kind="stack-share"] .sst-card,
+[data-fx-kind="column-stack"] .cst-card,
+[data-fx-kind="stair-bars"] .stb-card,
+[data-fx-kind="multiply-grid"] .mpg-card,
+[data-fx-kind="growth-curve"] .gcv-box,
+[data-fx-kind="compound-bars"] .cpb,
+[data-fx-kind="style-sediment"] .stsd-layer,
+[data-fx-kind="diverge-lines"] .djv-box,
+[data-fx-kind="compare-split"] .cp-card,
+[data-fx-kind="cost-cut"] .cct-box,
+[data-fx-kind="cost-collapse"] .ccl,
+[data-fx-kind="versus-card"] .vs-side,
+[data-fx-kind="compare-bars"] .cpb-card,
+[data-fx-kind="aim-hit"] .aim-chip,
+[data-fx-kind="icon-veto"] .ivt-badge,
+[data-fx-kind="quote-lockup"] .ql-card,
+[data-fx-kind="quote-cite"] .qc-card,
+[data-fx-kind="punch-pill"] .pp-pill,
+[data-fx-kind="formula-pill"] .fpl-pill,
+[data-fx-kind="clip-flow"] .cfw-chip,
+[data-fx-kind="clip-flow"] .cfw-out,
+[data-fx-kind="step-timeline"] .st-chip,
+[data-fx-kind="chat-volley"] .cvl-chip,
+[data-fx-kind="chat-volley"] .cvl-bub,
+[data-fx-kind="checklist"] .ck,
+[data-fx-kind="action-band"] .acb-card,
+[data-fx-kind="stepper-flow"] .sp-node,
+[data-fx-kind="studio-build"] .sbd-chip,
+[data-fx-kind="studio-build"] .sbd-slot,
+[data-fx-kind="replicate-loop"] .rpl-lib,
+[data-fx-kind="replicate-loop"] .rpl-cell,
+[data-fx-kind="timeline-h"] .th,
+[data-fx-kind="flow-chart"] .fc-node,
+[data-fx-kind="converge"] .cv-node,
+[data-fx-kind="converge"] .cv-core,
+[data-fx-kind="icon-swarm"] .isw-chip,
+[data-fx-kind="chip-cluster"] .cc-ic,
+[data-fx-kind="glow-badges"] .gbd-badge,
+[data-fx-kind="outline-tree"] .ot,
+[data-fx-kind="ecosystem-hub"] .eh-node,
+[data-fx-kind="magic-bento"] .mb-cell,
+[data-fx-kind="quad-map"] .qmp-panel,
+[data-fx-kind="card-swap"] .cs-card,
+[data-fx-kind="term-card"] .tc-card,
+[data-fx-kind="ui-callout"] .uc-tag,
+[data-fx-kind="icon-pop"] .icp-card,
+[data-fx-kind="steer-hint"] .sh-card,
+[data-fx-kind="pain-points"] .pn,
+[data-fx-kind="entity-chips"] .etc-chip
+) { background:#fffbef linear-gradient(90deg,var(--hud-side,#fffbef) 0 12px,#fffbef 12px) !important; border:3px solid #141414 !important; border-radius:18px 24px 16px 22px !important; box-shadow:var(--hud-card-sh) !important; outline:2px dashed var(--hud-stitch); outline-offset:-9px; backdrop-filter:none !important; -webkit-backdrop-filter:none !important; color:var(--hud-ink); }
+.stage.stage[data-style="sketch"] :is(.rb,.ck,.od,.rm,.tgt,.ccl,.th,.ot) { padding:24px; }
+.stage.stage[data-style="sketch"] :is(.qc-card,.tc-card) { padding:28px; }
+/* 文字与卡片统一使用漫画白卡字形，保留用户指定字体。 */
+.stage[data-style="sketch"] :is(.shd-zh,.dtt-chip,.tc-term,.qc-author,.etc-name) { font-family:var(--hud-font,"PingFang SC","Microsoft YaHei",sans-serif); font-weight:700; }
+.stage[data-style="sketch"] :is(.shd-kw,.dtt-kw) { font-style:normal; text-decoration:underline wavy var(--hud-acc); text-decoration-thickness:2px; text-underline-offset:.16em; }
+.stage[data-style="sketch"] .shd-bar { background:var(--hud-ink); border-radius:60% 35% 55% 45%; }
+.stage[data-style="sketch"] .shd-row { padding-bottom:8px; }
+.stage[data-style="sketch"] :is(.shd-en,.dtt-en,.tc-en) { color:var(--hud-ink); letter-spacing:.1em; }
+.stage[data-style="sketch"] :is(.dtt-chip,.etc-chip,.fpl-pill,.pp-pill) { border:2px solid var(--hud-ink); box-shadow:3px 3px 0 var(--hud-ink); }
+.stage[data-style="sketch"] :is(.rb-track,.cp-track,.sp-dot,.ck-box,.qc-avatar,.etc-ico) { border:2px solid var(--hud-ink); border-radius:7px 10px 6px 8px; }
+.stage[data-style="sketch"] :is(.rb-fill,.cp-fill) { border-radius:4px; box-shadow:none; }
+.stage[data-style="sketch"] :is(.psh-frame,.pwl-cell,.phs-body,.pho-card,.crg-slot,.sd-win,.dtr-frame,.vsc-screen,.clp-screen,.dmr-win,.shp-frame,.fx-card-face,.fx-deal-card,.fx-page-card) { border:3px solid var(--hud-ink); border-radius:14px 20px 12px 18px; box-shadow:5px 6px 0 var(--hud-ink); }
+.stage[data-style="sketch"] :is(.phs-tag,.psh-tag,.pwl-tag,.clp-cap,.cf-cap) { background:#fffbef; color:var(--hud-ink); border:2px solid var(--hud-ink); box-shadow:2px 3px 0 var(--hud-ink); }
+/* 暗底卡中硬编码的白字/灰字不能遗留到白纸上。 */
+.stage.stage[data-style="sketch"] :is(.rb-name,.rb-val,.cp-label,.cp-num,.ssw-bval,.sst-seg b,.stsd-tx,.stsd-no,.gbd-name,.mpt-lock-en,.etc-name,.fto-item-name,.pn-item,.tc-term,.qc-author,.dcw-sub2-num) { color:var(--hud-ink) !important; text-shadow:none; }
+.stage.stage[data-style="sketch"] :is(.dcw-sub1-note,.dcw-sub2-label,.dcw-sub2-unit,.gbd-sub,.etc-sub,.qc-source,.phs-empty,.icp-empty,.psh-empty,.pwl-empty,.pho-empty,.clp-empty,.shp-empty,.crg-empty) { color:var(--hud-muted) !important; }
+.stage[data-style="sketch"] .ibd-panel { --ibd-ink:var(--hud-ink); --ibd-mut:var(--hud-muted); --ibd-faint:var(--hud-faint); }
+.stage[data-style="sketch"] .cfp-bit { border:1px solid var(--hud-ink); box-shadow:1px 1px 0 var(--hud-ink); }
+.stage.stage[data-style="sketch"] .dtt-chip { background:#fffbef !important; color:var(--hud-ink) !important; }
+.stage[data-style="sketch"] .ssw-board { background:#fffbef; border:3px solid #141414; box-shadow:5px 6px 0 #141414; backdrop-filter:none; }
+
+.stage.stage[data-style="sketch"] :is(.wnl-lose-tag,.ssw-mark-note,.stb-val,.cfw-frame,.dtt-kw) { color:var(--hud-ink) !important; -webkit-text-fill-color:currentColor; }
+.stage.stage[data-style="sketch"] :is(.phs-empty,.vsc-empty,.dmr-empty) { background:#fffbef; color:var(--hud-muted) !important; }
+
+.stage.stage[data-style="sketch"] :is(.ctrack-zh,.ctrack-zh span,.ctrack-en,.ccl-cut) { color:var(--hud-ink) !important; text-shadow:none; -webkit-text-stroke:0; }
+
+/* 漫画白卡统一：标题不是毛笔字分支，与人物/概念卡使用同一笔画和纸框。 */
+.stage.stage[data-style="sketch"] :is(.shd-main,.dtt-chip) { background:#fffbef !important; color:var(--hud-ink) !important; border:3px solid #141414 !important; border-radius:18px 24px 16px 22px !important; box-shadow:5px 6px 0 #141414 !important; outline:2px dashed var(--hud-stitch); outline-offset:-9px; padding:22px 28px; width:fit-content; max-width:100%; }
+.stage.stage[data-style="sketch"] :is(.shd-zh,.dtt-chip,.tc-term,.qc-author,.qc-text,.etc-name,.ck-item,.rb-name,.cp-label) { font-family:var(--hud-font,"PingFang SC","Microsoft YaHei",sans-serif); font-weight:700; }
+.stage.stage[data-style="sketch"] :is(.dtt-kick,.shd-en,.tc-en) { color:var(--hud-ink); font-family:ui-monospace,monospace; letter-spacing:.1em; }
+.stage.stage[data-style="sketch"] :is(.shd-kw,.dtt-kw) { color:var(--hud-ink) !important; text-decoration:underline; text-decoration-style:dashed; text-decoration-color:var(--hud-stitch); text-underline-offset:.14em; }
+.stage.stage[data-style="sketch"] .dtt-dash { width:7px; height:26px; margin-left:0; border-radius:3px 5px 2px 4px; background:#141414; }
+.stage.stage[data-style="sketch"] .dtt-dash::before { display:none; }
+.stage.stage[data-style="sketch"] .dtt-arc { display:none; }
+.stage.stage[data-style="sketch"] .dtt[data-shape] .dtt-chip { transform:none; }
+.stage.stage[data-style="sketch"] .dtt[data-shape] .dtt-chip > * { transform:none; }
+.stage.stage[data-style="sketch"] .dtt-l { margin-bottom:20px; }
+.stage.stage[data-style="sketch"] .dtt-l::after { display:none; }
+.stage.stage[data-style="sketch"] .dtt-note { margin-top:12px; }
+
+/* 新卡保留激活描边，浅纸面上的标签和计数必须仍然可读。 */
+.stage.stage[data-style="sketch"] .rsl-slot { background:#fffbef; color:var(--hud-muted); }
+.stage.stage[data-style="sketch"] .rsl-slot-label { color:var(--hud-ink); text-shadow:none; }
+.stage.stage[data-style="sketch"] .trt-badge { color:#fffbef; }

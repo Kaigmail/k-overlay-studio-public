@@ -1,0 +1,24 @@
+/* ── line-story 事件折线 ── */
+.nv-ls-plate { padding: 24px 26px 18px; }
+.nv-ls-title { font-size: 30px; font-weight: 800; white-space: nowrap; margin-bottom: 12px; }
+.nv-ls-svg { display: block; overflow: visible; }
+.nv-ls-grid { stroke: var(--nv-line); stroke-width: 1.2; stroke-dasharray: 2 5; }
+.nv-ls-xl { fill: var(--nv-faint); font-family: var(--nv-mono); font-size: 12px; }
+.nv-ls-line { fill: none; stroke: var(--hud-acc); stroke-width: 3.2; stroke-linejoin: round; stroke-linecap: round; }
+.nv-ls-glow { fill: none; stroke: var(--hud-acc); stroke-width: 10; stroke-linejoin: round; stroke-linecap: round; opacity: 0.22; filter: blur(4px); }
+.nv-ls-pt { fill: var(--nv-plate-solid); stroke: var(--hud-acc); stroke-width: 2; }
+.nv-ls-guide { stroke: var(--hud-acc); stroke-width: 1.2; stroke-dasharray: 3 4; opacity: 0.6; }
+.nv-ls-halo { fill: var(--hud-acc); opacity: 0.25; }
+.nv-ls-head { fill: var(--nv-ink); stroke: var(--hud-acc); stroke-width: 3; }
+.nv-ls-tag { fill: var(--hud-acc); }
+.nv-ls-tagv { fill: #fff; font-family: var(--nv-mono); font-size: 14px; font-weight: 800; }
+.nv-ls-ring { fill: none; stroke: var(--hud-acc); stroke-width: 2; }
+.nv-ls-pin { fill: var(--hud-acc); stroke: var(--nv-plate-solid); stroke-width: 2.4; }
+.nv-ls-pinn { fill: #fff; font-family: var(--nv-mono); font-size: 13px; font-weight: 800; }
+.nv-ls-lead { stroke: var(--hud-acc); stroke-width: 1.6; }
+.nv-ls-card { fill: var(--nv-plate-solid); stroke: color-mix(in srgb, var(--hud-acc) 70%, transparent); stroke-width: 1.4; filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.35)); }
+.nv-ls-ctext { fill: var(--nv-ink); font-size: 17px; font-weight: 800; }
+.nv-ls-cval { fill: var(--nv-muted); font-family: var(--nv-mono); font-size: 13px; font-weight: 600; }
+.nv-ls-legend { display: flex; flex-wrap: wrap; gap: 8px 22px; margin-top: 12px; }
+.nv-ls-legend span { display: flex; align-items: center; gap: 8px; font-size: 15px; font-weight: 700; color: var(--nv-ink); white-space: nowrap; }
+.nv-ls-legend i { display: inline-flex; align-items: center; justify-content: center; width: 20px; height: 20px; border-radius: 50%; background: var(--hud-acc); color: #fff; font-family: var(--nv-mono); font-size: 12px; font-style: normal; font-weight: 800; }

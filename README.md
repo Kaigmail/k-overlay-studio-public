@@ -1,10 +1,10 @@
 # K-Overlay-Studio
 
-**把口播字幕变成能在剪映里叠加的动效卡。** 用自己的 AI Agent 从 20 张卡中挑选和编排，在 Windows 工作台里逐帧改字、调整位置，再导出透明 MOV。支持 9:16 竖屏和 16:9 横屏。
+**把口播字幕变成能在剪映里叠加的动效卡。** 用自己的 AI Agent 从 501 张卡中快排或精编，在 Windows 工作台调整文案、造型和位置，再导出透明 MOV 或 WebM。支持 9:16 竖屏和 16:9 横屏。
 
 [![同一句口播，左侧为原始画面，右侧叠加了手调后的章节条。点击观看 19 秒实机演示。](docs/media/before-after.png)](docs/media/demo.mp4)
 
-**[下载 Windows x64 预览包](https://github.com/Kaigmail/k-overlay-studio-public/releases/download/v0.1.0-preview.2/K-Overlay-Studio-v0.1.0-preview.2-windows-x64.zip)**　·　**[跟着随包示例做一遍](WINDOWS.md)**
+**[下载 Windows x64 预览包](https://github.com/Kaigmail/k-overlay-studio-public/releases/download/v0.2.0-preview.1/K-Overlay-Studio-v0.2.0-preview.1-windows-x64.zip)**　·　**[跟着随包示例做一遍](WINDOWS.md)**
 
 公开版限非商业用途。Windows 桌面版需要 WebView2、.NET Framework 4.6.2 或以上、Node.js 22.12 或以上及 FFmpeg。首次安装需要联网。
 
@@ -19,6 +19,10 @@
 检测并补齐缺少的依赖，保留我已有的项目和素材，在新的英文无空格目录安装。遇到系统提权或需要重启时告诉我原因。
 请实际启动桌面工作台，用随包示例验证可以编辑并导出一个透明 MOV。完成后告诉我版本号、安装路径、下次怎么打开，以及验证结果。
 ```
+
+## 本版更新
+
+效果库支持按名称、用途和风格筛选。适用的竖屏卡片可单独开启人物构图。导出支持按需抽帧与缓存复用，并可开启并行渲染或边渲染边编码。详见[版本更新](https://github.com/Kaigmail/k-overlay-studio-public/releases/tag/v0.2.0-preview.1)。
 
 ## 第一次用，从改一句话开始
 
@@ -47,6 +51,6 @@ npm run dev
 
 ## 署名与使用范围
 
-K-Overlay-Studio 由作者基于一页枝鸥（Jessie Zhou）的 [Overlay Studio](https://github.com/jeszhou/overlay-studio) 源码公开版二次开发。仓库保留原作者署名。
+K-Overlay-Studio 由 Kai 制作和发布，保留 Jessie Zhou（一页枝鸥）的原作者署名与许可。详见[发布与署名](DISTRIBUTION.md)。
 
 本发布版仅供学习和个人非商业使用。Windows 版可在 [GitHub Releases](https://github.com/Kaigmail/k-overlay-studio-public/releases) 免费下载。

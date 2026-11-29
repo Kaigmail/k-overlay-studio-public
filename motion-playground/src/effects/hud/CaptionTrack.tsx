@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 import type { EffectDef, EffectProps } from "../types";
 import { useTimelineTime } from "./useTimelineTime";
 import {
@@ -98,13 +99,21 @@ function capShadow(w: number, color: string, haloK: number): string {
 }
 
 function CaptionTrack({ params, playToken }: EffectProps<CaptionTrackParams>) {
-  const { lines, accent, showEn } = params;
+  const { lines, showEn } = params;
   const t = useTimelineTime(params, playToken);
   const cues = parseCues(lines);
   const idx = cues.findIndex((c) => t >= c.start && t < c.end);
   const cue = idx >= 0 ? cues[idx] : null;
   if (!cue) return null;
+  return <CaptionFrame cueKey={idx} params={params} subtitle={showEn ? cue.en : undefined}>{renderZh(cue.zh)}</CaptionFrame>;
+}
 
+export function CaptionFrame({ params, subtitle, children, cueKey }: {
+  params: Pick<CaptionTrackParams, "accent" | "font" | "strokeOn" | "strokeW" | "strokeColor" | "offsetX" | "offsetY">;
+  subtitle?: string;
+  children: ReactNode;
+  cueKey?: number;
+}) {
   return (
     <div
       className="hud ctrack"
@@ -114,12 +123,11 @@ function CaptionTrack({ params, playToken }: EffectProps<CaptionTrackParams>) {
         ["--cap-stroke-w" as string]: `${params.strokeOn ? (params.strokeW ?? 3) : 0}px`,
         ["--cap-stroke-color" as string]: params.strokeColor || "#000000",
         ["--cap-shadow" as string]: capShadow(params.strokeOn ? (params.strokeW ?? 3) : 0, params.strokeColor || "#000000", 1),
-        ["--cap-shadow-en" as string]: capShadow(params.strokeOn ? (params.strokeW ?? 3) * 0.6 : 0, params.strokeColor || "#000000", 0.7), ["--hud-acc" as string]: ACCENT_VAR[accent], ...offsetVars(params) }}
+        ["--cap-shadow-en" as string]: capShadow(params.strokeOn ? (params.strokeW ?? 3) * 0.6 : 0, params.strokeColor || "#000000", 0.7), ["--hud-acc" as string]: ACCENT_VAR[params.accent], ...offsetVars(params) }}
     >
-      {/* key 换行触发重新进场的淡入 */}
-      <div className="ctrack-cue" key={idx}>
-        <div className="ctrack-zh">{renderZh(cue.zh)}</div>
-        {showEn && cue.en && <div className="ctrack-en">{cue.en}</div>}
+      <div className="ctrack-cue" key={cueKey}>
+        <div className="ctrack-zh">{children}</div>
+        {subtitle && <div className="ctrack-en">{subtitle}</div>}
       </div>
     </div>
   );

@@ -1,0 +1,20 @@
+/* ── scatter-cluster 散点聚团 ── */
+.nv-sc { --nv-sc-dot: rgba(255, 255, 255, 0.7); }
+.nv-sc[data-nv-theme="light"] { --nv-sc-dot: rgba(20, 17, 14, 0.55); }
+.nv-sc-plate { width: 566px; padding: 24px 28px 16px; }
+.nv-sc-title { font-size: 30px; font-weight: 800; white-space: nowrap; margin-bottom: 4px; }
+.nv-sc-plot { display: block; overflow: visible; }
+.nv-sc-grid { stroke: var(--nv-line); stroke-width: 1; }
+.nv-sc-axis { stroke: var(--nv-faint); stroke-width: 2; stroke-linecap: round; }
+.nv-sc-alabel { fill: var(--nv-muted); font-size: 14px; font-weight: 600; }
+.nv-sc-halo { stroke-width: 1.6; stroke-dasharray: 4 5; }
+.nv-sc-glabel { font-size: 15px; font-weight: 800; paint-order: stroke; stroke: var(--nv-plate-solid); stroke-width: 4px; stroke-linejoin: round; }
+.nv-sc-trend, .nv-sc-trend-glow { stroke: var(--nv-ink); stroke-linecap: round; }
+.nv-sc-trend { stroke-width: 2.6; }
+.nv-sc-trend-glow { stroke-width: 10; opacity: 0.14; filter: blur(4px); }
+.nv-sc-tlabel { fill: var(--nv-ink); font-size: 15px; font-weight: 700; paint-order: stroke; stroke: var(--nv-plate-solid); stroke-width: 4px; stroke-linejoin: round; }
+.nv-sc-out { fill: var(--nv-ink); }
+.nv-sc-ring { fill: none; stroke: var(--nv-bad); stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+.nv-sc-ping { fill: none; stroke: var(--nv-bad); stroke-width: 1.6; }
+.nv-sc-lead { stroke: var(--nv-bad); stroke-width: 1.6; }
+.nv-sc-olabel { fill: var(--nv-bad); font-size: 16px; font-weight: 800; }

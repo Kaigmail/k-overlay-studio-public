@@ -1,0 +1,130 @@
+/* 全库纸感的承载面白名单。InfoBoard 已逐行适配，沿用其独立设计。 */
+.stage.stage.stage [data-fx-design="paper"]:not([data-fx-kind="info-board"]) :is([data-fx-role="label"],[data-fx-role="reading"],[data-fx-role="excerpt"],[data-fx-role="item"],[data-fx-role="warning"]) {
+ --role-ink:var(--hud-ink); color:var(--role-ink) !important;
+ background:transparent !important; box-shadow:none !important; border:0 !important; filter:none;
+}
+.stage.stage.stage [data-fx-design="paper"]:not([data-fx-kind="info-board"]) :is([data-fx-role="label"],[data-fx-role="reading"],[data-fx-role="excerpt"],[data-fx-role="item"],[data-fx-role="warning"])::before { display:none; }
+.stage.stage.stage [data-fx-design="paper"]:not([data-fx-kind="info-board"]) [data-fx-role="icon"] {
+ background:transparent !important; border:0 !important; box-shadow:none !important; color:var(--hud-acc) !important;
+}
+.stage.stage.stage [data-fx-design="paper"]:not([data-fx-kind="info-board"]) [data-fx-role="icon"] svg { color:currentColor !important; }
+/* 标题剪报、摘录、关系节点各有用途；辅助文字不再各贴一块纸。 */
+.stage.stage.stage [data-fx-design="paper"]:not([data-fx-kind="info-board"]) :is(.shd-zh,.dtt-chip,.tc-term,.qc-text,.tc-def,.ck-item,.st-node,.sp-node,.fc-node,.eh-node,.eh-hub,.cv-node,.cv-core,.ot-root,.ot-kid-text,.cvl-bub,.fst-pill,.rpl-cell,.sbd-chip,.sbd-slot,.wnl-win,.wnl-lose) {
+ --role-ink:#30291f; color:var(--role-ink) !important; position:relative; isolation:isolate;
+}
+.stage.stage.stage [data-fx-design="paper"]:not([data-fx-kind="info-board"]) :is(.shd-zh,.dtt-chip,.tc-term,.qc-text,.tc-def,.ck-item,.st-node,.sp-node,.fc-node,.eh-node,.eh-hub,.cv-node,.cv-core,.ot-root,.ot-kid-text,.cvl-bub,.fst-pill,.rpl-cell,.sbd-chip,.sbd-slot,.wnl-win,.wnl-lose)::before {
+ display:block; content:""; position:absolute; inset:0; z-index:-1; pointer-events:none;
+ background:repeating-linear-gradient(0deg,#8a755310 0 1px,transparent 1px 4px),#f6eddb;
+ clip-path:var(--collage-cut); transform:rotate(-.7deg);
+}
+.stage.stage.stage [data-fx-design="paper"] :is(.eh-node,.cv-node,.cv-core,.cvl-bub) { position:absolute !important; }
+.stage.stage.stage [data-fx-design="paper"] :is(.st-node,.sp-node,.fc-node,.eh-node,.eh-hub,.cv-node,.cv-core,.ot-root,.ot-kid-text,.cvl-bub,.fst-pill,.wnl-win,.wnl-lose) :is(div,span,b,i,em,strong) {
+ color:#30291f !important; -webkit-text-fill-color:currentColor !important; text-shadow:none !important;
+}
+.stage.stage.stage [data-fx-design="paper"] :is(.eh-hub,.cv-core,.ot-root)::before { background:#d5ddbd; }
+.stage.stage.stage [data-fx-design="paper"] :is(.tc-def,.qc-text)::before { background:repeating-linear-gradient(0deg,transparent 0 29px,#a5997430 29px 30px),#f4ecd9; }
+.stage.stage.stage [data-fx-design="paper"] .dtt-l2 .dtt-chip::before { background:#d8dfbf; transform:rotate(2deg); }
+.stage.stage.stage [data-fx-design="paper"] .ck-item:nth-child(odd)::before { background:#e0e3c9; transform:rotate(1deg); }
+/* 数字和标题直接排版，着重色不受通用纸面墨色覆盖。 */
+.stage.stage.stage [data-fx-design="paper"] :is(.rb-head,.cp-head,.etc-name,.etc-sub,.qc-author,.qc-source,.gbd-name,.gbd-sub,.th-stop,.th-item) { padding:0; }
+.stage.stage.stage [data-fx-design="paper"] :is(.rb-name,.cp-label,.th-label,.th-title,.th-name,.fpl-a) { color:var(--hud-ink) !important; }
+.stage.stage.stage [data-fx-design="paper"] :is(.rb-val,.cp-num,.fpl-b,.fpl-c,.mf-value,.rm-center,.nb-num-box,.stb-val,.cpb-total,.gcv-val) { color:var(--hud-acc) !important; -webkit-text-fill-color:currentColor !important; }
+.stage.stage.stage [data-fx-design="paper"] :is(.shd-kw,.dtt-kw) { color:#99482f !important; -webkit-text-fill-color:currentColor !important; background:linear-gradient(transparent 65%,#c6cb8a99 65% 91%,transparent 91%); }
+.stage.stage.stage [data-fx-design="paper"] :is(.qc-author,.ql-author,.qc-source,.etc-sub,.gbd-sub,.stb-caption,.stb-foot,.cst-cap,.cst-foot,.sst-caption,.sst-note,.mpg-caption,.cpb-note,.ssw-foot,.dpa-foot,.wpt-sub,.rpl-note) {
+ color:var(--hud-muted) !important; font-weight:400;
+}
+.stage.stage.stage [data-fx-design="paper"] .qc-author { font-family:"Kaiti SC","STKaiti",serif; }
+.stage.stage.stage [data-fx-design="paper"] .qc-source { font-family:ui-monospace,monospace; letter-spacing:.08em; }
+.stage.stage.stage [data-fx-design="paper"] .qc-avatar { border:5px solid #f6eddb !important; border-bottom-width:12px !important; background:#ddd0b3 !important; color:#30291f !important; }
+.stage.stage.stage [data-fx-design="paper"] :is(.th-stop,.th-stop div,.th-stop span) { color:var(--hud-ink) !important; background:transparent !important; }
+.stage.stage.stage [data-fx-design="paper"] .th-dot { background:#b4be92 !important; border:2px solid #f6eddb !important; box-shadow:none !important; }
+.stage.stage.stage [data-fx-design="paper"] :is(.fpl-pill,.th-rail,.cv-line,.eh-line,.fc-link,.sp-link) { box-shadow:none !important; filter:none !important; }
+.stage.stage.stage [data-fx-design="paper"] .fpl-b { text-decoration:underline; text-underline-offset:5px; text-decoration-color:#a8b58c; }
+/* 巨字、章节导航仍保持原版的透明构图，不用纸块占满画面。 */
+.stage.stage.stage [data-fx-design="paper"] :is(.wfk-word,.wpt-title,.bhl-text,.cbar-lb,.kw-chunk,.kl-line,.bt-line,.dt-line,.ca-word,.ts-line,.fx-flying-word) { background:transparent !important; }
+.stage.stage.stage [data-fx-design="paper"] .cbar-item { border-bottom:2px solid transparent !important; }
+.stage.stage.stage [data-fx-design="paper"] .cbar-item.is-on { border-bottom-color:#b5bd91 !important; }
+/* 图表共用轻量绘板，避免旧玻璃白底与浅字叠在一起。 */
+.stage.stage.stage [data-fx-design="paper"] :is(.ssw-board,.acb-board,.cst-board,.cpb-board,.mpg-board,.sst-board,.stb-board) {
+ background:transparent !important; border:0 !important; box-shadow:none !important; backdrop-filter:none !important; -webkit-backdrop-filter:none !important;
+}
+.stage.stage.stage [data-fx-design="paper"] .rlc-check { background:transparent; color:#b9c69b !important; border:2px solid currentColor; border-radius:50%; box-shadow:none; }
+.stage.stage.stage [data-fx-design="paper"] .vs-badge { background:transparent; color:#b9c69b; border:2px solid currentColor; box-shadow:none; transform:rotate(-8deg); }
+.stage.stage.stage [data-fx-design="paper"] .stk-key { color:var(--hud-acc) !important; -webkit-text-fill-color:currentColor !important; text-decoration:underline; text-underline-offset:8px; text-decoration-color:#acb789; }
+.stage.stage.stage [data-fx-design="paper"] .ot-root { padding:7px 12px; }
+/* 全屏类保留接管用途，统一为纸墨色；不把空素材区域误当浅色文字底。 */
+.stage.stage.stage [data-fx-design="paper"] .wpt { background:#252d2b; }
+.stage.stage.stage [data-fx-design="paper"] .wpt-line { background:linear-gradient(90deg,transparent,#c9c2a0); box-shadow:none; }
+.stage.stage.stage [data-fx-design="paper"] .wpt-line.is-tint { background:linear-gradient(90deg,transparent,#c39276); }
+.stage.stage.stage [data-fx-design="paper"] .sd-backdrop { background:#e9e3d4 !important; }
+.stage.stage.stage [data-fx-design="paper"] :is(.sd-win,.sd-screen) { background:#303832 !important; }
+.stage.stage.stage [data-fx-design="paper"] :is(.sd-title,.sd-empty,.sd-empty-hint,.sd-live) { color:#f3eddf !important; }
+/* 叠卡必须有不透明纸面隔开前后内容，不能将整摞卡一起透明化。 */
+.stage.stage.stage [data-fx-design="paper"] .cs-card { background:#f2ead8 !important; border:1px solid #b8aa8e !important; border-radius:2px !important; box-shadow:2px 4px 0 #625e4c33 !important; }
+.stage.stage.stage [data-fx-design="paper"] .cs-card :is(.cs-title,.cs-desc,.cs-tag) { --role-ink:#30291f; color:#30291f !important; }
+.stage.stage.stage [data-fx-design="paper"] .cs-card .cs-tag { color:#985d42 !important; }
+.stage.stage.stage [data-fx-design="paper"] .cf-photo { background:#ece2cd !important; }
+.stage.stage.stage [data-fx-design="paper"] .cf-photo .cf-cap { --role-ink:#30291f; color:#30291f !important; background:#f4ecd9 !important; padding:4px 8px; }
+/* ClipFlow 的每种内部状态共用手帐材料，流程运动与素材保持原样。 */
+.stage.stage.stage [data-fx-design="paper"] .cfw { --hud-acc:#b5bd91 !important; }
+.stage.stage.stage [data-fx-design="paper"] .cfw-auto {
+ border:0; border-radius:0; border-bottom:2px solid #b5bd91; padding:3px 1px;
+ color:#c4cba9; font-size:14px; letter-spacing:.13em;
+}
+.stage.stage.stage [data-fx-design="paper"] :is(.cfw-track,.cfw-out,.cfw-zone,.cfw-slot) {
+ background:transparent !important; border:0 !important; box-shadow:none !important; backdrop-filter:none !important;
+}
+.stage.stage.stage [data-fx-design="paper"] .cfw-belt-dash { background:repeating-linear-gradient(90deg,#aaa88d 0 12px,transparent 12px 24px); height:2px; opacity:.55; }
+.stage.stage.stage [data-fx-design="paper"] .cfw-ringgate {
+ background:transparent; border:2px dashed #b5bd91 !important; border-radius:46% 54% 49% 51%; box-shadow:none !important;
+}
+.stage.stage.stage [data-fx-design="paper"] .cfw-station.is-hot .cfw-ringgate { border-style:solid !important; background:#b5bd911a; box-shadow:none !important; }
+.stage.stage.stage [data-fx-design="paper"] :is(.cfw-frame,.cfw-cell,.cfw-rerun-clip) {
+ background:#f1ead9 !important; border:1px solid #b8aa8d !important; border-bottom:6px solid #e2d6bb !important;
+ border-radius:2px !important; box-shadow:1px 2px 0 #20282033 !important; color:#536444 !important;
+}
+.stage.stage.stage [data-fx-design="paper"] :is(.cfw-frame,.cfw-cell,.cfw-rerun-clip) :is(span,b,i) { color:#536444 !important; }
+.stage.stage.stage [data-fx-design="paper"] :is(.cfw-frame::before,.cfw-frame::after,.cfw-cell-sprk,.cfw-sprk,.cfw-beam) { display:none !important; }
+.stage.stage.stage [data-fx-design="paper"] .cfw-hub-ring { filter:none !important; }
+.stage.stage.stage [data-fx-design="paper"] .cfw-hub-ring circle { stroke:#b5bd91; filter:none !important; }
+.stage.stage.stage [data-fx-design="paper"] :is(.cfw-st-lb,.cfw-zone-lb,.cfw-hub-lb) { font-family:"Kaiti SC","STKaiti",serif; color:var(--hud-ink) !important; font-weight:700; }
+.stage.stage.stage [data-fx-design="paper"] .cfw-paired-track > div { background:#d9dfc5; color:#38422e; border-color:#8e9a71; border-radius:1px; }
+.stage.stage.stage [data-fx-design="paper"] .cfw-paired-row:nth-of-type(2) .cfw-paired-track > div { background:#e4d6b8; color:#453727; border-color:#b1a17e; }
+/* 痛点划除：红铅笔批改和无底文字，保留原有划叉进度与退让。 */
+.stage.stage.stage [data-fx-design="paper"] :is(.pcr-row,.pcr-solve) { background:transparent; border:0; border-radius:0; box-shadow:none; padding-left:0; }
+.stage.stage.stage [data-fx-design="paper"] .pcr-kick { color:#c28a78; font-size:17px; letter-spacing:.18em; }
+.stage.stage.stage [data-fx-design="paper"] .pcr-zh { font-family:var(--hud-font),serif; font-weight:600; }
+.stage.stage.stage [data-fx-design="paper"] .pcr .pcr-ico { color:#c28a78 !important; }
+.stage.stage.stage [data-fx-design="paper"] .pcr-cross path { stroke:#b87664; stroke-width:3.5; filter:none; }
+.stage.stage.stage [data-fx-design="paper"] .pcr .pcr-solve-ico { color:#b6c397 !important; }
+.stage.stage.stage [data-fx-design="paper"] .pcr-solve-zh { color:#bcc99d; font-family:"Kaiti SC","STKaiti",serif; text-decoration:underline; text-underline-offset:8px; text-decoration-thickness:2px; }
+.stage.stage.stage [data-fx-design="paper"] .pcr-solve-en { color:var(--hud-muted); font-size:14px; font-weight:400; }
+/* 真实工程：保存的单卡 accent 不应把手帐体系拉回旧橙色 HUD。 */
+.stage.stage.stage [data-fx-design="paper"] .hud { --hud-acc:#c39179 !important; --hud-green:#aebc91; --hud-orange:#c39179; --hud-blue:#9aa999; }
+.stage.stage.stage [data-fx-design="paper"] .cfw { --hud-acc:#b5bd91 !important; }
+.stage.stage.stage [data-fx-design="paper"] .shd-num { color:#b7bf97 !important; font-family:"Songti SC","STSong",serif; font-weight:600; }
+.stage.stage.stage [data-fx-design="paper"] .ibd-stamp {
+ --role-ink:#c99c88; border:0 !important; border-left:3px solid #aa7b68 !important; padding:8px 0 8px 18px; box-shadow:none !important;
+}
+.stage.stage.stage [data-fx-design="paper"] .ibd-stamp-zh { font-family:"Kaiti SC","STKaiti",serif; font-weight:700; letter-spacing:.03em; }
+.stage.stage.stage [data-fx-design="paper"] .ibd-stamp-en { color:var(--hud-muted) !important; font-size:13px; letter-spacing:.18em; }
+.stage.stage.stage [data-fx-design="paper"] .mb-cell { background:#f1ead8 !important; border:1px solid #c3b89c !important; border-radius:2px !important; box-shadow:none !important; padding:18px !important; }
+.stage.stage.stage [data-fx-design="paper"] .mb-cell::before { display:none; }
+.stage.stage.stage [data-fx-design="paper"] .mb-cell :is(.mb-title,.mb-desc,.mb-tag) { --role-ink:#30291f; color:#30291f !important; }
+.stage.stage.stage [data-fx-design="paper"] .mb-cell .mb-desc { color:#665e4e !important; font-weight:400; }
+.stage.stage.stage [data-fx-design="paper"] .mb-cell .mb-tag { color:#985d42 !important; }
+.stage.stage.stage [data-fx-design="paper"] .mb-cell.is-spot { background:#dce2c6 !important; }
+.stage.stage.stage [data-fx-design="paper"] .cfr .fx-card-face { background:#efe6d2 !important; color:#30291f !important; }
+.stage.stage.stage [data-fx-design="paper"] .cfr .fx-card-face :is(div,span,b,strong) { color:#30291f !important; font-family:"Songti SC","STSong",serif; }
+.stage.stage.stage [data-fx-design="paper"] .t3-card { background:#eee5d2 !important; box-shadow:none !important; }
+.stage.stage.stage [data-fx-design="paper"] .t3-card :is(.t3-file,.t3-line,.t3-line span) { --role-ink:#3b3b2c; color:#3b3b2c !important; }
+.stage.stage.stage [data-fx-design="paper"] .t3-bar { background:#e2d7bd; border-bottom:1px solid #bdb396; }
+.stage.stage.stage [data-fx-design="paper"] .t3-caret { background:#798865; }
+.stage.stage.stage [data-fx-design="paper"] .wpt-flash { display:none; }
+.stage.stage.stage [data-fx-design="paper"] .t3-card .t3-line :is(.tk-prompt,.tk-ok) { color:#66784d !important; }
+.stage.stage.stage [data-fx-design="paper"] .t3-card .t3-line .tk-cmt { color:#847a65 !important; }
+.stage.stage.stage [data-fx-design="paper"] .shp.hud-anchor--right { transform-origin:right center; }
+/* 纸质终端使用窄笔记栏，避免沿用宽屏终端尺寸遮住口播人物。 */
+.stage.stage.stage [data-fx-design="paper"] .t3-card { width:520px; }
+.stage.stage.stage [data-fx-design="paper"] .t3-body { height:300px; padding:24px 28px 30px; font-size:24px; line-height:1.7; }
+.stage.stage.stage [data-fx-design="paper"] .t3-line { transform:none !important; rotate:none !important; translate:none !important; margin-bottom:8px; }

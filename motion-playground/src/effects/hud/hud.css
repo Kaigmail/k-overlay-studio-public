@@ -996,3 +996,8 @@
 .overlay-layout-card .hud-anchor, .overlay-layout-member .hud-anchor { pointer-events: auto; }
 .overlay-layout-card .ctrack-cue { pointer-events: auto; }
 .overlay-layout-card .detached-card-shape .hud-anchor { transform: none; }
+
+/* 逐字字幕按时间轴计算进场，复用常驻字幕的锚点与描边。 */
+.caption-reveal { white-space: pre-wrap; }
+.caption-reveal-glyph { display: inline-block; }
+.caption-reveal-emphasis { font-weight: 900; }

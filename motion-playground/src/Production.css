@@ -149,6 +149,7 @@
 .production-export-dialog::backdrop { background: rgb(0 0 0 / 55%); }
 .production-export-dialog h2 { margin: 0 0 1rem; font-size: 1rem; }
 .production-export-dialog label { display: grid; gap: .4rem; margin: .8rem 0; }
+.production-export-dialog .export-option { display: flex; align-items: center; }
 .production-export-dialog select, .production-export-dialog button {
   padding: .5rem .75rem;
   color: inherit;

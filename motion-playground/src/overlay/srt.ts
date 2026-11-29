@@ -1,3 +1,26 @@
+export interface SrtLineStyle {
+  __textColorRev?: number;
+  /** 水平偏移(画布像素) */
+  offsetX?: number;
+  /** 垂直偏移(画布像素),供画布直接拖拽 */
+  offsetY?: number;
+  /** 垂直位置(距顶部百分比) */
+  captionY?: number;
+  /** 字号(px) */
+  captionSize?: number;
+  /** 主字颜色 */
+  textColor?: string;
+  /** 是否显示字幕底板 */
+  surface?: boolean;
+  /** 是否显示描边 */
+  strokeOn?: boolean;
+  /** 描边宽度(px) */
+  strokeW?: number;
+  /** 描边颜色 */
+  strokeColor?: string;
+}
+
+
 /** SRT 字幕解析:给编辑台的字幕稿面板用 */
 export interface SrtLine {
   start: number;

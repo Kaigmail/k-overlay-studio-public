@@ -10,15 +10,46 @@
  */
 import fs from "node:fs";
 import path from "node:path";
-import { fileURLToPath } from "node:url";
+import { fileURLToPath, pathToFileURL } from "node:url";
+import { register } from "tsx/esm/api";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
-const FX_DIR = path.join(ROOT, "src/effects");
-const REGISTRY = path.join(FX_DIR, "registry.ts");
 const SKILL = path.resolve(ROOT, "../.claude/skills/overlay-fx-generator/SKILL.md");
 const BEGIN = "<!-- CARDS:AUTO-BEGIN";
 const END = "<!-- CARDS:AUTO-END -->";
 const TODO = "⬜ 待补";
+register({ tsconfig: path.join(ROOT, "tsconfig.app.json") });
+const { EFFECT_GROUPS, EFFECTS } = await import(pathToFileURL(path.join(ROOT, "src/effects/registry.ts")));
+const { indexOf, searchTerms } = await import(pathToFileURL(path.join(ROOT, "src/effects/libraryIndex.ts")));
+const { parseHandoff } = await import(pathToFileURL(path.join(ROOT, "src/overlay/handoff.ts")));
+const baseline = JSON.parse(fs.readFileSync(path.join(ROOT, "../specs/004-expand-overlay-library/card-baseline.json"), "utf8"));
+const actual = EFFECTS.map(({ id }) => id).sort();
+if (JSON.stringify(actual) !== JSON.stringify(baseline.ids)) {
+  throw new Error("实际注册 ID 与 004 固定版卡库不一致（含缺项、额外 ID 或重复项）");
+}
+for (const [id, expected] of Object.entries(baseline.legacy)) {
+  const card = EFFECTS.find((effect) => effect.id === id);
+  if (JSON.stringify(card?.defaults) !== JSON.stringify(expected.defaults)) {
+    throw new Error("旧卡默认值变化: " + id);
+  }
+}
+
+// 卡库的缺省参数也是从编辑台保存并交给 Agent 的合法参数。
+const subtitle = { relative: "catalog.srt", sha256: "a".repeat(64) };
+parseHandoff(JSON.stringify({
+  version: 1,
+  aspect: "9:16",
+  cards: EFFECTS.map(({ id, defaults }) => ({ id, kind: id, start: 0, end: 2, params: defaults })),
+  handoff: { srt: subtitle.relative, srtSha256: subtitle.sha256, missing: [] },
+}), subtitle, "9:16");
+for (const query of ["constructor", "__proto__"]) {
+  const terms = searchTerms(query);
+  if (terms.length !== 1 || terms[0].length !== 1 || terms[0][0] !== query) {
+    throw new Error("卡库未按普通文本搜索：" + query);
+  }
+}
+const escape = (value) => String(value ?? "").replaceAll("|", "/").replace(/\r?\n/g, " ");
+
 
 /** 每组的编排提示:影响 AI 选卡优先级,人工维护 */
 const GROUP_NOTES = {
@@ -34,55 +65,6 @@ const GROUP_NOTES = {
   "场景 · 运镜": "独占全屏,勿与其他卡同屏,时长跟整段走",
   "场景 · B-roll": "全屏背景板,只配 B-roll 段落",
 };
-
-/** 组件文件里提取 defVar → { id, desc, params } */
-function scanEffects() {
-  const files = [];
-  (function walk(d) {
-    for (const e of fs.readdirSync(d, { withFileTypes: true })) {
-      const p = path.join(d, e.name);
-      if (e.isDirectory()) walk(p);
-      else if (/\.tsx?$/.test(e.name) && e.name !== "registry.ts") files.push(p);
-    }
-  })(FX_DIR);
-
-  const byVar = new Map();
-  for (const f of files) {
-    const s = fs.readFileSync(f, "utf8");
-    const re = /export const (\w+Def)\s*:\s*EffectDef<[^>]*>\s*=\s*\{/g;
-    let m;
-    while ((m = re.exec(s))) {
-      const body = s.slice(m.index, m.index + 6000);
-      const id = (body.match(/\bid:\s*"([a-z0-9-]+)"/) || [])[1];
-      if (!id) continue;
-      const desc = (body.match(/\bdescription:\s*"([^"]*)"/) || [])[1] || "";
-      const ci = body.indexOf("controls:");
-      const seg = ci < 0 ? "" : body.slice(ci);
-      const params = [...seg.matchAll(/key:\s*"(\w+)"[^}]*?label:\s*"([^"]*)"/g)]
-        .map((x) => `\`${x[1]}\`(${x[2].replace(/\|/g, "/")})`);
-      byVar.set(m[1], { id, desc, params, file: path.basename(f) });
-    }
-  }
-  return byVar;
-}
-
-/** registry.ts 里提取分组顺序 */
-function scanGroups(byVar) {
-  const src = fs.readFileSync(REGISTRY, "utf8");
-  const groups = [];
-  const re = /title:\s*"([^"]+)",\s*effects:\s*\[([^\]]*)\]/g;
-  let m;
-  while ((m = re.exec(src))) {
-    const vars = m[2].split(",").map((v) => v.trim()).filter(Boolean);
-    const cards = vars.map((v) => byVar.get(v)).filter(Boolean);
-    if (vars.length !== cards.length) {
-      const miss = vars.filter((v) => !byVar.has(v));
-      console.error(`⚠️  分组「${m[1]}」里这些 def 没找到定义:${miss.join(", ")}`);
-    }
-    groups.push({ title: m[1], cards });
-  }
-  return groups;
-}
 
 /** 只取卡片库那一段 —— 文档别处的表格不该被当成卡片表读 */
 function cardsRegion(md) {
@@ -114,7 +96,7 @@ function parseExisting(md) {
       use: cut(bars[1], bars[2]),
       when: cut(bars[2], bars[3]),
       // params 一路取到行尾:少数人工行的 params 里有没转义的 |
-      params: bars.length > 4 ? cut(bars[3], last) : "",
+      params: bars.length > 4 ? cut(bars[3], line.includes(" | 分类：") ? line.lastIndexOf(" | 分类：") + 1 : last) : "",
     });
   }
   return rows;
@@ -127,25 +109,34 @@ function buildSection(groups, old) {
     if (!g.cards.length) continue;
     const note = GROUP_NOTES[g.title];
     out.push(`### ${g.title}${note ? `(${note})` : ""}`);
-    out.push("| kind | 用途 | 触发条件 | 关键 params |");
-    out.push("|---|---|---|---|");
+    out.push("| kind | 用途 | 触发条件 | 关键 params | 风格 / 分类 |");
+    out.push("|---|---|---|---|---|");
     for (const c of g.cards) {
       n++;
       const prev = old.get(c.id);
       // 已有行:用途/触发条件/params 全部保留人工版本
       // 新卡:用途取 description,触发条件留待补,params 自动列出
-      const use = prev?.use || c.desc.replace(/\|/g, "/");
-      const when = prev?.when || TODO;
+      const use = prev?.use || c.desc;
+      const when = prev?.when || c.desc || c.name;
       const params = prev?.params || (c.params.length ? c.params.join("、") : "—");
-      out.push(`| \`${c.id}\` | ${use} | ${when} | ${params} |`);
+      out.push(`| \`${c.id}\` | ${escape(use)} | ${escape(when)} | ${escape(params)} | 分类：${escape(c.pack?.name ?? "通用")} / ${escape(c.usage ?? g.title)} |`);
     }
     out.push("");
   }
   return { body: out.join("\n"), count: n };
 }
 
-const byVar = scanEffects();
-const groups = scanGroups(byVar);
+const groups = EFFECT_GROUPS.map(({ title, effects }) => ({
+  title,
+  cards: effects.map((effect) => ({
+    id: effect.id,
+    name: effect.name,
+    desc: effect.description,
+    params: effect.controls.filter((control) => !effect.hideControls?.includes(control.key))
+      .map(({ key, label }) => "`" + key + "`(" + label + ")"),
+    ...indexOf(effect),
+  })),
+}));
 const rawMd = fs.readFileSync(SKILL, "utf8");
 const md = rawMd.replace(/\r\n/g, "\n");
 const old = parseExisting(cardsRegion(md));
@@ -155,7 +146,7 @@ const { body, count } = buildSection(groups, old);
 const header =
   `## 卡片库(${count} 种,只能用这些 kind)\n\n` +
   `${BEGIN} 由 \`npm run sync:cards\` 从 registry.ts 生成。\n` +
-  `     新增卡片后跑一次,表里会自动多一行;「触发条件」列写着「${TODO}」的需要人工补一句。\n` +
+  `     新增卡片后会列出实际注册信息。\n` +
   `     已有行的文案会原样保留,放心精修。 -->\n\n`;
 
 const iBegin = md.indexOf(BEGIN);

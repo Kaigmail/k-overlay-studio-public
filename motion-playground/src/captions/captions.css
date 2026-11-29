@@ -1,0 +1,45 @@
+.caption-tools { padding: 14px; border: 1px solid #35424a; border-radius: 12px; background: #141a1f; margin-bottom: 18px; }
+.caption-tools-heading { display:flex; justify-content:space-between; gap:8px; color:#f3f6f7; font-size:14px; margin-bottom:12px; }
+.caption-tools-heading small {color:#8ba2ae;font-size:10px;}
+.caption-presets { display:grid; gap:8px; }
+.caption-preset { text-align:left; border:1px solid #35404a; padding:0; border-radius:8px; background:#1b232a; color:#eef3f6; overflow:hidden; cursor:pointer; }
+.caption-preset.is-on { border-color:#97ebce; box-shadow:0 0 0 1px #97ebce; }
+.caption-preset-art { height:69px; display:flex; align-items:center; justify-content:center; position:relative; background:radial-gradient(ellipse at 50% 90%,#35424c,transparent 80%),#11171c; }
+.caption-preset-art em { position:absolute;top:7px;left:9px;font:10px monospace;color:#64747d; }
+.caption-preset-art b {font-size:19px;letter-spacing:1px;}
+.caption-preset-art strong {display:inline-block;}
+.cp-bounce strong {transform:rotate(-5deg) scale(1.12);margin-left:3px;}
+.cp-reveal b {font-weight:500;letter-spacing:3px;}
+.cp-editorial b {font-family:SimSun,serif; transform:rotate(-3deg);font-size:16px;}
+.cp-editorial strong {display:block;font-size:24px;margin-left:30px;}
+.caption-preset-label {display:block;padding:8px 10px;font-size:12px;}
+.caption-preset-label small {display:block;color:#92a1aa;margin-top:3px;font-size:10px;}
+.caption-plain {margin-top:10px;border:0;background:transparent;color:#a6b8c2;cursor:pointer;font-size:11px;}
+.caption-help {font-size:11px;line-height:1.7;color:#98aab6;}
+.caption-demo-link { display:block; margin:10px 0; font-size:11px; color:#97ebce; text-decoration:none; }
+.ctrack[data-caption-style] { bottom:var(--caption-bottom,22%); }
+.ctrack[data-caption-style] .ctrack-cue { max-width:88%; width:max-content; padding:16px; box-sizing:border-box; }
+.ctrack[data-surface="1"] .ctrack-cue { background:var(--cap-plate, rgba(8,15,38,.91)); }
+.stage .ctrack[data-surface="0"] .ctrack-cue { background:transparent; border:0; box-shadow:none; backdrop-filter:none; -webkit-backdrop-filter:none; }
+.ctrack[data-caption-style] .ctrack-zh {font-size:var(--caption-size,44px);overflow-wrap:anywhere; white-space:pre-wrap;}
+.ctrack[data-caption-style="bounce"] .ctrack-zh {font-weight:950;letter-spacing:.035em;}
+.ctrack[data-caption-style="editorial"] .ctrack-zh {font-family:var(--caption-font,SimSun,"Songti SC",serif);font-weight:800;line-height:1.45;text-align:left;}
+.ctrack[data-caption-style="reveal"] .ctrack-zh {font-weight:600;letter-spacing:.06em;}
+.ctrack[data-caption-style] .ctrack-en {font-size:clamp(16px, .45em, 25px);letter-spacing:.12em;}
+
+.caption-ai-help {margin:10px 12px;padding:12px;border:1px solid #35424a;border-radius:8px;font-size:11px;line-height:1.7;color:#b5c8ce;}
+.caption-ai-help a {color:#97ebce;display:block;}
+
+/* ---- 精修版动效字幕(src/captions/refined/) ---- */
+.ctrack[data-refined] .ctrack-zh {white-space:normal;}
+/* 精修版不画深色底板(原作设计:可读性靠描边投影,不用大块底板),「显示底板」在精修版里不起作用。
+   上下内边距也去掉,文字底边就落在 captionY 那条线上(和原作一致,默认字号两行也不顶到下巴) */
+.stage .ctrack[data-refined] .ctrack-cue {background:transparent;border:0;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none;padding-top:0;padding-bottom:0;}
+.rcap {display:flex;flex-direction:column;}
+.rcap-line {white-space:nowrap;}
+.rcap-ch {display:inline-block;white-space:pre;will-change:transform,opacity,filter;}
+.rcap-group {display:inline-block;position:relative;}
+/* 舞台「光晕总开关」会清空 .hud 里所有 text-shadow;精修字的阴影是可读性本身,必须保住 */
+.stage .ctrack[data-refined] .ctrack-zh .rcap-ch.rcap-ch,
+.ctrack[data-refined] .rcap-ch {text-shadow:var(--rcap-shadow) !important;}
+.rcap-bounce-bar {position:absolute;left:2px;right:2px;border-radius:3px;pointer-events:none;box-shadow:0 0 0 1px rgba(8,8,12,.35),0 3px 8px rgba(0,0,0,.4);}

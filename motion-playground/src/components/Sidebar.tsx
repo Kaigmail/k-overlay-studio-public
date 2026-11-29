@@ -3,6 +3,8 @@ import { uploadErrText } from "../uploadErr";
 import type { EffectDef, VisualTag } from "../effects/types";
 import { VISUAL_TAGS } from "../effects/types";
 import { EFFECT_GROUPS, EFFECTS } from "../effects/registry";
+import { ALL_PACKS, indexOf, matchesSearch, searchTerms } from "../effects/libraryIndex";
+import { USAGE_GROUPS } from "../effects/topics";
 
 /* 效果库最上面的展示栏:这几张换成了 Opus 5.5 精修动效。只在界面里多列一遍,
    不进 EFFECT_GROUPS —— 说明书按 EFFECT_GROUPS 的用途分组生成,AI 靠它挑卡 */
@@ -120,8 +122,8 @@ export function Sidebar({
   const [view, setView] = useState<"cards" | "srt">("cards");
   // 效果库搜索:按名字/kind/用途描述过滤
   const [fxQuery, setFxQuery] = useState("");
-  // 浏览范围:空 = 全部;group:组名 = 只看这一组
   const [fxCategory, setFxCategory] = useState("");
+  const [fxStyle, setFxStyle] = useState("");
   // 分组收起:卡全摊开要一直往下滑,收起哪几组记在本机
   const [collapsedGroups, setCollapsedGroups] = useState<string[]>(() => {
     try {
@@ -142,25 +144,18 @@ export function Sidebar({
   const fxKw = fxQuery.trim().toLowerCase();
   // 过滤后的分组:渲染和键盘 ↑↓ 用同一份,保证「看到的顺序 = 走的顺序」
   const fxGroups = useMemo(() => {
-    const kw = fxKw;
-    const hit = (e: EffectDef<any>) =>
-      !kw ||
-      e.id.toLowerCase().includes(kw) ||
-      e.name.toLowerCase().includes(kw) ||
-      e.description.toLowerCase().includes(kw) ||
-      // 视觉标签:让「发光」「故障」「滚动计数」这类"手感词"也能搜到,
-      // 名字和描述里未必出现这些词(见 types.ts 的 VISUAL_TAGS)
-      (e.tags ?? []).some((t) => t.toLowerCase().includes(kw));
-    // 组名命中 = 整组保留;否则按卡过滤
-    return LIB_GROUPS.filter((g) => !fxCategory || fxCategory === `group:${g.title}`)
-      .map((g) => ({
-        ...g,
-        effects: kw && g.title.toLowerCase().includes(kw) ? g.effects : g.effects.filter(hit),
-      }))
-      .filter((g) => g.effects.length > 0);
-  }, [fxKw, fxCategory]);
-  // 搜索时不收起:那时要的是结果,不是目录
-  const canCollapse = !fxKw;
+    const terms = searchTerms(fxKw);
+    return LIB_GROUPS.map((group) => ({
+      ...group,
+      effects: group.effects.filter((effect) => {
+        const { usage, pack } = indexOf(effect);
+        return (!fxCategory || usage === fxCategory) &&
+          (!fxStyle || pack?.id === fxStyle || (fxStyle === "general" && !pack)) &&
+          matchesSearch(effect, terms);
+      }),
+    })).filter((group) => group.effects.length > 0);
+  }, [fxKw, fxCategory, fxStyle]);
+  const canCollapse = !fxKw && !fxCategory && !fxStyle;
   const isCollapsed = (title: string) => canCollapse && collapsedGroups.includes(title);
   const toggleGroup = (title: string) =>
     saveCollapsed(isCollapsed(title) ? collapsedGroups.filter((x) => x !== title) : [...collapsedGroups, title]);
@@ -252,6 +247,7 @@ export function Sidebar({
                   return (
                     <button
                       key={c.id}
+                      data-kind={c.kind}
                       className={`fx-item fx-item--row ${c.id === selCardId ? "is-on" : ""}`}
                       data-card-id={c.id}
                       onClick={() => onSelectCard(c.id)}
@@ -352,18 +348,25 @@ export function Sidebar({
             ))}
           </div>
           <label className="fx-category">
-            <span>浏览范围</span>
+            <span>用途</span>
             <select className="ctrl-input kind-select" value={fxCategory} onChange={(e) => setFxCategory(e.target.value)}>
-              <option value="">全部卡片({EFFECTS.length})</option>
-              <optgroup label="按用途分类">
-                {LIB_GROUPS.map((g) => (
-                  <option key={g.title} value={`group:${g.title}`}>
-                    {g.title}({g.effects.length})
-                  </option>
-                ))}
-              </optgroup>
+              <option value="">全部卡片（{EFFECTS.length}）</option>
+              {USAGE_GROUPS.map((usage) => <option key={usage}>{usage}</option>)}
             </select>
           </label>
+          <label className="fx-category">
+            <span>风格</span>
+            <select className="ctrl-input kind-select" value={fxStyle} onChange={(e) => setFxStyle(e.target.value)}>
+              <option value="">全部风格</option>
+              <option value="general">通用</option>
+              {ALL_PACKS.map(({ id, name }) => <option key={id} value={id}>{name}</option>)}
+            </select>
+          </label>
+          {!canCollapse && <div className="fx-view-bar"><button type="button" onClick={() => {
+            setFxQuery("");
+            setFxCategory("");
+            setFxStyle("");
+          }}>清空筛选</button></div>}
           {canCollapse && fxGroups.length > 1 && (
             <div className="fx-view-bar">
               <button type="button" onClick={() => saveCollapsed(allCollapsed ? [] : fxGroups.map((g) => g.title))}>
@@ -407,6 +410,7 @@ export function Sidebar({
                     return (
                       <button
                         key={e.id}
+                        data-kind={e.id}
                         className={`fx-item ${e.id === selectedId ? "is-on" : ""}`}
                         onClick={() => onSelect(e.id)}
                       >

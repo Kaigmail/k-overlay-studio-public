@@ -102,6 +102,10 @@ interface TopBarProps {
   exportPanel: {
     open: boolean;
     preset: ExportPreset;
+    streamFrames: boolean;
+    onStreamFrames: (enabled: boolean) => void;
+    parallelFrames: boolean;
+    onParallelFrames: (enabled: boolean) => void;
     presets: ExportPreset[];
     dimensions: string;
     directory: string;
@@ -322,6 +326,16 @@ export function TopBar({
         </select>
       </label>
       <p>{exportPanel.dimensions} · MOV + WebM</p>
+      <label className="export-option">
+        <input type="checkbox" checked={exportPanel.parallelFrames}
+          onChange={(event) => exportPanel.onParallelFrames(event.target.checked)} />
+        并行渲染（字幕、章节条）
+      </label>
+      <label className="export-option">
+        <input type="checkbox" checked={exportPanel.streamFrames}
+          onChange={(event) => exportPanel.onStreamFrames(event.target.checked)} />
+        边渲染边编码（减少临时文件）
+      </label>
       <label>成品目录 <output>{exportPanel.directory}</output></label>
       {exportPanel.onDirectory && (
         <div className="production-actions">

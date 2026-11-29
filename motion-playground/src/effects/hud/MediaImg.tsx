@@ -9,11 +9,12 @@ const IS_EXPORT =
 
 export const isVideoSrc = (src: string) => /\.(mp4|mov|webm|m4v)(\?|$)/i.test(src);
 
-export function FxVideo({ src, className, tStart = 0, clipStart = 0, loop = false, rate = 1, style }: {
+export function FxVideo({ src, className, tStart = 0, clipStart = 0, clipEnd, loop = false, rate = 1, style }: {
   src: string;
   className?: string;
   tStart?: number;
   clipStart?: number;
+  clipEnd?: number;
   loop?: boolean;
   rate?: number;
   style?: CSSProperties;
@@ -31,11 +32,12 @@ export function FxVideo({ src, className, tStart = 0, clipStart = 0, loop = fals
     const sample = latest.current;
     video.playbackRate = speed;
     if (!sample) {
-      if (video.currentTime < clip) video.currentTime = clip;
+      if (video.currentTime < clip || (loop && clipEnd && clipEnd > clip && video.currentTime >= clipEnd)) video.currentTime = clip;
       return;
     }
-    const target = mediaTime(sample.time, { start: tStart, clip, rate: speed, loop, duration: video.duration });
-    const playing = sample.playing && sample.time >= tStart && (loop || target < video.duration);
+    const duration = clipEnd && clipEnd > clip ? Math.min(video.duration, clipEnd) : video.duration;
+    const target = mediaTime(sample.time, { start: tStart, clip, rate: speed, loop, duration });
+    const playing = sample.playing && sample.time >= tStart && (loop || target < duration);
     const jumped = version.current !== sample.seekVersion;
     version.current = sample.seekVersion;
     const exact = Math.abs(video.currentTime - target);
@@ -58,6 +60,7 @@ export function FxVideo({ src, className, tStart = 0, clipStart = 0, loop = fals
       data-fx-src={src}
       data-t-start={tStart}
       data-fx-clip={clip}
+      data-fx-end={clipEnd && clipEnd > clip ? clipEnd : undefined}
       data-fx-rate={speed}
       data-fx-loop={loop ? "1" : undefined}
       style={style}
@@ -75,7 +78,7 @@ export function FxVideo({ src, className, tStart = 0, clipStart = 0, loop = fals
     playsInline
     preload="auto"
     autoPlay={!timeline}
-    loop={!timeline || (loop && clip === 0)}
+    loop={(!timeline || (loop && clip === 0)) && !clipEnd}
     style={{ ...style, visibility: timeline ? "hidden" : style?.visibility }}
     onLoadedMetadata={(e) => align(e.currentTarget)}
     onLoadedData={(e) => align(e.currentTarget)}
@@ -92,7 +95,9 @@ export function FxVideo({ src, className, tStart = 0, clipStart = 0, loop = fals
   />;
 }
 
-export function MediaImg({ src, className, tStart }: { src: string; className?: string; tStart?: number }) {
-  if (isVideoSrc(src)) return <FxVideo src={src} className={className} tStart={tStart} loop />;
+export function MediaImg({ src, className, tStart, clipStart, clipEnd }: {
+  src: string; className?: string; tStart?: number; clipStart?: number; clipEnd?: number;
+}) {
+  if (isVideoSrc(src)) return <FxVideo src={src} className={className} tStart={tStart} clipStart={clipStart} clipEnd={clipEnd} loop />;
   return <img className={className} src={src} alt="" onError={imgRetry(src)} />;
 }

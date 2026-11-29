@@ -33,7 +33,7 @@ if (!fs.existsSync(path.join(SOURCE, "SKILL.md"))) {
 const files = [];
 function walk(dir, rel = "") {
   for (const ent of fs.readdirSync(dir, { withFileTypes: true })) {
-    if (PERSONAL.has(ent.name)) continue;
+    if (PERSONAL.has(ent.name) || (ent.isDirectory() && ent.name === "__pycache__")) continue;
     const next = path.join(rel, ent.name);
     if (ent.isDirectory()) walk(path.join(dir, ent.name), next);
     else if (ent.isFile()) files.push(next);
