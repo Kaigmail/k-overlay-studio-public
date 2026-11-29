@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { version } from "../../package.json";
 import { handoffPrompt, parseHandoff, parsePickedOverlay } from "../overlay/handoff";
 import { productionRequest, subtitleOutputRequest, type DesktopHost, type HandoffRead, type Production, type ProductionContext, type SubtitleOutput } from "../overlay/production";
 import { draftTime, type SavedDraft } from "../overlay/useLocalDraft";
@@ -277,7 +278,7 @@ export function Preparation(props: Props) {
             恢复上次草稿 · {props.savedDraft.project.name}
             {props.savedDraft.savedAt ? ` · ${draftTime(props.savedDraft.savedAt)}` : ""}
           </button>}
-          <a href="/LICENSE.txt" target="_blank" rel="noreferrer" title="K-Overlay-Studio · 原作者一页枝鸥 · 完整授权">关于</a>
+          <a href="/LICENSE.txt" target="_blank" rel="noreferrer" title="K-Overlay-Studio · 原作者一页枝鸥 · 完整授权">关于 v{version}</a>
           <input ref={importFile} hidden type="file" accept=".json,application/json" onChange={(event) => {
             const file = event.target.files?.[0];
             event.target.value = "";

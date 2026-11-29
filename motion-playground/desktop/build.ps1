@@ -44,6 +44,13 @@ try {
         if (!$entry -or !$entry.Length) { throw "Missing SDK file: $name" }
         [IO.Compression.ZipFileExtensions]::ExtractToFile($entry, (Join-Path $obj ([IO.Path]::GetFileName($name))), $true)
     }
+    $licenseDir = Join-Path $bin 'webview2-licenses'
+    $null = New-Item -ItemType Directory -Force $licenseDir
+    foreach ($name in @('LICENSE.txt', 'NOTICE.txt')) {
+        $entry = $archive.GetEntry($name)
+        if (!$entry -or !$entry.Length) { throw "Missing SDK license file: $name" }
+        [IO.Compression.ZipFileExtensions]::ExtractToFile($entry, (Join-Path $licenseDir $name), $true)
+    }
 } finally { $archive.Dispose() }
 
 # Draw a small project icon and embed its PNG as a Windows icon resource.
@@ -79,6 +86,22 @@ try {
 }
 
 $exe = 'K-Overlay-Studio.exe'
+$version = (Get-Content -LiteralPath (Join-Path $appRoot 'package.json') -Raw | ConvertFrom-Json).version
+if ($version -notmatch '^(?<core>(?:0|[1-9]\d*)(?:\.(?:0|[1-9]\d*)){2})(?:-preview\.(?<preview>[1-9]\d*))?$') {
+    throw 'Expected a version like 0.2.0 or 0.2.0-preview.2 in package.json.'
+}
+$core = $Matches['core']
+$revision = if ($Matches.ContainsKey('preview')) { $Matches['preview'] } else { '0' }
+$fileVersion = "$core.$revision"
+foreach ($part in ($fileVersion -split '\.')) {
+    if ([long]$part -gt 65534) { throw 'Windows file version components must be between 0 and 65534.' }
+}
+$versionFile = Join-Path $obj 'ReleaseVersion.cs'
+[IO.File]::WriteAllText($versionFile, @"
+[assembly: System.Reflection.AssemblyVersion("$core.0")]
+[assembly: System.Reflection.AssemblyFileVersion("$fileVersion")]
+[assembly: System.Reflection.AssemblyInformationalVersion("$version")]
+"@)
 $references = $dlls[0..1] | ForEach-Object { '/reference:' + (Join-Path $obj ([IO.Path]::GetFileName($_))) }
 $sources = Get-ChildItem -LiteralPath $PSScriptRoot -Filter '*.cs' -File | ForEach-Object FullName
 $compilerArgs = @(
@@ -86,7 +109,7 @@ $compilerArgs = @(
     "/out:$(Join-Path $obj $exe)", "/win32icon:$iconPath"
     '/reference:System.Windows.Forms.dll', '/reference:System.Drawing.dll', '/reference:System.Net.Http.dll'
     '/reference:System.Web.Extensions.dll'
-) + $references + $sources
+) + $references + $sources + $versionFile
 & $compiler @compilerArgs
 if ($LASTEXITCODE -ne 0) { throw 'The desktop application failed to compile.' }
 foreach ($name in $dlls) {

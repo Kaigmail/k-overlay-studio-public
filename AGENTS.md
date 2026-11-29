@@ -3,7 +3,7 @@
 ## 按用户的任务选择入口
 
 - **安装或升级 Windows 桌面版**：按下方安装流程执行，完整步骤和示例见 [WINDOWS.md](WINDOWS.md)。
-- **用字幕生成编排**：读取 [overlay-fx-generator](.agents/skills/overlay-fx-generator/SKILL.md)，使用用户给出的字幕和输出目录。首页有可复现的 7 秒示例。
+- **用字幕生成编排**：读取 [overlay-fx-generator](.agents/skills/overlay-fx-generator/SKILL.md)，使用用户给出的字幕和输出目录。随包提供可复现的字幕和编排示例。
 - **修改源码**：继续阅读本文件的架构、不变量及验证协议。
 
 ### 在用户电脑上安装

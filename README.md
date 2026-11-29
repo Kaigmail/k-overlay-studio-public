@@ -4,7 +4,7 @@
 
 [![同一句口播，左侧为原始画面，右侧叠加了手调后的章节条。点击观看 19 秒实机演示。](docs/media/before-after.png)](docs/media/demo.mp4)
 
-**[下载 Windows x64 预览包](https://github.com/Kaigmail/k-overlay-studio-public/releases/download/v0.2.0-preview.1/K-Overlay-Studio-v0.2.0-preview.1-windows-x64.zip)**　·　**[跟着随包示例做一遍](WINDOWS.md)**
+**[下载 Windows x64 预览包](https://github.com/Kaigmail/k-overlay-studio-public/releases/download/v0.2.0-preview.2/K-Overlay-Studio-v0.2.0-preview.2-windows-x64.zip)**　·　**[跟着随包示例做一遍](WINDOWS.md)**
 
 公开版限非商业用途。Windows 桌面版需要 WebView2、.NET Framework 4.6.2 或以上、Node.js 22.12 或以上及 FFmpeg。首次安装需要联网。
 
@@ -22,17 +22,17 @@
 
 ## 本版更新
 
-效果库支持按名称、用途和风格筛选。适用的竖屏卡片可单独开启人物构图。导出支持按需抽帧与缓存复用，并可开启并行渲染或边渲染边编码。详见[版本更新](https://github.com/Kaigmail/k-overlay-studio-public/releases/tag/v0.2.0-preview.1)。
+效果库支持按名称、用途和风格筛选。适用的竖屏卡片可单独开启人物构图。导出支持按需抽帧与缓存复用，并可开启并行渲染或边渲染边编码。详见[版本更新](https://github.com/Kaigmail/k-overlay-studio-public/releases/tag/v0.2.0-preview.2)。
 
 ## 第一次用，从改一句话开始
 
-随包的 7 秒示例包含字幕、编排和带旁白的竖屏底片。打开示例编排，把章节条的「字幕编排」改成「安排动效」，循环看一遍，再导出透明 MOV。你可以在准备页恢复本机草稿，也可以导出 JSON 留作另一版。剪映中把 MOV 放在底片上方即可合成。
+随包示例包含一份短字幕和对应编排。打开示例编排，把章节条的「字幕编排」改成「安排动效」，循环看一遍，再导出透明 MOV。你可以在准备页恢复本机草稿，也可以导出 JSON 留作另一版。在剪映中把 MOV 放到自己的底片上方即可合成。
 
 ## 让自己的 Agent 配卡
 
 在解压目录或源码根目录打开 Codex、Claude Code 或其他支持读取本地文件的 Agent，复制下面这段话。也可以在工作台选择自己的字幕，然后点「复制给 Agent」取得本期路径。
 
-> 读取 release-demo/demo.srt 和仓库自带的 overlay-fx-generator 编排规则，为这段字幕生成一份 9:16 动效编排。卡面文字与数字须有字幕依据。另存为 release-demo/my-overlay.json，保留官方示例。进入 motion-playground 执行 npm run -s lint:overlay -- ../release-demo/my-overlay.json --duration 7。告诉我交稿路径、检查结果以及需要我判断的地方。
+> 读取 release-demo/demo.srt 和仓库自带的 overlay-fx-generator 编排规则，为这段字幕生成一份 9:16 动效编排。卡面文字与数字须有字幕依据。另存为 release-demo/my-overlay.json，保留官方示例。进入 motion-playground 执行 npm run -s lint:overlay -- ../release-demo/my-overlay.json --duration 3.2。告诉我交稿路径、检查结果以及需要我判断的地方。
 
 回到准备页，选同一份 SRT，再点「选择 JSON 文件」打开 my-overlay.json。核对画幅、卡数和提示后点「应用到时间轴」。你可以用官方编排对照两种选卡思路。
 
