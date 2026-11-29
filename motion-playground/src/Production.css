@@ -40,7 +40,6 @@
 .production-heading { margin-bottom: 22px; flex-wrap: wrap; }
 .production-heading nav, .production-editactions, .production-actions { flex-wrap: wrap; }
 .production-heading h1 { margin: 0; font-size: 24px; font-weight: 650; }
-.production-heading a { color: var(--production-mint); padding: 6px; }
 
 .production-grid {
   display: grid;
@@ -138,7 +137,8 @@
 .production-editname button { flex: none; }
 .production-editactions { justify-content: flex-end; }
 
-.production-export-dialog {
+.production-export-dialog,
+.production-update-dialog {
   width: min(30rem, calc(100vw - 2rem));
   padding: 1.25rem;
   border: 1px solid var(--hairline);
@@ -146,8 +146,18 @@
   color: var(--ink);
   background: var(--bg-panel);
 }
-.production-export-dialog::backdrop { background: rgb(0 0 0 / 55%); }
-.production-export-dialog h2 { margin: 0 0 1rem; font-size: 1rem; }
+.production-export-dialog::backdrop,
+.production-update-dialog::backdrop { background: rgb(0 0 0 / 55%); }
+.production-export-dialog h2,
+.production-update-dialog h2 { margin: 0 0 1rem; font-size: 1rem; }
+.production-update-dialog ul {
+  display: grid;
+  gap: .65rem;
+  margin: 0 0 1.25rem;
+  padding-inline-start: 1.25rem;
+  line-height: 1.55;
+}
+.production-update-dialog .production-actions { justify-content: flex-end; }
 .production-export-dialog label { display: grid; gap: .4rem; margin: .8rem 0; }
 .production-export-dialog .export-option { display: flex; align-items: center; }
 .production-export-dialog select, .production-export-dialog button {

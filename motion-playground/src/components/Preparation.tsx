@@ -70,6 +70,7 @@ export function Preparation(props: Props) {
   const subtitleFile = useRef<HTMLInputElement>(null);
   const candidateFile = useRef<HTMLInputElement>(null);
   const promptField = useRef<HTMLTextAreaElement>(null);
+  const updateDialog = useRef<HTMLDialogElement>(null);
   const output = imported && !directory ? subtitleOutput : undefined;
   const subtitle = output?.subtitle ?? imported?.subtitles[0] ?? directory?.subtitles.find((item) => item.relative === relative) ?? null;
   const handoffDirectory = output && imported
@@ -278,7 +279,9 @@ export function Preparation(props: Props) {
             恢复上次草稿 · {props.savedDraft.project.name}
             {props.savedDraft.savedAt ? ` · ${draftTime(props.savedDraft.savedAt)}` : ""}
           </button>}
-          <a href="/LICENSE.txt" target="_blank" rel="noreferrer" title="K-Overlay-Studio · 原作者一页枝鸥 · 完整授权">关于 v{version}</a>
+          <button type="button" aria-haspopup="dialog" onClick={() => updateDialog.current?.showModal()}>
+            版本更新 v{version}
+          </button>
           <input ref={importFile} hidden type="file" accept=".json,application/json" onChange={(event) => {
             const file = event.target.files?.[0];
             event.target.value = "";
@@ -286,6 +289,18 @@ export function Preparation(props: Props) {
           }} />
         </nav>
       </header>
+      <dialog ref={updateDialog} className="production-update-dialog" aria-labelledby="production-update-title">
+        <h2 id="production-update-title">K-Overlay-Studio v{version} 更新介绍</h2>
+        <ul>
+          <li>动效卡库扩展至 501 张。可按名称搜索，或按专业、财经、手账、节目等风格筛选。</li>
+          <li>新增快排和精编两种 Agent 编排方式。可从 SRT 字幕快速生成初稿，也可从制作目录交稿后再逐项微调。</li>
+          <li>竖屏新增人物构图选项，可为动效卡腾出空间。</li>
+          <li>透明 MOV 和 WebM 导出新增并行渲染和边渲染边编码选项。</li>
+        </ul>
+        <form method="dialog" className="production-actions">
+          <button type="submit">关闭</button>
+        </form>
+      </dialog>
       <fieldset className="production-grid" disabled={busy}>
         <section className="production-panel">
           <h2>本期目录与素材</h2>

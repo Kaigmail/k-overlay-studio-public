@@ -13,8 +13,21 @@ try {
   browser = await puppeteer.launch({ headless: true });
   const page = await browser.newPage();
   await page.goto(base);
-  const about = await page.waitForSelector('a[href="/LICENSE.txt"]');
-  assert.equal(await about.evaluate(link => link.textContent.trim()), `关于 v${version}`);
+  const update = await page.waitForSelector('.production-heading button[aria-haspopup="dialog"]');
+  assert.deepEqual(await update.evaluate(button => [button.textContent.trim(), button.getAttribute("title")]),
+    [`版本更新 v${version}`, null]);
+  await update.click();
+  const dialog = await page.waitForSelector("dialog.production-update-dialog[open]", { visible: true });
+  assert.equal(await dialog.$eval("h2", title => title.textContent.trim()), `K-Overlay-Studio v${version} 更新介绍`);
+  const notes = await dialog.$eval("ul", list => list.textContent);
+  assert.match(notes, /501 张/);
+  assert.doesNotMatch(notes, /授权|原作者|一页枝[鸥欧]/);
+  await dialog.$eval('button[type="submit"]', button => button.click());
+  await page.waitForSelector("dialog.production-update-dialog[open]", { hidden: true });
+  await update.click();
+  await page.waitForSelector("dialog.production-update-dialog[open]", { visible: true });
+  await page.keyboard.press("Escape");
+  await page.waitForSelector("dialog.production-update-dialog[open]", { hidden: true });
   await browser.close();
   browser = null;
   assert.equal((await fetch(`${base}/LICENSE.txt`)).status, 200);
@@ -48,7 +61,7 @@ try {
       "-i", file, "-vf", "alphaextract,scale=90:160", "-pix_fmt", "gray", "-f", "rawvideo", "pipe:1"]);
     assert.ok(alpha.some(value => value < 5) && alpha.some(value => value > 80), `${format} alpha check failed`);
   }
-  console.log(`About v${version}; 12 transparent MOV and WebM frames verified.`);
+  console.log(`Release notes v${version}; 12 transparent MOV and WebM frames verified.`);
 } finally {
   try {
     await browser?.close();

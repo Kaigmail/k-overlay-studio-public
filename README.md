@@ -4,7 +4,7 @@
 
 [![同一句口播，左侧为原始画面，右侧叠加了手调后的章节条。点击观看 19 秒实机演示。](docs/media/before-after.png)](docs/media/demo.mp4)
 
-**[下载 Windows x64 预览包](https://github.com/Kaigmail/k-overlay-studio-public/releases/download/v0.2.0-preview.2/K-Overlay-Studio-v0.2.0-preview.2-windows-x64.zip)**　·　**[跟着随包示例做一遍](WINDOWS.md)**
+**[下载 Windows x64 预览包](https://github.com/Kaigmail/k-overlay-studio-public/releases/download/v0.2.0-preview.3/K-Overlay-Studio-v0.2.0-preview.3-windows-x64.zip)**　·　**[跟着随包示例做一遍](WINDOWS.md)**
 
 公开版限非商业用途。Windows 桌面版需要 WebView2、.NET Framework 4.6.2 或以上、Node.js 22.12 或以上及 FFmpeg。首次安装需要联网。
 
@@ -22,7 +22,7 @@
 
 ## 本版更新
 
-效果库支持按名称、用途和风格筛选。适用的竖屏卡片可单独开启人物构图。导出支持按需抽帧与缓存复用，并可开启并行渲染或边渲染边编码。详见[版本更新](https://github.com/Kaigmail/k-overlay-studio-public/releases/tag/v0.2.0-preview.2)。
+效果库支持按名称、用途和风格筛选。适用的竖屏卡片可单独开启人物构图。导出支持按需抽帧与缓存复用，并可开启并行渲染或边渲染边编码。详见[版本更新](https://github.com/Kaigmail/k-overlay-studio-public/releases/tag/v0.2.0-preview.3)。
 
 ## 第一次用，从改一句话开始
 
